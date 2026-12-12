@@ -21,8 +21,8 @@ export const TabSelector: React.FC<ITabSelectorProps> = ({
     };
 
     const openExperience = (id = "exp-1") => {
-        let company = jobExperience.filter((comp) => comp["id"] === id);
-        let fallBackJobInfo: IJobInfo = {
+        const company = jobExperience.filter((comp) => comp["id"] === id);
+        const fallBackJobInfo: IJobInfo = {
             id: "unk01",
             CompanyName: "Unknown",
             Position: "Unknown",

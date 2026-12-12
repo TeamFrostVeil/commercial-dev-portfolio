@@ -1,8 +1,6 @@
 import React from "react";
 
-interface IUnderConstructionProps {}
-
-export const UnderConstruction: React.FC<IUnderConstructionProps> = () => {
+export const UnderConstruction: React.FC = () => {
   return (
     <>
       <h1 className="dark:text-text-dark">

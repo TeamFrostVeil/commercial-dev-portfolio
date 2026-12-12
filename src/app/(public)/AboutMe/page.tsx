@@ -3,10 +3,7 @@ import {user} from "../../../../data/user";
 import MainContainer from "@/app/_components/common/MainContainer";
 import React from "react";
 
-interface IAboutMePageProps {
-}
-
-const AboutMePage: React.FC<IAboutMePageProps> = () => {
+const AboutMePage: React.FC = () => {
     return (
         <MainContainer>
             <AboutMe aboutMe={user.aboutMe}/>

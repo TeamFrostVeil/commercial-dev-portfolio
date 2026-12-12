@@ -1,10 +1,7 @@
 import React from "react";
 import ButtonGeneric from "@/app/_components/common/buttons/ButtonGeneric";
 
-interface IActionButtonContainerProps {
-}
-
-export const ActionButtonContainer: React.FC<IActionButtonContainerProps> = ({}) => {
+export const ActionButtonContainer: React.FC = ({}) => {
     const styles = {
         container: `my-6`
     }

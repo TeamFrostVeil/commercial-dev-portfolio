@@ -10,10 +10,7 @@ interface ContactFormData {
     message: string;
 }
 
-interface ContactFormProps {
-}
-
-const ContactForm: React.FC<ContactFormProps> = ({}) => {
+const ContactForm: React.FC = ({}) => {
     const [submissionStatus, setSubmissionStatus] = useState<"idle" | "success" | "error">("idle");
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
