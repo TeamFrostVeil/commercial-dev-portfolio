@@ -258,10 +258,10 @@ describe("ContactForm", () => {
             expect((await submitAndRead()).from_name).toBe("Test User");
         });
 
-        it("Given_AnUntouchedHoneypot_When_Submitted_Then_BotcheckIsEmpty", async () => {
+        it("Given_AnUntouchedHoneypot_When_Submitted_Then_BotcheckIsFalse", async () => {
             render(<ContactForm/>);
 
-            expect((await submitAndRead()).botcheck).toBe("");
+            expect((await submitAndRead()).botcheck).toBe(false);
         });
     });
 
@@ -275,14 +275,14 @@ describe("ContactForm", () => {
             expect(honeypot(container)).toHaveValue("spam");
         });
 
-        it("Given_AFilledHoneypot_When_Submitted_Then_TheBodyIncludesItAsBotcheck", async () => {
+        it("Given_AFilledHoneypot_When_Submitted_Then_BotcheckIsTrue", async () => {
             const {container} = render(<ContactForm/>);
             fillForm();
             fireEvent.change(honeypot(container), {target: {name: "botcheck", value: "spam"}});
             submit();
             await waitForSuccess();
 
-            expect(postedBody().botcheck).toBe("spam");
+            expect(postedBody().botcheck).toBe(true);
         });
 
         it("Given_TheHoneypot_When_Rendered_Then_ItIsHiddenFromAssistiveTech", () => {

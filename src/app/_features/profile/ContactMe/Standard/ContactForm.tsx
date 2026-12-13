@@ -41,12 +41,12 @@ const ContactForm: React.FC = ({}) => {
 
     // Centralized Tailwind styles
     const styles = {
-        container: "hidden sm:block inline-block w-full p-4",
+        container: "hidden sm:block inline-block w-full min-w-0 p-4",
         innerWrapper: "max-w-3xl mx-auto",
 
         // Status Messages
         successMessage: "bg-green-100 text-green-700 p-4 mb-6 text-left",
-        errorMessage: "bg-red-100 text-red-700 p-4 rounded-md mb-6 text-left",
+        errorMessage: "bg-red-100 text-red-700 p-4 rounded-md mb-6 text-left break-words",
 
         // Form Field Shared Styles
         label: "block text-sm font-medium text-text dark:text-text-dark text-left",
@@ -95,7 +95,7 @@ const ContactForm: React.FC = ({}) => {
                         message: values.message,
                         subject: `New message from ${values.name}`,
                         from_name: values.name,
-                        botcheck: values.botcheck,
+                        botcheck: values.botcheck !== "",
                     }),
                 });
 
