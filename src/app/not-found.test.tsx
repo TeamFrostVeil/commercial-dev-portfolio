@@ -13,7 +13,7 @@ describe("NotFound", () => {
     it("Given_TheNotFoundPage_When_Rendered_Then_TheMessageIsShown", () => {
         render(<NotFound/>);
 
-        expect(screen.getByText("This page could not be found.")).toBeInTheDocument();
+        expect(screen.getByText("This page doesn't exist or has moved.")).toBeInTheDocument();
     });
 
     it("Given_TheNotFoundPage_When_Rendered_Then_TheSiteLogoIsShown", () => {
@@ -25,7 +25,7 @@ describe("NotFound", () => {
     it("Given_TheNotFoundPage_When_Rendered_Then_TheHomeLinkPointsToHome", () => {
         render(<NotFound/>);
 
-        expect(screen.getByRole("link", {name: "Home"})).toHaveAttribute("href", "/");
+        expect(screen.getByRole("link", {name: "Back to home"})).toHaveAttribute("href", "/");
     });
 
     it("Given_TheNotFoundPage_When_Rendered_Then_ItIsInsideAMainLandmark", () => {

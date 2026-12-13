@@ -12,7 +12,13 @@ describe("ErrorPage", () => {
     it("Given_TheErrorPage_When_Rendered_Then_TheErrorMessageIsShown", () => {
         renderError();
 
-        expect(screen.getByRole("heading", {level: 1})).toHaveTextContent("Something went wrong!");
+        expect(screen.getByRole("heading", {level: 1})).toHaveTextContent("Something went wrong.");
+    });
+
+    it("Given_TheErrorPage_When_Rendered_Then_TheBodyTextIsShown", () => {
+        renderError();
+
+        expect(screen.getByText("Try again, or head back home.")).toBeInTheDocument();
     });
 
     it("Given_TheErrorPage_When_Rendered_Then_TheSiteLogoIsShown", () => {
@@ -38,6 +44,6 @@ describe("ErrorPage", () => {
     it("Given_TheErrorPage_When_Rendered_Then_TheHomeLinkPointsToHome", () => {
         renderError();
 
-        expect(screen.getByRole("link", {name: "Home"})).toHaveAttribute("href", "/");
+        expect(screen.getByRole("link", {name: "Back to home"})).toHaveAttribute("href", "/");
     });
 });

@@ -22,8 +22,8 @@ const NotFound: React.FC = () => {
                     alt={siteConfig.site.logo.alt}
                 />
                 <h1 className={styles.code}>404</h1>
-                <p className={styles.message}>This page could not be found.</p>
-                <ButtonGeneric text="Home" url="/"/>
+                <p className={styles.message}>This page doesn&apos;t exist or has moved.</p>
+                <ButtonGeneric text="Back to home" url="/"/>
             </div>
         </MainContainer>
     );
