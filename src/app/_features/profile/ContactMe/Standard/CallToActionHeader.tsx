@@ -1,5 +1,6 @@
 import React from "react";
 import {IContactInfo} from "@/app/_models/user";
+import {siteConfig} from "@/site.config";
 
 interface ICallToActionHeaderProps {
     contactInfo: IContactInfo;
@@ -17,7 +18,7 @@ export const CallToActionHeader: React.FC<ICallToActionHeaderProps> = ({
 
     return (
         <div className={styles.container}>
-            <h2 className={styles.header}>Let&apos;s Talk</h2>
+            <h2 className={styles.header}>{siteConfig.copy.letsTalk}</h2>
             <p className={styles.info}>{contactInfo.contactBrief}</p>
         </div>
     );

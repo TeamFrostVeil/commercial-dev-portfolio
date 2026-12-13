@@ -6,6 +6,7 @@ module.exports = {
     setupFilesAfterEnv: ["<rootDir>/src/setupTests.ts"],
     moduleNameMapper: {
         "^@/(.*)$": "<rootDir>/src/$1",
+        "\\.(png|jpe?g|gif|svg)$": "<rootDir>/__mocks__/fileMock.js",
     },
 
     collectCoverage: true,

@@ -3,6 +3,7 @@ import {IContactInfo} from "@/app/_models/user";
 import CallToActionHeader from "@/app/_features/profile/ContactMe/Standard/CallToActionHeader";
 import CallToActionSocials from "@/app/_features/profile/ContactMe/Standard/CallToActionSocials";
 import ButtonGeneric from "@/app/_components/common/buttons/ButtonGeneric";
+import {siteConfig} from "@/site.config";
 
 interface ICallToActionContainerProps {
     contactInfo: IContactInfo;
@@ -22,10 +23,10 @@ export const CallToActionContainer: React.FC<ICallToActionContainerProps> = ({
             <CallToActionSocials contactInfo={contactInfo}/>
             <div className={styles.buttons}>
                 <ButtonGeneric
-                    text={"Download Resume"}
-                    url={"/Resume.pdf"}
+                    text={siteConfig.copy.downloadResume}
+                    url={siteConfig.resume.path}
                     isPrimary={true}
-                    download={`Resume.pdf`}
+                    download={siteConfig.resume.downloadName}
                 />
             </div>
         </div>

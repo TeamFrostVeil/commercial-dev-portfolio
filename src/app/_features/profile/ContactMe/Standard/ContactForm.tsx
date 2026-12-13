@@ -3,6 +3,7 @@
 import React, {useState} from "react";
 import {useFormik} from "formik";
 import * as Yup from "yup";
+import {siteConfig} from "@/site.config";
 
 interface ContactFormData {
     name: string;
@@ -50,7 +51,7 @@ const ContactForm: React.FC = ({}) => {
         }),
         onSubmit: async (values, {resetForm}) => {
             try {
-                const response = await fetch("https://api.web3forms.com/submit", {
+                const response = await fetch(siteConfig.contactForm.endpoint, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",
