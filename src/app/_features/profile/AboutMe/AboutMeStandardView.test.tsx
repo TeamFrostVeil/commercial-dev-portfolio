@@ -8,8 +8,9 @@ import {IAboutMe} from "@/app/_models/user";
 jest.mock("./Standard/SummaryBio");
 jest.mock("./Standard/Skills");
 jest.mock("next/image", () => {
-    const MockedImage = (props: any) => {
+    const MockedImage = (props: React.ImgHTMLAttributes<HTMLImageElement>) => {
         return (
+            // eslint-disable-next-line @next/next/no-img-element
             <img
                 {...props}
                 alt={props.alt || "mocked-alt"}
@@ -22,10 +23,12 @@ jest.mock("next/image", () => {
     return MockedImage;
 });
 
+const PROFILE_IMAGE_PATH = "/path/to/profileImage.jpg";
+
 describe("AboutMeStandardView", () => {
     const aboutMe: IAboutMe = {
         elevator: ["This is a sample bio"],
-        profileImage: "/path/to/profileImage.jpg",
+        profileImage: PROFILE_IMAGE_PATH,
         languages: [],
         tools: [],
     };
@@ -62,7 +65,7 @@ describe("AboutMeStandardView", () => {
         const image = screen.getByAltText("profileImage");
         expect(image).toHaveAttribute(
             "src",
-            expect.stringContaining(aboutMe.profileImage)
+            expect.stringContaining(PROFILE_IMAGE_PATH)
         );
         expect(image).toHaveAttribute("alt", "profileImage");
     });

@@ -8,7 +8,7 @@ interface IOtherProjectsMobileViewProps {
 
 export const OtherProjectsMobileView: React.FC<
   IOtherProjectsMobileViewProps
-> = ({ projectWorks }) => {
+> = () => {
   return (
     <div className={`sm:hidden flex`}>
       <UnderConstruction />

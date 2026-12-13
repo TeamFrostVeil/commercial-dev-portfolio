@@ -1,9 +1,10 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import {IImageData} from "@/app/_models/user";
 
 interface INavBarContainerProps {
-    logo: any;
+    logo?: IImageData;
     children: React.ReactNode;
 }
 
@@ -21,7 +22,7 @@ export const NavBarContainer: React.FC<INavBarContainerProps> = ({
         <nav id="leftNavBar" className={styles.container}>
             <div className={styles.subContainer}>
                 <Link href="/">
-                    <Image className={styles.image} src={logo?.image} alt={logo?.alt}/>
+                    {logo && <Image className={styles.image} src={logo.image} alt={logo.alt}/>}
                 </Link>
                 {children}
             </div>

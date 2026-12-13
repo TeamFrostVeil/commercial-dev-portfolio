@@ -37,13 +37,17 @@ const typeAndBlur = (label: string, name: string, value: string) => {
 const submit = () => fireEvent.click(sendButton());
 
 const SUCCESS_TEXT = "Thank you! Your message has been sent successfully.";
+const FAILURE_TEXT = "Failed to send message. Please try again later.";
 const waitForSuccess = () => screen.findByText(SUCCESS_TEXT);
+
+const DEFAULT_COPY = {...jest.requireActual("@/site.config").siteConfig.copy};
 
 const postedBody = () => JSON.parse(String(jest.mocked(global.fetch).mock.calls[0][1]?.body));
 
 describe("ContactForm", () => {
     beforeEach(() => {
         siteConfig.contactForm.endpoint = "https://api.web3forms.com/submit";
+        Object.assign(siteConfig.copy, DEFAULT_COPY);
         process.env[KEY_NAME] = TEST_KEY;
         global.fetch = jest.fn().mockResolvedValue(SUCCESS_RESPONSE);
     });
@@ -128,6 +132,35 @@ describe("ContactForm", () => {
         });
     });
 
+    describe("copy from the site config", () => {
+        it("Given_CustomValidationCopy_When_TheNameIsBlurredEmpty_Then_ShowsIt", async () => {
+            siteConfig.copy.contactFormValidation = {...DEFAULT_COPY.contactFormValidation, nameRequired: "Tell me your name"};
+            render(<ContactForm/>);
+            fireEvent.blur(field("Name"));
+
+            expect(await screen.findByText("Tell me your name")).toBeInTheDocument();
+        });
+
+        it("Given_CustomSuccessCopy_When_Submitted_Then_ShowsIt", async () => {
+            siteConfig.copy.contactFormSuccess = "Sent!";
+            render(<ContactForm/>);
+            fillForm();
+            submit();
+
+            expect(await screen.findByText("Sent!")).toBeInTheDocument();
+        });
+
+        it("Given_CustomFailureCopy_When_TheNetworkFails_Then_ShowsIt", async () => {
+            siteConfig.copy.contactFormFailure = "Nope.";
+            global.fetch = jest.fn().mockRejectedValue(new Error("offline"));
+            render(<ContactForm/>);
+            fillForm();
+            submit();
+
+            expect(await screen.findByText("Nope.")).toBeInTheDocument();
+        });
+    });
+
     describe("successful submit", () => {
         it("Given_ValidInput_When_Submitted_Then_ShowsTheSuccessMessage", async () => {
             render(<ContactForm/>);
@@ -170,13 +203,64 @@ describe("ContactForm", () => {
     });
 
     describe("failed submit", () => {
-        it("Given_TheApiRejectsTheMessage_When_Submitted_Then_ShowsTheFailureMessage", async () => {
+        it("Given_TheApiRejectsWithAMessage_When_Submitted_Then_ShowsThatMessage", async () => {
             global.fetch = jest.fn().mockResolvedValue({json: async () => ({success: false, message: "Rejected"})});
             render(<ContactForm/>);
             fillForm();
             submit();
 
-            expect(await screen.findByText("Failed to send message. Please try again later.")).toBeInTheDocument();
+            expect(await screen.findByText("Rejected")).toBeInTheDocument();
+        });
+
+        it("Given_TheApiRejectsWithoutAMessage_When_Submitted_Then_ShowsTheFailureMessage", async () => {
+            global.fetch = jest.fn().mockResolvedValue({json: async () => ({success: false})});
+            render(<ContactForm/>);
+            fillForm();
+            submit();
+
+            expect(await screen.findByText(FAILURE_TEXT)).toBeInTheDocument();
+        });
+
+        it("Given_TheApiRejectsWithABlankMessage_When_Submitted_Then_ShowsTheFailureMessage", async () => {
+            global.fetch = jest.fn().mockResolvedValue({json: async () => ({success: false, message: "  "})});
+            render(<ContactForm/>);
+            fillForm();
+            submit();
+
+            expect(await screen.findByText(FAILURE_TEXT)).toBeInTheDocument();
+        });
+
+        it("Given_AFailedSubmit_When_ALaterSubmitSucceeds_Then_TheErrorIsCleared", async () => {
+            global.fetch = jest.fn()
+                .mockRejectedValueOnce(new Error("offline"))
+                .mockResolvedValueOnce(SUCCESS_RESPONSE);
+            render(<ContactForm/>);
+            fillForm();
+            submit();
+            await screen.findByText(FAILURE_TEXT);
+            submit();
+            await waitForSuccess();
+
+            expect(screen.queryByText(FAILURE_TEXT)).not.toBeInTheDocument();
+        });
+
+        it("Given_ASuccessMessage_When_ALaterSubmitFailsAndFiveSecondsPass_Then_TheErrorStays", async () => {
+            jest.useFakeTimers();
+            global.fetch = jest.fn()
+                .mockResolvedValueOnce(SUCCESS_RESPONSE)
+                .mockRejectedValueOnce(new Error("offline"));
+            render(<ContactForm/>);
+            fillForm();
+            submit();
+            await waitForSuccess();
+            fillForm();
+            submit();
+            await screen.findByText(FAILURE_TEXT);
+            act(() => {
+                jest.advanceTimersByTime(5000);
+            });
+
+            expect(screen.getByText(FAILURE_TEXT)).toBeInTheDocument();
         });
 
         it("Given_ANetworkError_When_Submitted_Then_ShowsTheFailureMessage", async () => {
@@ -185,7 +269,7 @@ describe("ContactForm", () => {
             fillForm();
             submit();
 
-            expect(await screen.findByText("Failed to send message. Please try again later.")).toBeInTheDocument();
+            expect(await screen.findByText(FAILURE_TEXT)).toBeInTheDocument();
         });
 
         it("Given_AFailedSubmit_When_Finished_Then_TheEnteredTextIsKept", async () => {
@@ -193,7 +277,7 @@ describe("ContactForm", () => {
             render(<ContactForm/>);
             fillForm("Kept Name");
             submit();
-            await screen.findByText("Failed to send message. Please try again later.");
+            await screen.findByText(FAILURE_TEXT);
 
             expect(field("Name")).toHaveValue("Kept Name");
         });
@@ -372,16 +456,13 @@ describe("ContactForm", () => {
             expect(await screen.findByText("Form is off.")).toBeInTheDocument();
         });
 
-        afterEach(() => {
-            siteConfig.copy.contactFormNotConfigured = "The contact form isn't set up yet. Email me at {email}.";
-        });
     });
 
     describe("submit button", () => {
         it("Given_TheIdleForm_When_Rendered_Then_TheAccessibleNameIsSendMessage", () => {
             render(<ContactForm/>);
 
-            expect(sendButton("Send Message")).toHaveTextContent("Send Message");
+            expect(sendButton("Send Message")).toBeEnabled();
         });
 
         it("Given_ASubmitInFlight_When_Sending_Then_TheAccessibleNameIsSending", async () => {

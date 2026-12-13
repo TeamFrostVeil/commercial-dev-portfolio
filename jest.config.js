@@ -6,13 +6,14 @@ module.exports = {
     setupFilesAfterEnv: ["<rootDir>/src/setupTests.ts"],
     moduleNameMapper: {
         "^@/(.*)$": "<rootDir>/src/$1",
-        "\\.(png|jpe?g|gif|svg)$": "<rootDir>/__mocks__/fileMock.js",
+        "\\.(png|jpe?g|gif|svg)$": "<rootDir>/__mocks__/imageStub.js",
     },
 
-    collectCoverage: true,
+    // Coverage is collected by `npm run test:coverage`, not on every `npm test` run.
     coverageDirectory: "coverage",
     coverageReporters: ["text", "lcov"],
     collectCoverageFrom: [
+        "src/app/*.{ts,tsx}",
         "src/app/_components/**/*.{ts,tsx}",
         "src/app/_utilities/**/*.{ts,tsx}",
         "src/app/_features/**/*.{ts,tsx}",
@@ -20,20 +21,15 @@ module.exports = {
     ],
     moduleFileExtensions: ["ts", "tsx", "js", "jsx", "json", "node"],
     transform: {
-        "^.+\\.(ts|tsx)$": [
-            "ts-jest",
-            {
-                tsconfig: "tsconfig.jest.json",
-                isolatedModules: true,
-            },
-        ],
+        // isolatedModules is set in tsconfig.jest.json.
+        "^.+\\.(ts|tsx)$": ["ts-jest", {tsconfig: "tsconfig.jest.json"}],
     },
     coverageThreshold: {
         global: {
-            statements: 55,
-            branches: 40,
-            lines: 55,
-            functions: 55,
+            statements: 80,
+            branches: 75,
+            lines: 80,
+            functions: 80,
         },
     },
 };

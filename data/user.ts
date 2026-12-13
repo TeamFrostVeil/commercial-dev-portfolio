@@ -1,8 +1,6 @@
 import {faGithub, faLinkedin} from "@fortawesome/free-brands-svg-icons";
-import {faXTwitter} from '@fortawesome/free-brands-svg-icons'
 import speedPic01 from "../public/speed.png";
 import booksPic01 from "../public/books.png";
-import pursuitPic01 from "../public/coders-pursuit-ss.png";
 import profileImage from '../public/profile.jpeg'
 import stickPic01 from '../public/stick2.png'
 import confinPic01 from '../public/consapp.jpg'

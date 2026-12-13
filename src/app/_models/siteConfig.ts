@@ -32,12 +32,24 @@ export interface IAvailabilityCopy {
     closed: string;
 }
 
+export interface IContactFormValidationCopy {
+    nameRequired: string;
+    nameTooShort: string;
+    emailRequired: string;
+    emailInvalid: string;
+    messageRequired: string;
+    messageTooShort: string;
+}
+
 export interface ISiteCopy {
     downloadResume: string;
     viewProjects: string;
     letsTalk: string;
     contactButton: string;
     contactFormNotConfigured: string;
+    contactFormSuccess: string;
+    contactFormFailure: string;
+    contactFormValidation: IContactFormValidationCopy;
     languages: string;
     tools: string;
     availability: IAvailabilityCopy;

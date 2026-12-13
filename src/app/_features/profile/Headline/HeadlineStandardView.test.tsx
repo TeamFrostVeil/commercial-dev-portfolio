@@ -34,7 +34,7 @@ describe("HeadlineStandardView", () => {
             ],
             images: [
                 {
-                    image: undefined,
+                    image: "/featured-project.png",
                     alt: "Personal Fintech App Pic",
                 },
             ],

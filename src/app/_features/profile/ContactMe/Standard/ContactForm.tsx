@@ -31,13 +31,36 @@ const NotConfiguredMessage: React.FC<{template: string; email: string}> = ({temp
     );
 };
 
+/** What the form is showing: nothing, a success note, or one of the error notes. */
+type SubmissionState =
+    | {status: "idle"}
+    | {status: "success"}
+    | {status: "notConfigured"}
+    | {status: "error"; message: string};
+
+const IDLE: SubmissionState = {status: "idle"};
+
 /** Read when the form is submitted, so a missing key is reported instead of posted as undefined. */
 const readAccessKey = (): string =>
     (process.env.NEXT_PUBLIC_CONTACT_FORM_EMAIL_KEY ?? "").trim();
 
-const ContactForm: React.FC = ({}) => {
-    const [submissionStatus, setSubmissionStatus] = useState<"idle" | "success" | "error">("idle");
-    const [errorMessage, setErrorMessage] = useState<string | null>(null);
+/** The message the provider sent back for a rejected submission, if it sent one. */
+const rejectionMessage = (data: {message?: unknown}): string =>
+    typeof data.message === "string" && data.message.trim() !== ""
+        ? data.message
+        : siteConfig.copy.contactFormFailure;
+
+const buildValidationSchema = () => {
+    const messages = siteConfig.copy.contactFormValidation;
+    return Yup.object({
+        name: Yup.string().min(2, messages.nameTooShort).required(messages.nameRequired),
+        email: Yup.string().email(messages.emailInvalid).required(messages.emailRequired),
+        message: Yup.string().min(10, messages.messageTooShort).required(messages.messageRequired),
+    });
+};
+
+const ContactForm: React.FC = () => {
+    const [submission, setSubmission] = useState<SubmissionState>(IDLE);
 
     // Centralized Tailwind styles
     const styles = {
@@ -69,16 +92,11 @@ const ContactForm: React.FC = ({}) => {
             message: "",
             botcheck: "",
         },
-        validationSchema: Yup.object({
-            name: Yup.string().min(2, "Name must be at least 2 characters").required("Name is required"),
-            email: Yup.string().email("Invalid email address").required("Email is required"),
-            message: Yup.string().min(10, "Message must be at least 10 characters").required("Message is required"),
-        }),
+        validationSchema: buildValidationSchema(),
         onSubmit: async (values, {resetForm}) => {
             const accessKey = readAccessKey();
             if (!accessKey) {
-                setSubmissionStatus("error");
-                setErrorMessage(siteConfig.copy.contactFormNotConfigured);
+                setSubmission({status: "notConfigured"});
                 return;
             }
 
@@ -102,15 +120,14 @@ const ContactForm: React.FC = ({}) => {
                 const data = await response.json();
 
                 if (data.success) {
-                    setSubmissionStatus("success");
+                    setSubmission({status: "success"});
                     resetForm();
-                    setTimeout(() => setSubmissionStatus("idle"), 5000);
+                    setTimeout(() => setSubmission((current) => (current.status === "success" ? IDLE : current)), 5000);
                 } else {
-                    throw new Error(data.message || "Submission failed");
+                    setSubmission({status: "error", message: rejectionMessage(data)});
                 }
-            } catch (error) {
-                setSubmissionStatus("error");
-                setErrorMessage("Failed to send message. Please try again later.");
+            } catch {
+                setSubmission({status: "error", message: siteConfig.copy.contactFormFailure});
             }
         },
     });
@@ -125,21 +142,22 @@ const ContactForm: React.FC = ({}) => {
             <div className={styles.innerWrapper}>
 
                 {/* Success / Error Messages */}
-                {submissionStatus === "success" && (
+                {submission.status === "success" && (
                     <div className={styles.successMessage} role="alert">
-                        Thank you! Your message has been sent successfully.
+                        {siteConfig.copy.contactFormSuccess}
                     </div>
                 )}
-                {submissionStatus === "error" && (
+                {submission.status === "notConfigured" && (
                     <div className={styles.errorMessage} role="alert">
-                        {errorMessage === siteConfig.copy.contactFormNotConfigured ? (
-                            <NotConfiguredMessage
-                                template={errorMessage}
-                                email={user.contactInfo.email}
-                            />
-                        ) : (
-                            errorMessage
-                        )}
+                        <NotConfiguredMessage
+                            template={siteConfig.copy.contactFormNotConfigured}
+                            email={user.contactInfo.email}
+                        />
+                    </div>
+                )}
+                {submission.status === "error" && (
+                    <div className={styles.errorMessage} role="alert">
+                        {submission.message}
                     </div>
                 )}
 

@@ -18,10 +18,7 @@ export const TabSelectorButtons: React.FC<ITabSelectorButtonsProps> = ({
         selectedTab: `text-text-dark bg-secondary border rounded-md border-secondary`,
     };
 
-    const isSelectedButton = (companyId: string) => {
-        if (companyInBodyId === companyId) return true;
-        else false;
-    };
+    const isSelectedButton = (companyId: string) => companyInBodyId === companyId;
 
     return (
         <div id="tab" className={styles.tabContainer}>
@@ -30,7 +27,7 @@ export const TabSelectorButtons: React.FC<ITabSelectorButtonsProps> = ({
                     key={comp["id"]}
                     onClick={() => openExperience(comp.id)}
                     className={`${styles.genericTab} ${
-                        isSelectedButton(comp["id"]) && styles.selectedTab
+                        isSelectedButton(comp["id"]) ? styles.selectedTab : ""
                     }`}
                 >
                     {comp["CompanyName"]}

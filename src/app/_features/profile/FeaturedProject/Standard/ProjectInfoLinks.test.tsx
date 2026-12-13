@@ -3,8 +3,6 @@ import { render } from "@testing-library/react";
 import { ProjectInfoLinks } from "./ProjectInfoLinks";
 import { IUrl } from "@/app/_models/user";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import Link from "next/link";
 
 describe("ProjectInfoLinks component", () => {
   const mockUrlList: IUrl[] = [

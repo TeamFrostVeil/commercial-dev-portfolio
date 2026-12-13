@@ -5,13 +5,14 @@ import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {useTheme} from "next-themes";
 import {faMoon, faSun} from "@fortawesome/free-solid-svg-icons";
 import {INavigation} from "@/app/_models/navigation";
+import {IImageData} from "@/app/_models/user";
 import NavBarContainer from "./NavBar/NavBarContainer";
 import NavBarStandardView from "./NavBar/NavBarStandardView";
 import NavBarMobileView from "./NavBar/NavBarMobileView";
 
 interface INavBarProps {
     navigations: INavigation[];
-    logo: any;
+    logo?: IImageData;
     showThemeChange: boolean;
 }
 

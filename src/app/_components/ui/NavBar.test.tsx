@@ -73,7 +73,7 @@ const navigations = [
     {path: "/work", label: "Work"},
 ] as INavigation[];
 
-const logo = {src: "/logo.png", alt: "Logo"};
+const logo = {image: "/logo.png", alt: "Logo"};
 
 describe("NavBar", () => {
     beforeEach(() => {

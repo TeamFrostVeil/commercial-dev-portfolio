@@ -1,18 +1,19 @@
 import React from "react";
 import ButtonGeneric from "@/app/_components/common/buttons/ButtonGeneric";
 import {siteConfig} from "@/site.config";
-import {isSectionEnabled} from "@/app/_utilities/siteSections";
+import {getSectionPath, isSectionEnabled} from "@/app/_utilities/siteSections";
 
-export const ActionButtonContainer: React.FC = ({}) => {
+export const ActionButtonContainer: React.FC = () => {
+    const projectsPath = getSectionPath("projects");
     const styles = {
         container: `my-6`
     }
     return (
         <div className={`${styles.container} `}>
-            {isSectionEnabled("projects") && (
+            {isSectionEnabled("projects") && projectsPath && (
                 <ButtonGeneric
                     text={siteConfig.copy.viewProjects}
-                    url={"/Projects"}
+                    url={projectsPath}
                     isPrimary={true}
                     download={false}
                 />

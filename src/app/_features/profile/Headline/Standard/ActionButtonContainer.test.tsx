@@ -23,6 +23,7 @@ describe("ActionButtonContainer", () => {
         Object.assign(siteConfig.sections, defaults.sections);
         Object.assign(siteConfig.resume, defaults.resume);
         Object.assign(siteConfig.copy, defaults.copy);
+        siteConfig.navigation.forEach((item, index) => Object.assign(item, defaults.navigation[index]));
     });
 
     it("Given_DefaultConfig_When_Rendered_Then_ResumeLinkUsesConfigPath", () => {
@@ -59,6 +60,14 @@ describe("ActionButtonContainer", () => {
         render(<ActionButtonContainer/>);
 
         expect(screen.getByText("See my work")).toHaveAttribute("href", "/Projects");
+    });
+
+    it("Given_ACustomProjectsPath_When_Rendered_Then_ViewProjectsButtonLinksToIt", () => {
+        siteConfig.navigation.find((item) => item.section === "projects")!.path = "/Work";
+
+        render(<ActionButtonContainer/>);
+
+        expect(screen.getByText("View Projects ->")).toHaveAttribute("href", "/Work");
     });
 
     it("Given_ProjectsOn_When_Rendered_Then_ViewProjectsButtonIsShown", () => {

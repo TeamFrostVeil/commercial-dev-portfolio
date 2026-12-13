@@ -21,13 +21,13 @@ export const ContactMeMobileView: React.FC<IContactMeMobileViewProps> = ({
   return (
     <div className={styles.container}>
       <button className={styles.buttonText}>
-        <a className="" href={`mailto: ${contactInfo["email"]}`}>
+        <a className="" href={`mailto:${contactInfo.email}`}>
           Ping Me
         </a>
       </button>
 
       <ul className={styles.socialContainer}>
-        {contactInfo.socials.map((social, idx) => (
+        {contactInfo.socials.map((social) => (
           <li key={`${social.id}-m`} className={styles.url}>
             <Link href={social.url}>
               <span>

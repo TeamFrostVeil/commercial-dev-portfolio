@@ -1,4 +1,4 @@
-import React, {useState} from "react";
+import React from "react";
 import ParagraphTextMobile from "../../../../_components/common/Mobile/ParagraphTextMobile";
 import MoreButton from "./MoreButton";
 

@@ -37,6 +37,7 @@ describe("AboutMeStandardView config", () => {
         Object.assign(siteConfig.sections, defaults.sections);
         Object.assign(siteConfig.resume, defaults.resume);
         Object.assign(siteConfig.copy, defaults.copy);
+        siteConfig.navigation.forEach((item, index) => Object.assign(item, defaults.navigation[index]));
     });
 
     it("Given_DefaultConfig_When_Rendered_Then_ResumeLinkUsesConfigPath", () => {
@@ -78,6 +79,14 @@ describe("AboutMeStandardView config", () => {
         render(<AboutMeStandardView aboutMe={aboutMe}/>);
 
         expect(screen.getByText("Contact")).toHaveAttribute("href", "/Contact");
+    });
+
+    it("Given_ACustomContactPath_When_Rendered_Then_ContactButtonLinksToIt", () => {
+        siteConfig.navigation.find((item) => item.section === "contact")!.path = "/Reach-Me";
+
+        render(<AboutMeStandardView aboutMe={aboutMe}/>);
+
+        expect(screen.getByText("Contact")).toHaveAttribute("href", "/Reach-Me");
     });
 
     it("Given_ContactOff_When_Rendered_Then_ContactButtonIsHidden", () => {
