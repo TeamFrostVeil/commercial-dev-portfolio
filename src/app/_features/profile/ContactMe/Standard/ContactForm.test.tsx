@@ -1,0 +1,372 @@
+import React from "react";
+import {act, fireEvent, render, screen} from "@testing-library/react";
+import ContactForm from "./ContactForm";
+import {siteConfig} from "@/site.config";
+
+jest.mock("@/site.config", () => {
+    const {siteConfig: actual} = jest.requireActual("@/site.config");
+    return {
+        siteConfig: {
+            ...actual,
+            copy: {...actual.copy},
+            contactForm: {...actual.contactForm},
+        },
+    };
+});
+
+const KEY_NAME = "NEXT_PUBLIC_CONTACT_FORM_EMAIL_KEY";
+const TEST_KEY = "test-access-key";
+const SUCCESS_RESPONSE = {json: async () => ({success: true})};
+
+const field = (label: string) => screen.getByLabelText(label);
+const honeypot = (container: HTMLElement) => container.querySelector<HTMLInputElement>('input[name="botcheck"]')!;
+const sendButton = (name = "Send Message") => screen.getByRole("button", {name});
+
+const fillForm = (name = "Test User", email = "test@example.com", message = "A message long enough.") => {
+    fireEvent.change(field("Name"), {target: {name: "name", value: name}});
+    fireEvent.change(field("Email"), {target: {name: "email", value: email}});
+    fireEvent.change(field("Message"), {target: {name: "message", value: message}});
+};
+
+const typeAndBlur = (label: string, name: string, value: string) => {
+    fireEvent.change(field(label), {target: {name, value}});
+    fireEvent.blur(field(label));
+};
+
+const submit = () => fireEvent.click(sendButton());
+
+const SUCCESS_TEXT = "Thank you! Your message has been sent successfully.";
+const waitForSuccess = () => screen.findByText(SUCCESS_TEXT);
+
+const postedBody = () => JSON.parse(String(jest.mocked(global.fetch).mock.calls[0][1]?.body));
+
+describe("ContactForm", () => {
+    beforeEach(() => {
+        siteConfig.contactForm.endpoint = "https://api.web3forms.com/submit";
+        process.env[KEY_NAME] = TEST_KEY;
+        global.fetch = jest.fn().mockResolvedValue(SUCCESS_RESPONSE);
+    });
+
+    afterEach(() => {
+        delete process.env[KEY_NAME];
+        jest.useRealTimers();
+    });
+
+    describe("validation", () => {
+        it("Given_ANameOfOneCharacter_When_Blurred_Then_ShowsTheMinimumLengthError", async () => {
+            render(<ContactForm/>);
+            typeAndBlur("Name", "name", "a");
+
+            expect(await screen.findByText("Name must be at least 2 characters")).toBeInTheDocument();
+        });
+
+        it("Given_AnEmptyName_When_Blurred_Then_ShowsTheRequiredError", async () => {
+            render(<ContactForm/>);
+            fireEvent.blur(field("Name"));
+
+            expect(await screen.findByText("Name is required")).toBeInTheDocument();
+        });
+
+        it("Given_AnInvalidEmail_When_Blurred_Then_ShowsTheFormatError", async () => {
+            render(<ContactForm/>);
+            typeAndBlur("Email", "email", "not-an-email");
+
+            expect(await screen.findByText("Invalid email address")).toBeInTheDocument();
+        });
+
+        it("Given_AnEmptyEmail_When_Blurred_Then_ShowsTheRequiredError", async () => {
+            render(<ContactForm/>);
+            fireEvent.blur(field("Email"));
+
+            expect(await screen.findByText("Email is required")).toBeInTheDocument();
+        });
+
+        it("Given_AMessageUnderTenCharacters_When_Blurred_Then_ShowsTheMinimumLengthError", async () => {
+            render(<ContactForm/>);
+            typeAndBlur("Message", "message", "too short");
+
+            expect(await screen.findByText("Message must be at least 10 characters")).toBeInTheDocument();
+        });
+
+        it("Given_AnEmptyMessage_When_Blurred_Then_ShowsTheRequiredError", async () => {
+            render(<ContactForm/>);
+            fireEvent.blur(field("Message"));
+
+            expect(await screen.findByText("Message is required")).toBeInTheDocument();
+        });
+
+        it("Given_AnEmptyForm_When_Submitted_Then_TheApiIsNotCalled", async () => {
+            render(<ContactForm/>);
+            submit();
+            await screen.findByText("Name is required");
+
+            expect(global.fetch).not.toHaveBeenCalled();
+        });
+
+        it("Given_AnInvalidName_When_Blurred_Then_TheFieldIsMarkedInvalid", async () => {
+            render(<ContactForm/>);
+            typeAndBlur("Name", "name", "a");
+            await screen.findByText("Name must be at least 2 characters");
+
+            expect(field("Name")).toHaveAttribute("aria-invalid", "true");
+        });
+
+        it("Given_AnInvalidName_When_Blurred_Then_TheFieldIsDescribedByItsError", async () => {
+            render(<ContactForm/>);
+            typeAndBlur("Name", "name", "a");
+            await screen.findByText("Name must be at least 2 characters");
+
+            expect(field("Name")).toHaveAttribute("aria-describedby", "name-error");
+        });
+
+        it("Given_AnInvalidName_When_Blurred_Then_TheErrorIsAnAlert", async () => {
+            render(<ContactForm/>);
+            typeAndBlur("Name", "name", "a");
+
+            expect(await screen.findByRole("alert")).toHaveTextContent("Name must be at least 2 characters");
+        });
+    });
+
+    describe("successful submit", () => {
+        it("Given_ValidInput_When_Submitted_Then_ShowsTheSuccessMessage", async () => {
+            render(<ContactForm/>);
+            fillForm();
+            submit();
+
+            expect(await screen.findByText(SUCCESS_TEXT)).toBeInTheDocument();
+        });
+
+        it("Given_ValidInput_When_Submitted_Then_TheFormIsReset", async () => {
+            render(<ContactForm/>);
+            fillForm();
+            submit();
+            await screen.findByText(SUCCESS_TEXT);
+
+            expect(field("Name")).toHaveValue("");
+        });
+
+        it("Given_ASuccessMessage_When_FiveSecondsPass_Then_TheMessageIsHidden", async () => {
+            jest.useFakeTimers();
+            render(<ContactForm/>);
+            fillForm();
+            submit();
+            await screen.findByText(SUCCESS_TEXT);
+            act(() => {
+                jest.advanceTimersByTime(5000);
+            });
+
+            expect(screen.queryByText(SUCCESS_TEXT)).not.toBeInTheDocument();
+        });
+
+        it("Given_ValidInput_When_Submitted_Then_FetchIsCalledOnce", async () => {
+            render(<ContactForm/>);
+            fillForm();
+            submit();
+            await waitForSuccess();
+
+            expect(global.fetch).toHaveBeenCalledTimes(1);
+        });
+    });
+
+    describe("failed submit", () => {
+        it("Given_TheApiRejectsTheMessage_When_Submitted_Then_ShowsTheFailureMessage", async () => {
+            global.fetch = jest.fn().mockResolvedValue({json: async () => ({success: false, message: "Rejected"})});
+            render(<ContactForm/>);
+            fillForm();
+            submit();
+
+            expect(await screen.findByText("Failed to send message. Please try again later.")).toBeInTheDocument();
+        });
+
+        it("Given_ANetworkError_When_Submitted_Then_ShowsTheFailureMessage", async () => {
+            global.fetch = jest.fn().mockRejectedValue(new Error("offline"));
+            render(<ContactForm/>);
+            fillForm();
+            submit();
+
+            expect(await screen.findByText("Failed to send message. Please try again later.")).toBeInTheDocument();
+        });
+
+        it("Given_AFailedSubmit_When_Finished_Then_TheEnteredTextIsKept", async () => {
+            global.fetch = jest.fn().mockRejectedValue(new Error("offline"));
+            render(<ContactForm/>);
+            fillForm("Kept Name");
+            submit();
+            await screen.findByText("Failed to send message. Please try again later.");
+
+            expect(field("Name")).toHaveValue("Kept Name");
+        });
+    });
+
+    describe("request body", () => {
+        const submitAndRead = async () => {
+            fillForm("Test User", "test@example.com", "A message long enough.");
+            submit();
+            await waitForSuccess();
+            return postedBody();
+        };
+
+        it("Given_ConfiguredEndpoint_When_Submitted_Then_PostsToThatEndpoint", async () => {
+            siteConfig.contactForm.endpoint = "https://forms.example.test/submit";
+            render(<ContactForm/>);
+            await submitAndRead();
+
+            expect(jest.mocked(global.fetch).mock.calls[0][0]).toBe("https://forms.example.test/submit");
+        });
+
+        it("Given_ValidInput_When_Submitted_Then_UsesThePostMethod", async () => {
+            render(<ContactForm/>);
+            await submitAndRead();
+
+            expect(jest.mocked(global.fetch).mock.calls[0][1]?.method).toBe("POST");
+        });
+
+        it("Given_AKeyInEnv_When_Submitted_Then_BodyHasTheAccessKey", async () => {
+            render(<ContactForm/>);
+
+            expect((await submitAndRead()).access_key).toBe(TEST_KEY);
+        });
+
+        it("Given_ValidInput_When_Submitted_Then_BodyHasTheName", async () => {
+            render(<ContactForm/>);
+
+            expect((await submitAndRead()).name).toBe("Test User");
+        });
+
+        it("Given_ValidInput_When_Submitted_Then_BodyHasTheEmail", async () => {
+            render(<ContactForm/>);
+
+            expect((await submitAndRead()).email).toBe("test@example.com");
+        });
+
+        it("Given_ValidInput_When_Submitted_Then_BodyHasTheMessage", async () => {
+            render(<ContactForm/>);
+
+            expect((await submitAndRead()).message).toBe("A message long enough.");
+        });
+
+        it("Given_ValidInput_When_Submitted_Then_BodyHasTheSubject", async () => {
+            render(<ContactForm/>);
+
+            expect((await submitAndRead()).subject).toBe("New message from Test User");
+        });
+
+        it("Given_ValidInput_When_Submitted_Then_BodyHasTheSenderName", async () => {
+            render(<ContactForm/>);
+
+            expect((await submitAndRead()).from_name).toBe("Test User");
+        });
+
+        it("Given_AnUntouchedHoneypot_When_Submitted_Then_BotcheckIsEmpty", async () => {
+            render(<ContactForm/>);
+
+            expect((await submitAndRead()).botcheck).toBe("");
+        });
+    });
+
+    describe("honeypot", () => {
+        it("Given_TheHoneypot_When_TextIsEntered_Then_ItIsBoundToFormState", async () => {
+            const {container} = render(<ContactForm/>);
+            await act(async () => {
+                fireEvent.change(honeypot(container), {target: {name: "botcheck", value: "spam"}});
+            });
+
+            expect(honeypot(container)).toHaveValue("spam");
+        });
+
+        it("Given_AFilledHoneypot_When_Submitted_Then_TheBodyIncludesItAsBotcheck", async () => {
+            const {container} = render(<ContactForm/>);
+            fillForm();
+            fireEvent.change(honeypot(container), {target: {name: "botcheck", value: "spam"}});
+            submit();
+            await waitForSuccess();
+
+            expect(postedBody().botcheck).toBe("spam");
+        });
+
+        it("Given_TheHoneypot_When_Rendered_Then_ItIsHiddenFromAssistiveTech", () => {
+            const {container} = render(<ContactForm/>);
+
+            expect(honeypot(container)).toHaveAttribute("aria-hidden", "true");
+        });
+
+        it("Given_TheHoneypot_When_Rendered_Then_ItIsOutOfTheTabOrder", () => {
+            const {container} = render(<ContactForm/>);
+
+            expect(honeypot(container)).toHaveAttribute("tabindex", "-1");
+        });
+    });
+
+    describe("unset key", () => {
+        const notConfigured = "Contact form is not configured. Please email me directly.";
+
+        it("Given_NoKey_When_Submitted_Then_TheApiIsNotCalled", async () => {
+            delete process.env[KEY_NAME];
+            render(<ContactForm/>);
+            fillForm();
+            submit();
+            await screen.findByText(notConfigured);
+
+            expect(global.fetch).not.toHaveBeenCalled();
+        });
+
+        it("Given_NoKey_When_Submitted_Then_ShowsTheNotConfiguredError", async () => {
+            delete process.env[KEY_NAME];
+            render(<ContactForm/>);
+            fillForm();
+            submit();
+
+            expect(await screen.findByText(notConfigured)).toBeInTheDocument();
+        });
+
+        it("Given_AnEmptyKey_When_Submitted_Then_ShowsTheNotConfiguredError", async () => {
+            process.env[KEY_NAME] = "";
+            render(<ContactForm/>);
+            fillForm();
+            submit();
+
+            expect(await screen.findByText(notConfigured)).toBeInTheDocument();
+        });
+
+        it("Given_AWhitespaceKey_When_Submitted_Then_TheApiIsNotCalled", async () => {
+            process.env[KEY_NAME] = "   ";
+            render(<ContactForm/>);
+            fillForm();
+            submit();
+            await screen.findByText(notConfigured);
+
+            expect(global.fetch).not.toHaveBeenCalled();
+        });
+
+        it("Given_CustomNotConfiguredCopy_When_Submitted_Then_ShowsIt", async () => {
+            delete process.env[KEY_NAME];
+            siteConfig.copy.contactFormNotConfigured = "Form is off.";
+            render(<ContactForm/>);
+            fillForm();
+            submit();
+
+            expect(await screen.findByText("Form is off.")).toBeInTheDocument();
+        });
+
+        afterEach(() => {
+            siteConfig.copy.contactFormNotConfigured = notConfigured;
+        });
+    });
+
+    describe("submit button", () => {
+        it("Given_TheIdleForm_When_Rendered_Then_TheAccessibleNameIsSendMessage", () => {
+            render(<ContactForm/>);
+
+            expect(sendButton("Send Message")).toHaveTextContent("Send Message");
+        });
+
+        it("Given_ASubmitInFlight_When_Sending_Then_TheAccessibleNameIsSending", async () => {
+            global.fetch = jest.fn().mockReturnValue(new Promise(() => undefined));
+            render(<ContactForm/>);
+            fillForm();
+            submit();
+
+            expect(await screen.findByRole("button", {name: "Sending..."})).toBeDisabled();
+        });
+    });
+});

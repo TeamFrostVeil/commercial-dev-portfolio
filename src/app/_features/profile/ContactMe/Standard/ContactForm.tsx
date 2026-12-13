@@ -9,7 +9,12 @@ interface ContactFormData {
     name: string;
     email: string;
     message: string;
+    botcheck: string;
 }
+
+/** Read when the form is submitted, so a missing key is reported instead of posted as undefined. */
+const readAccessKey = (): string =>
+    (process.env.NEXT_PUBLIC_CONTACT_FORM_EMAIL_KEY ?? "").trim();
 
 const ContactForm: React.FC = ({}) => {
     const [submissionStatus, setSubmissionStatus] = useState<"idle" | "success" | "error">("idle");
@@ -43,6 +48,7 @@ const ContactForm: React.FC = ({}) => {
             name: "",
             email: "",
             message: "",
+            botcheck: "",
         },
         validationSchema: Yup.object({
             name: Yup.string().min(2, "Name must be at least 2 characters").required("Name is required"),
@@ -50,6 +56,13 @@ const ContactForm: React.FC = ({}) => {
             message: Yup.string().min(10, "Message must be at least 10 characters").required("Message is required"),
         }),
         onSubmit: async (values, {resetForm}) => {
+            const accessKey = readAccessKey();
+            if (!accessKey) {
+                setSubmissionStatus("error");
+                setErrorMessage(siteConfig.copy.contactFormNotConfigured);
+                return;
+            }
+
             try {
                 const response = await fetch(siteConfig.contactForm.endpoint, {
                     method: "POST",
@@ -57,12 +70,13 @@ const ContactForm: React.FC = ({}) => {
                         "Content-Type": "application/json",
                     },
                     body: JSON.stringify({
-                        access_key: process.env.NEXT_PUBLIC_CONTACT_FORM_EMAIL_KEY,
+                        access_key: accessKey,
                         name: values.name,
                         email: values.email,
                         message: values.message,
                         subject: `New message from ${values.name}`,
                         from_name: values.name,
+                        botcheck: values.botcheck,
                     }),
                 });
 
@@ -184,8 +198,8 @@ const ContactForm: React.FC = ({}) => {
 
                     {/* Honeypot */}
                     <div className="hidden">
-                        <input type="text" name="honeypot" tabIndex={-1} aria-hidden="true"
-                               onChange={formik.handleChange}/>
+                        <input type="text" name="botcheck" tabIndex={-1} aria-hidden="true" autoComplete="off"
+                               value={formik.values.botcheck} onChange={formik.handleChange}/>
                     </div>
 
                     {/* Submit Section */}
@@ -194,7 +208,6 @@ const ContactForm: React.FC = ({}) => {
                             type="submit"
                             disabled={formik.isSubmitting}
                             className={styles.submitButton}
-                            aria-label="Send message"
                         >
                             {formik.isSubmitting ? "Sending..." : "Send Message"}
                         </button>
