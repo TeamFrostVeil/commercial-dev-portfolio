@@ -50,6 +50,7 @@ export const siteConfig: ISiteConfig = {
         viewProjects: "View Projects ->",
         letsTalk: "Let's Talk",
         contactButton: "Contact",
+        contactFormNotConfigured: "The contact form isn't set up yet. Email me at {email}.",
         languages: "Languages",
         tools: "Tools",
         availability: {

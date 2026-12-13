@@ -4,12 +4,36 @@ import React, {useState} from "react";
 import {useFormik} from "formik";
 import * as Yup from "yup";
 import {siteConfig} from "@/site.config";
+import {user} from "../../../../../../data/user";
 
 interface ContactFormData {
     name: string;
     email: string;
     message: string;
+    botcheck: string;
 }
+
+/** Placeholder in copy.contactFormNotConfigured that is replaced by the email link. */
+const EMAIL_PLACEHOLDER = "{email}";
+
+/** The not-configured message, with the address shown as a mailto link. */
+const NotConfiguredMessage: React.FC<{template: string; email: string}> = ({template, email}) => {
+    const [before, after] = template.split(EMAIL_PLACEHOLDER);
+    if (after === undefined) {
+        return <>{template}</>;
+    }
+    return (
+        <>
+            {before}
+            <a href={"mailto:" + email} className="underline">{email}</a>
+            {after}
+        </>
+    );
+};
+
+/** Read when the form is submitted, so a missing key is reported instead of posted as undefined. */
+const readAccessKey = (): string =>
+    (process.env.NEXT_PUBLIC_CONTACT_FORM_EMAIL_KEY ?? "").trim();
 
 const ContactForm: React.FC = ({}) => {
     const [submissionStatus, setSubmissionStatus] = useState<"idle" | "success" | "error">("idle");
@@ -17,12 +41,12 @@ const ContactForm: React.FC = ({}) => {
 
     // Centralized Tailwind styles
     const styles = {
-        container: "hidden sm:block inline-block w-full p-4",
+        container: "hidden sm:block inline-block w-full min-w-0 p-4",
         innerWrapper: "max-w-3xl mx-auto",
 
         // Status Messages
         successMessage: "bg-green-100 text-green-700 p-4 mb-6 text-left",
-        errorMessage: "bg-red-100 text-red-700 p-4 rounded-md mb-6 text-left",
+        errorMessage: "bg-red-100 text-red-700 p-4 rounded-md mb-6 text-left break-words",
 
         // Form Field Shared Styles
         label: "block text-sm font-medium text-text dark:text-text-dark text-left",
@@ -43,6 +67,7 @@ const ContactForm: React.FC = ({}) => {
             name: "",
             email: "",
             message: "",
+            botcheck: "",
         },
         validationSchema: Yup.object({
             name: Yup.string().min(2, "Name must be at least 2 characters").required("Name is required"),
@@ -50,6 +75,13 @@ const ContactForm: React.FC = ({}) => {
             message: Yup.string().min(10, "Message must be at least 10 characters").required("Message is required"),
         }),
         onSubmit: async (values, {resetForm}) => {
+            const accessKey = readAccessKey();
+            if (!accessKey) {
+                setSubmissionStatus("error");
+                setErrorMessage(siteConfig.copy.contactFormNotConfigured);
+                return;
+            }
+
             try {
                 const response = await fetch(siteConfig.contactForm.endpoint, {
                     method: "POST",
@@ -57,12 +89,13 @@ const ContactForm: React.FC = ({}) => {
                         "Content-Type": "application/json",
                     },
                     body: JSON.stringify({
-                        access_key: process.env.NEXT_PUBLIC_CONTACT_FORM_EMAIL_KEY,
+                        access_key: accessKey,
                         name: values.name,
                         email: values.email,
                         message: values.message,
                         subject: `New message from ${values.name}`,
                         from_name: values.name,
+                        botcheck: values.botcheck !== "",
                     }),
                 });
 
@@ -99,7 +132,14 @@ const ContactForm: React.FC = ({}) => {
                 )}
                 {submissionStatus === "error" && (
                     <div className={styles.errorMessage} role="alert">
-                        {errorMessage}
+                        {errorMessage === siteConfig.copy.contactFormNotConfigured ? (
+                            <NotConfiguredMessage
+                                template={errorMessage}
+                                email={user.contactInfo.email}
+                            />
+                        ) : (
+                            errorMessage
+                        )}
                     </div>
                 )}
 
@@ -184,8 +224,8 @@ const ContactForm: React.FC = ({}) => {
 
                     {/* Honeypot */}
                     <div className="hidden">
-                        <input type="text" name="honeypot" tabIndex={-1} aria-hidden="true"
-                               onChange={formik.handleChange}/>
+                        <input type="text" name="botcheck" tabIndex={-1} aria-hidden="true" autoComplete="off"
+                               value={formik.values.botcheck} onChange={formik.handleChange}/>
                     </div>
 
                     {/* Submit Section */}
@@ -194,7 +234,6 @@ const ContactForm: React.FC = ({}) => {
                             type="submit"
                             disabled={formik.isSubmitting}
                             className={styles.submitButton}
-                            aria-label="Send message"
                         >
                             {formik.isSubmitting ? "Sending..." : "Send Message"}
                         </button>

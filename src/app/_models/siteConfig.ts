@@ -37,6 +37,7 @@ export interface ISiteCopy {
     viewProjects: string;
     letsTalk: string;
     contactButton: string;
+    contactFormNotConfigured: string;
     languages: string;
     tools: string;
     availability: IAvailabilityCopy;
