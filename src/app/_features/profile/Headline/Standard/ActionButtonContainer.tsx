@@ -1,5 +1,7 @@
 import React from "react";
 import ButtonGeneric from "@/app/_components/common/buttons/ButtonGeneric";
+import {siteConfig} from "@/site.config";
+import {isSectionEnabled} from "@/app/_utilities/siteSections";
 
 export const ActionButtonContainer: React.FC = ({}) => {
     const styles = {
@@ -7,17 +9,19 @@ export const ActionButtonContainer: React.FC = ({}) => {
     }
     return (
         <div className={`${styles.container} `}>
+            {isSectionEnabled("projects") && (
+                <ButtonGeneric
+                    text={siteConfig.copy.viewProjects}
+                    url={"/Projects"}
+                    isPrimary={true}
+                    download={false}
+                />
+            )}
             <ButtonGeneric
-                text={"View Projects ->"}
-                url={"/Projects"}
-                isPrimary={true}
-                download={false}
-            />
-            <ButtonGeneric
-                text={"Download Resume"}
-                url={"/Resume.pdf"}
+                text={siteConfig.copy.downloadResume}
+                url={siteConfig.resume.path}
                 isPrimary={false}
-                download={`Resume.pdf`}
+                download={siteConfig.resume.downloadName}
             />
         </div>
     );

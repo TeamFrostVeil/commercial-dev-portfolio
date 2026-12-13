@@ -4,6 +4,8 @@ import {IAboutMe} from "@/app/_models/user";
 import SummaryBio from "./Standard/SummaryBio";
 import Skills from "./Standard/Skills";
 import ButtonGeneric from "@/app/_components/common/buttons/ButtonGeneric";
+import {siteConfig} from "@/site.config";
+import {isSectionEnabled} from "@/app/_utilities/siteSections";
 
 interface IAboutMeStandardViewProps {
     aboutMe: IAboutMe;
@@ -33,23 +35,25 @@ export const AboutMeStandardView: React.FC<IAboutMeStandardViewProps> = ({
                     />
                 </div>
                 <div className={styles.skillsContainer}>
-                    <Skills title={"Languages"} skills={aboutMe.languages}/>
-                    <Skills title={"Tools"} skills={aboutMe.tools}/>
+                    <Skills title={siteConfig.copy.languages} skills={aboutMe.languages}/>
+                    <Skills title={siteConfig.copy.tools} skills={aboutMe.tools}/>
                 </div>
                 <div className={styles.buttonContainer}>
                     <ButtonGeneric
-                        text={"Download Resume"}
-                        url={"/Resume.pdf"}
+                        text={siteConfig.copy.downloadResume}
+                        url={siteConfig.resume.path}
                         isPrimary={true}
-                        download={`Resume.pdf`}
+                        download={siteConfig.resume.downloadName}
                     />
 
-                    <ButtonGeneric
-                        text={"Contact"}
-                        url={"/Contact"}
-                        isPrimary={false}
-                        download={false}
-                    />
+                    {isSectionEnabled("contact") && (
+                        <ButtonGeneric
+                            text={siteConfig.copy.contactButton}
+                            url={"/Contact"}
+                            isPrimary={false}
+                            download={false}
+                        />
+                    )}
                 </div>
             </div>
             <div className={styles.summaryContainer}>

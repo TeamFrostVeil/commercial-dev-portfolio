@@ -1,0 +1,81 @@
+/**
+ * Site-wide settings a buyer can edit.
+ *
+ * Which file holds what:
+ * - src/site.config.ts (this file): site name, logo, resume file, navigation,
+ *   section on/off switches, UI copy and button labels, contact form endpoint,
+ *   and the SEO and analytics placeholders.
+ * - data/user.ts: the person's content (profile, bio, jobs, projects, contact details).
+ * - .env.local: secrets such as NEXT_PUBLIC_CONTACT_FORM_EMAIL_KEY. Never put keys in this file.
+ */
+import logoImage from "../public/logo_basic.png";
+import type { ISiteConfig } from "@/app/_models/siteConfig";
+
+export const siteConfig: ISiteConfig = {
+    site: {
+        name: "Portfolio Landing Page",
+        // Placeholder, filled in with the SEO work (#364).
+        url: "",
+        logo: {
+            image: logoImage,
+            alt: "CR Logo",
+        },
+    },
+
+    resume: {
+        path: "/Resume.pdf",
+        downloadName: "Resume.pdf",
+    },
+
+    // One entry per nav link. An entry is hidden when its section is switched off.
+    navigation: [
+        {label: "About", path: "/AboutMe", section: "about"},
+        {label: "Experience", path: "/Experience", section: "experience"},
+        {label: "Projects", path: "/Projects", section: "projects"},
+        {label: "Contact", path: "/Contact", section: "contact"},
+    ],
+
+    // Set a section to false to hide its nav item, its home-page links, and to
+    // make its route return the not-found page.
+    sections: {
+        about: true,
+        experience: true,
+        projects: true,
+        articles: true,
+        contact: true,
+    },
+
+    copy: {
+        downloadResume: "Download Resume",
+        viewProjects: "View Projects ->",
+        letsTalk: "Let's Talk",
+        contactButton: "Contact",
+        languages: "Languages",
+        tools: "Tools",
+        availability: {
+            openFullTime: "Open to full time work.",
+            openContract: "Open to contract work.",
+            closed: "Not available for work.",
+        },
+    },
+
+    // The access key is read from NEXT_PUBLIC_CONTACT_FORM_EMAIL_KEY, not from here.
+    contactForm: {
+        endpoint: "https://api.web3forms.com/submit",
+    },
+
+    // Placeholders, filled in with the SEO work (#364).
+    seo: {
+        title: "",
+        description: "",
+        ogImage: "",
+    },
+
+    // Placeholder for the analytics ticket.
+    analytics: {
+        provider: "",
+        id: "",
+    },
+};
+
+export default siteConfig;

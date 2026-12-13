@@ -5,6 +5,7 @@ import Image from "next/image";
 import {IAboutMe} from "@/app/_models/user";
 import ListBlock from "./ListBlock";
 import {SummaryBioMobile} from "./Mobile/SummaryBioMobile";
+import {siteConfig} from "@/site.config";
 
 interface IAboutMeMobileViewProps {
     aboutMe: IAboutMe;
@@ -45,14 +46,14 @@ export const AboutMeMobileView: React.FC<IAboutMeMobileViewProps> = ({
                 <>
                     <div className={styles.skillsContainer}>
                         <ListBlock
-                            title="Languages"
+                            title={siteConfig.copy.languages}
                             listProps={aboutMe.languages}
                             vertical={true}
                         />
                     </div>
                     <div className={styles.skillsContainer}>
                         <ListBlock
-                            title="Tools"
+                            title={siteConfig.copy.tools}
                             listProps={aboutMe.tools}
                             vertical={true}
                         />

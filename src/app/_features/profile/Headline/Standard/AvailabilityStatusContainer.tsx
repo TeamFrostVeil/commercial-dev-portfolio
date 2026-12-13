@@ -1,5 +1,6 @@
 import React from "react";
 import {IWorkStatus} from "@/app/_models/user";
+import {siteConfig} from "@/site.config";
 
 interface IAvailabilityStatusContainerProps {
     availability: IWorkStatus;
@@ -8,6 +9,7 @@ interface IAvailabilityStatusContainerProps {
 export const AvailabilityStatusContainer: React.FC<
     IAvailabilityStatusContainerProps
 > = ({availability}) => {
+    const copy = siteConfig.copy.availability;
     const isOpen =
         availability.contract || availability.fullTime || !availability.notOpen;
 
@@ -36,11 +38,10 @@ export const AvailabilityStatusContainer: React.FC<
             />
             {isOpen ? (
                 <p className={styles.text}>
-                    Open to {availability.fullTime ? "full time" : "contract"}{" "}
-                    work.
+                    {availability.fullTime ? copy.openFullTime : copy.openContract}
                 </p>
             ) : (
-                <p className={styles.text}>Not available for work.</p>
+                <p className={styles.text}>{copy.closed}</p>
             )}
         </div>
     );

@@ -5,6 +5,7 @@ import AvailabilityStatusContainer
     from "@/app/_features/profile/Headline/Standard/AvailabilityStatusContainer";
 import FeaturedProjectStandardView from "@/app/_features/profile/FeaturedProject/FeaturedProjectStandardView";
 import ActionButtonContainer from "@/app/_features/profile/Headline/Standard/ActionButtonContainer";
+import {isSectionEnabled} from "@/app/_utilities/siteSections";
 
 interface IHeadlineStandardViewProps {
     headLine: IProfile;
@@ -24,9 +25,11 @@ export const HeadlineStandardView: React.FC<IHeadlineStandardViewProps> = ({
             <PersonaContainer persona={headLine}/>
             <AvailabilityStatusContainer availability={headLine.workStatus}/>
             <ActionButtonContainer/>
-            <FeaturedProjectStandardView
-                projectWorks={featuredProject}
-            />
+            {isSectionEnabled("projects") && (
+                <FeaturedProjectStandardView
+                    projectWorks={featuredProject}
+                />
+            )}
         </div>
     );
 };
