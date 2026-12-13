@@ -1,4 +1,4 @@
 export const getCurrentYear = () => {
-    let yearDate: Date = new Date();
+    const yearDate: Date = new Date();
     return `${yearDate.getFullYear()}`;
 };

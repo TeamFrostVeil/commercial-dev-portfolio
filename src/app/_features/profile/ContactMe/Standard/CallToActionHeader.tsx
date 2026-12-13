@@ -17,7 +17,7 @@ export const CallToActionHeader: React.FC<ICallToActionHeaderProps> = ({
 
     return (
         <div className={styles.container}>
-            <h2 className={styles.header}>Let's Talk</h2>
+            <h2 className={styles.header}>Let&apos;s Talk</h2>
             <p className={styles.info}>{contactInfo.contactBrief}</p>
         </div>
     );
