@@ -24,12 +24,12 @@ Never commit a real key to the repository.
 - Validates name (at least 2 characters), email (valid format) and message (at least 10 characters) before sending.
 - Posts `access_key`, `name`, `email`, `message`, `subject`, `from_name` and `botcheck` as JSON to the endpoint in `src/site.config.ts` (`contactForm.endpoint`).
 - **Spam trap:** the form has a hidden field that real visitors never see. It is sent to Web3Forms as `botcheck`. Web3Forms rejects the submission when it is filled in, and the form then shows the generic "failed to send" message.
-- **Missing key:** if the variable is unset or empty, the form does not call the API. It shows the "not configured" message from `copy.contactFormNotConfigured` in `src/site.config.ts`.
+- **Missing key:** if the variable is unset or empty, the form does not call the API. It shows the "not configured" message from `copy.contactFormNotConfigured` in `src/site.config.ts`. The `{email}` placeholder in that message is replaced by the address in `contactInfo.email` (`data/user.ts`), shown as a `mailto:` link.
 
 ## Settings in `src/site.config.ts`
 
 | Setting | Purpose |
 |---|---|
 | `contactForm.endpoint` | The Web3Forms submit URL. |
-| `copy.contactFormNotConfigured` | The message shown when the key is missing. |
+| `copy.contactFormNotConfigured` | The message shown when the key is missing. `{email}` is replaced by the contact email link. |
 | `sections.contact` | Turn the whole Contact section off. |

@@ -2,6 +2,7 @@ import React from "react";
 import {act, fireEvent, render, screen} from "@testing-library/react";
 import ContactForm from "./ContactForm";
 import {siteConfig} from "@/site.config";
+import {user} from "../../../../../../data/user";
 
 jest.mock("@/site.config", () => {
     const {siteConfig: actual} = jest.requireActual("@/site.config");
@@ -298,14 +299,14 @@ describe("ContactForm", () => {
     });
 
     describe("unset key", () => {
-        const notConfigured = "Contact form is not configured. Please email me directly.";
+        const notConfiguredText = "The contact form isn't set up yet. Email me at " + user.contactInfo.email + ".";
 
         it("Given_NoKey_When_Submitted_Then_TheApiIsNotCalled", async () => {
             delete process.env[KEY_NAME];
             render(<ContactForm/>);
             fillForm();
             submit();
-            await screen.findByText(notConfigured);
+            await screen.findByRole("alert");
 
             expect(global.fetch).not.toHaveBeenCalled();
         });
@@ -315,8 +316,9 @@ describe("ContactForm", () => {
             render(<ContactForm/>);
             fillForm();
             submit();
+            const alert = await screen.findByRole("alert");
 
-            expect(await screen.findByText(notConfigured)).toBeInTheDocument();
+            expect(alert).toHaveTextContent(notConfiguredText);
         });
 
         it("Given_AnEmptyKey_When_Submitted_Then_ShowsTheNotConfiguredError", async () => {
@@ -325,7 +327,9 @@ describe("ContactForm", () => {
             fillForm();
             submit();
 
-            expect(await screen.findByText(notConfigured)).toBeInTheDocument();
+            const alert = await screen.findByRole("alert");
+
+            expect(alert).toHaveTextContent(notConfiguredText);
         });
 
         it("Given_AWhitespaceKey_When_Submitted_Then_TheApiIsNotCalled", async () => {
@@ -333,9 +337,29 @@ describe("ContactForm", () => {
             render(<ContactForm/>);
             fillForm();
             submit();
-            await screen.findByText(notConfigured);
+            await screen.findByRole("alert");
 
             expect(global.fetch).not.toHaveBeenCalled();
+        });
+
+        it("Given_NoKey_When_Submitted_Then_TheErrorContainsTheEmailLink", async () => {
+            delete process.env[KEY_NAME];
+            render(<ContactForm/>);
+            fillForm();
+            submit();
+            const alert = await screen.findByRole("alert");
+
+            expect(alert.querySelector("a")).toHaveTextContent(user.contactInfo.email);
+        });
+
+        it("Given_NoKey_When_Submitted_Then_TheEmailLinkIsAMailtoLink", async () => {
+            delete process.env[KEY_NAME];
+            render(<ContactForm/>);
+            fillForm();
+            submit();
+            const alert = await screen.findByRole("alert");
+
+            expect(alert.querySelector("a")).toHaveAttribute("href", "mailto:" + user.contactInfo.email);
         });
 
         it("Given_CustomNotConfiguredCopy_When_Submitted_Then_ShowsIt", async () => {
@@ -349,7 +373,7 @@ describe("ContactForm", () => {
         });
 
         afterEach(() => {
-            siteConfig.copy.contactFormNotConfigured = notConfigured;
+            siteConfig.copy.contactFormNotConfigured = "The contact form isn't set up yet. Email me at {email}.";
         });
     });
 

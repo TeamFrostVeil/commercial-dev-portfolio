@@ -4,6 +4,7 @@ import React, {useState} from "react";
 import {useFormik} from "formik";
 import * as Yup from "yup";
 import {siteConfig} from "@/site.config";
+import {user} from "../../../../../../data/user";
 
 interface ContactFormData {
     name: string;
@@ -11,6 +12,24 @@ interface ContactFormData {
     message: string;
     botcheck: string;
 }
+
+/** Placeholder in copy.contactFormNotConfigured that is replaced by the email link. */
+const EMAIL_PLACEHOLDER = "{email}";
+
+/** The not-configured message, with the address shown as a mailto link. */
+const NotConfiguredMessage: React.FC<{template: string; email: string}> = ({template, email}) => {
+    const [before, after] = template.split(EMAIL_PLACEHOLDER);
+    if (after === undefined) {
+        return <>{template}</>;
+    }
+    return (
+        <>
+            {before}
+            <a href={"mailto:" + email} className="underline">{email}</a>
+            {after}
+        </>
+    );
+};
 
 /** Read when the form is submitted, so a missing key is reported instead of posted as undefined. */
 const readAccessKey = (): string =>
@@ -113,7 +132,14 @@ const ContactForm: React.FC = ({}) => {
                 )}
                 {submissionStatus === "error" && (
                     <div className={styles.errorMessage} role="alert">
-                        {errorMessage}
+                        {errorMessage === siteConfig.copy.contactFormNotConfigured ? (
+                            <NotConfiguredMessage
+                                template={errorMessage}
+                                email={user.contactInfo.email}
+                            />
+                        ) : (
+                            errorMessage
+                        )}
                     </div>
                 )}
 
