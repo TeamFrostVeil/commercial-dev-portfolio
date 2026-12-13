@@ -26,7 +26,7 @@ export const CallToActionSocials: React.FC<ICallToActionSocialsProps> = ({
                     <FontAwesomeIcon icon={faEnvelope} size="lg"/>
                     <p className={styles.name}>Replies in 24h</p>
                 </li>
-                {contactInfo.socials.map((social, idx) => (
+                {contactInfo.socials.map((social) => (
                     <li key={social.id} className={styles.url}>
                         <Link href={social.url}>
                             <span>

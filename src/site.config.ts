@@ -51,6 +51,16 @@ export const siteConfig: ISiteConfig = {
         letsTalk: "Let's Talk",
         contactButton: "Contact",
         contactFormNotConfigured: "The contact form isn't set up yet. Email me at {email}.",
+        contactFormSuccess: "Thank you! Your message has been sent successfully.",
+        contactFormFailure: "Failed to send message. Please try again later.",
+        contactFormValidation: {
+            nameRequired: "Name is required",
+            nameTooShort: "Name must be at least 2 characters",
+            emailRequired: "Email is required",
+            emailInvalid: "Invalid email address",
+            messageRequired: "Message is required",
+            messageTooShort: "Message must be at least 10 characters",
+        },
         languages: "Languages",
         tools: "Tools",
         availability: {

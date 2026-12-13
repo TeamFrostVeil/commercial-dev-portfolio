@@ -5,8 +5,9 @@ import AboutMeMobileView from "./AboutMeMobileView";
 
 // Mocking the child components used in AboutMeMobileView
 jest.mock("next/image", () => {
-  const MockedImage = (props: any) => {
+  const MockedImage = (props: React.ImgHTMLAttributes<HTMLImageElement>) => {
     return (
+      // eslint-disable-next-line @next/next/no-img-element
       <img
         {...props}
         alt={props.alt || "mocked-alt"}
@@ -20,7 +21,7 @@ jest.mock("next/image", () => {
 });
 
 jest.mock("./Mobile/SummaryBioMobile", () => ({
-  SummaryBioMobile: ({ elevator, theme, moreButton, setMoreButton }: any) => (
+  SummaryBioMobile: ({ elevator, moreButton, setMoreButton }: { elevator: string[]; moreButton: boolean; setMoreButton: (value: boolean) => void }) => (
     <div>
       <p>{elevator}</p>
       <button onClick={() => setMoreButton(!moreButton)}>Toggle</button>
@@ -29,7 +30,7 @@ jest.mock("./Mobile/SummaryBioMobile", () => ({
 }));
 jest.mock("./ListBlock", () => ({
   __esModule: true,
-  default: ({ title, listProps }: any) => (
+  default: ({ title, listProps }: { title: string; listProps: string[] }) => (
     <div>
       <h3>{title}</h3>
       <ul>

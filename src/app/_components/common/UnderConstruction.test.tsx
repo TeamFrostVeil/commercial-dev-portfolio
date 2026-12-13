@@ -1,6 +1,5 @@
 import React from "react";
-import {getByTestId, render} from "@testing-library/react";
-import ContentContainer from "./ContentContainer";
+import {render} from "@testing-library/react";
 import UnderConstruction from "./UnderConstruction";
 
 describe("UnderConstruction Tests", () => {

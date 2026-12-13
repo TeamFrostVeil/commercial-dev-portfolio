@@ -6,7 +6,6 @@ interface IMoreButtonProps {
 }
 
 export const MoreButton: React.FC<IMoreButtonProps> = ({
-  moreButton,
   setMoreButton,
 }) => {
   const handleMoreButton = () => {

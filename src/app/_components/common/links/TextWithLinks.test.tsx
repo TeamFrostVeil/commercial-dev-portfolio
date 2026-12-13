@@ -2,12 +2,11 @@ import React from "react";
 import { render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom"; // Import for jest-dom matchers
 import TextWithLink from "./TextWithLinks";
-import { LinkText } from "./LinkText";
 
 // Mock the LinkText component to isolate testing
 jest.mock("./LinkText", () => ({
   __esModule: true,
-  LinkText: (props: any) => <a href={props.url}>{props.urlText}</a>,
+  LinkText: (props: { url: string; urlText: string }) => <a href={props.url}>{props.urlText}</a>,
 }));
 
 describe("TextWithLink Component", () => {

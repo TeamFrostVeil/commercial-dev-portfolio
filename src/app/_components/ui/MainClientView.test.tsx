@@ -2,13 +2,6 @@ import React from "react";
 import {act, render, screen} from "@testing-library/react";
 import MainClientView from "./MainClientView";
 
-const userMock = {
-    profile: {
-        name: "Chris Reichert",
-        logo: {image: "/logo.png", alt: "Logo"},
-    },
-};
-
 jest.mock("../../../../data/user", () => ({
     user: {
         profile: {

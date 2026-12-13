@@ -1,3 +1,6 @@
+import type {StaticImageData} from "next/image";
+import type {IconDefinition} from "@fortawesome/fontawesome-svg-core";
+
 export interface IUserData {
     profile: IProfile;
     aboutMe: IAboutMe;
@@ -26,7 +29,7 @@ export interface IAboutMe {
     elevator: string[];
     languages: string[];
     tools: string[];
-    profileImage: any;
+    profileImage: StaticImageData | string;
 }
 
 export interface IJobInfo {
@@ -57,16 +60,16 @@ export interface ISocialInfo {
     id: string;
     name: string;
     url: string;
-    icon?: any;
+    icon: IconDefinition;
 }
 
 export interface IUrl {
     name: string;
     url: string;
-    icon?: any;
+    icon: IconDefinition;
 }
 
 export interface IImageData {
-    image: any;
+    image: StaticImageData | string;
     alt: string;
 }

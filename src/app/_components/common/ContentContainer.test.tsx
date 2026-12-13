@@ -1,5 +1,5 @@
 import React from "react";
-import {getByTestId, render} from "@testing-library/react";
+import {render} from "@testing-library/react";
 import ContentContainer from "./ContentContainer";
 
 describe("ContentContainer Tests", () => {

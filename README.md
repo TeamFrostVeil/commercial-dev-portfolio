@@ -38,7 +38,8 @@ Other commands:
 |---|---|
 | `npm run build` | Builds the site for production. |
 | `npm run start` | Serves the production build (run `npm run build` first). |
-| `npm test` | Runs the unit tests with coverage. |
+| `npm test` | Runs the unit tests. |
+| `npm run test:coverage` | Runs the unit tests with coverage and checks the coverage thresholds in `jest.config.js`. |
 | `npm run type-check` | Checks TypeScript types. |
 | `npm run lint` | Runs ESLint. |
 
@@ -51,6 +52,8 @@ NEXT_PUBLIC_CONTACT_FORM_EMAIL_KEY=<your access key>
 ```
 
 Do not commit a real key. Because the name starts with `NEXT_PUBLIC_`, the value is built into the site, so rebuild after you change it.
+
+See [docs/contact-form.md](docs/contact-form.md) for the contact form provider, the key, and how the form behaves.
 
 The committed `.env.development` and `.env.production` files also define this variable. `.env.local` overrides them on your machine.
 

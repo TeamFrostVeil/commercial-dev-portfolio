@@ -5,7 +5,7 @@ import HeaderLinkText from "./HeaderLinkText";
 
 jest.mock("../headers/HeaderLogoText", () => ({
   __esModule: true,
-  default: (props: any) => <div data-testid="header-logo-text">{props.text}</div>,
+  default: (props: { text: string }) => <div data-testid="header-logo-text">{props.text}</div>,
 }));
 
 describe("HeaderLinkText Component", () => {

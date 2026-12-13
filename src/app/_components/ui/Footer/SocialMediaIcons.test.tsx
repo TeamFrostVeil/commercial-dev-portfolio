@@ -4,7 +4,6 @@ import {SocialMediaIcons} from "./SocialMediaIcons"; // Adjust the import path a
 import {ISocialInfo} from "@/app/_models/user";
 import {library} from "@fortawesome/fontawesome-svg-core";
 import {faTwitter, faLinkedin} from "@fortawesome/free-brands-svg-icons";
-import Link from "next/link";
 
 // Add FontAwesome icons to the library for testing
 library.add(faTwitter, faLinkedin);

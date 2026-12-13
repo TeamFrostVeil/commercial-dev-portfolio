@@ -5,7 +5,7 @@ import SummaryBio from "./Standard/SummaryBio";
 import Skills from "./Standard/Skills";
 import ButtonGeneric from "@/app/_components/common/buttons/ButtonGeneric";
 import {siteConfig} from "@/site.config";
-import {isSectionEnabled} from "@/app/_utilities/siteSections";
+import {getSectionPath, isSectionEnabled} from "@/app/_utilities/siteSections";
 
 interface IAboutMeStandardViewProps {
     aboutMe: IAboutMe;
@@ -14,6 +14,7 @@ interface IAboutMeStandardViewProps {
 export const AboutMeStandardView: React.FC<IAboutMeStandardViewProps> = ({
                                                                              aboutMe,
                                                                          }) => {
+    const contactPath = getSectionPath("contact");
     const styles = {
         bioContainer: `hidden sm:flex justify-start w-full`,
         summaryContainer: `w-full`,
@@ -46,10 +47,10 @@ export const AboutMeStandardView: React.FC<IAboutMeStandardViewProps> = ({
                         download={siteConfig.resume.downloadName}
                     />
 
-                    {isSectionEnabled("contact") && (
+                    {isSectionEnabled("contact") && contactPath && (
                         <ButtonGeneric
                             text={siteConfig.copy.contactButton}
-                            url={"/Contact"}
+                            url={contactPath}
                             isPrimary={false}
                             download={false}
                         />

@@ -19,9 +19,7 @@ describe("SummaryBioMobile component", () => {
   //   });
 
   test("displays each elevator pitch text correctly", () => {
-    render(<SummaryBioMobile elevator={mockElevator}  moreButton={false} setMoreButton={function (click: boolean): void {
-      throw new Error("Function not implemented.");
-    } } />);
+    render(<SummaryBioMobile elevator={mockElevator}  moreButton={false} setMoreButton={jest.fn()} />);
 
     mockElevator.forEach((text) => {
       expect(screen.getByText(text)).toBeInTheDocument();
@@ -36,9 +34,7 @@ describe("SummaryBioMobile component", () => {
   //   });
 
   test("renders correctly with an empty elevator array", () => {
-    render(<SummaryBioMobile elevator={[]}  moreButton={false} setMoreButton={function (click: boolean): void {
-      throw new Error("Function not implemented.");
-    } } />);
+    render(<SummaryBioMobile elevator={[]}  moreButton={false} setMoreButton={jest.fn()} />);
 
     const paragraphElements = screen.queryAllByRole("paragraph");
     expect(paragraphElements).toHaveLength(0);
