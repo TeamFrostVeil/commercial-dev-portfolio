@@ -74,10 +74,13 @@ const ContactForm: React.FC = () => {
         // Form Field Shared Styles
         label: "block text-sm font-medium text-text dark:text-text-dark text-left",
         inputBase:
-            "mt-1 block w-full px-3 py-2 text-text dark:text-text-dark border shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors",
-        inputValid: "border-gray-300 dark:border-primary",
-        inputInvalid: "border-red-500",
-        errorText: "mt-1 text-sm text-red-600",
+            "mt-1 block w-full px-3 py-2 bg-text-light dark:bg-background-dark text-text dark:text-text-dark " +
+            "placeholder:text-primary dark:placeholder:text-border-light border shadow-sm focus:outline-none " +
+            "focus:ring-2 focus:ring-primary-dark focus:border-primary-dark " +
+            "dark:focus:ring-border-dark dark:focus:border-border-dark transition-colors",
+        inputValid: "border-border dark:border-border-light",
+        inputInvalid: "border-red-500 dark:border-red-400",
+        errorText: "mt-1 text-sm text-red-600 dark:text-red-400",
 
         // Submit Section
         submitWrapper: "flex flex-col w-1/3 gap-4 mt-6",
