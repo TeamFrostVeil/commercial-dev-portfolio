@@ -14,8 +14,9 @@ import type { ISiteConfig } from "@/app/_models/siteConfig";
 export const siteConfig: ISiteConfig = {
     site: {
         name: "Portfolio Landing Page",
-        // Placeholder, filled in with the SEO work (#364).
-        url: "",
+        // Public address of the deployed site, used for canonical, Open Graph,
+        // sitemap and robots URLs. Replace the example with the real domain.
+        url: "https://example.com",
         logo: {
             image: logoImage,
             alt: "CR Logo",
@@ -75,10 +76,11 @@ export const siteConfig: ISiteConfig = {
         endpoint: "https://api.web3forms.com/submit",
     },
 
-    // Placeholders, filled in with the SEO work (#364).
+    // Search and social metadata. Pages add their own title in front of seo.title.
     seo: {
-        title: "",
-        description: "",
+        title: "Portfolio Landing Page",
+        description: "A portfolio site with pages for an introduction, work experience, projects, articles, and contact.",
+        // Optional: path or URL of a custom social preview image. Leave empty to use the generated card.
         ogImage: "",
     },
 

@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, {useSyncExternalStore} from "react";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {useTheme} from "next-themes";
 import {faMoon, faSun} from "@fortawesome/free-solid-svg-icons";
@@ -16,12 +16,19 @@ interface INavBarProps {
     showThemeChange: boolean;
 }
 
+const subscribeToNothing = () => () => undefined;
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
+
 export const NavBar: React.FC<INavBarProps> = ({
                                                    navigations,
                                                    logo,
                                                    showThemeChange,
                                                }) => {
     const {systemTheme, theme, setTheme} = useTheme();
+    // The saved theme is only known in the browser, so the server HTML and the first
+    // client render show a placeholder. The real icon is shown once mounted.
+    const mounted = useSyncExternalStore(subscribeToNothing, getClientSnapshot, getServerSnapshot);
 
     const styles = {
         lightText: `text-text-dark`,
@@ -29,6 +36,14 @@ export const NavBar: React.FC<INavBarProps> = ({
     };
 
     const renderThemeChanger = () => {
+        if (!mounted) {
+            return (
+                <button type="button" className={styles.darkText} aria-hidden="true" tabIndex={-1}>
+                    <FontAwesomeIcon icon={faMoon} className="invisible"/>
+                </button>
+            );
+        }
+
         const currentTheme = theme === "system" ? systemTheme : theme;
 
         if (currentTheme === "dark") {
