@@ -44,11 +44,35 @@ const IDLE: SubmissionState = {status: "idle"};
 const readAccessKey = (): string =>
     (process.env.NEXT_PUBLIC_CONTACT_FORM_EMAIL_KEY ?? "").trim();
 
-/** The message the provider sent back for a rejected submission, if it sent one. */
-const rejectionMessage = (data: {message?: unknown}): string =>
-    typeof data.message === "string" && data.message.trim() !== ""
-        ? data.message
+/** Longest provider rejection message shown to the visitor; anything longer falls back to the generic failure copy. */
+const MAX_REJECTION_MESSAGE_LENGTH = 200;
+
+/** The provider's reply body, or undefined when it is missing or not valid JSON. */
+const readJsonBody = async (response: Response): Promise<unknown> => {
+    try {
+        return await response.json();
+    } catch {
+        return undefined;
+    }
+};
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+    typeof value === "object" && value !== null;
+
+/**
+ * The message the provider sent back for a rejected submission, trimmed, when it is a
+ * non-empty string of at most MAX_REJECTION_MESSAGE_LENGTH characters. Otherwise the generic failure copy.
+ */
+const rejectionMessage = (data: unknown): string => {
+    const message = isRecord(data) ? data.message : undefined;
+    if (typeof message !== "string") {
+        return siteConfig.copy.contactFormFailure;
+    }
+    const trimmed = message.trim();
+    return trimmed.length > 0 && trimmed.length <= MAX_REJECTION_MESSAGE_LENGTH
+        ? trimmed
         : siteConfig.copy.contactFormFailure;
+};
 
 const buildValidationSchema = () => {
     const messages = siteConfig.copy.contactFormValidation;
@@ -120,7 +144,17 @@ const ContactForm: React.FC = () => {
                     }),
                 });
 
-                const data = await response.json();
+                // Any non-2xx reply (JSON, HTML, or empty) gets the generic failure copy; its body is never read or shown.
+                if (!response.ok) {
+                    setSubmission({status: "error", message: siteConfig.copy.contactFormFailure});
+                    return;
+                }
+
+                const data = await readJsonBody(response);
+                if (!isRecord(data)) {
+                    setSubmission({status: "error", message: siteConfig.copy.contactFormFailure});
+                    return;
+                }
 
                 if (data.success) {
                     setSubmission({status: "success"});
@@ -141,7 +175,7 @@ const ContactForm: React.FC = () => {
         }`;
 
     return (
-        <section role="region" aria-label="Contact form" id="contact-form" className={styles.container}>
+        <section role="region" aria-label={siteConfig.copy.contactFormLabels.formAriaLabel} id="contact-form" className={styles.container}>
             <div className={styles.innerWrapper}>
 
                 {/* Success / Error Messages */}
@@ -166,13 +200,13 @@ const ContactForm: React.FC = () => {
 
                 <form onSubmit={formik.handleSubmit} className="space-y-6" noValidate>
                     <p id="form-instructions" className="sr-only">
-                        Complete the form below to send a message. All fields are required.
+                        {siteConfig.copy.contactFormLabels.instructions}
                     </p>
 
                     {/* Name Field */}
                     <div>
                         <label htmlFor="name" className={styles.label}>
-                            Name
+                            {siteConfig.copy.contactFormLabels.name}
                         </label>
                         <input
                             id="name"
@@ -196,7 +230,7 @@ const ContactForm: React.FC = () => {
                     {/* Email Field */}
                     <div>
                         <label htmlFor="email" className={styles.label}>
-                            Email
+                            {siteConfig.copy.contactFormLabels.email}
                         </label>
                         <input
                             id="email"
@@ -220,7 +254,7 @@ const ContactForm: React.FC = () => {
                     {/* Message Field */}
                     <div>
                         <label htmlFor="message" className={styles.label}>
-                            Message
+                            {siteConfig.copy.contactFormLabels.message}
                         </label>
                         <textarea
                             id="message"
@@ -256,7 +290,7 @@ const ContactForm: React.FC = () => {
                             disabled={formik.isSubmitting}
                             className={styles.submitButton}
                         >
-                            {formik.isSubmitting ? "Sending..." : "Send Message"}
+                            {formik.isSubmitting ? siteConfig.copy.contactFormLabels.submitting : siteConfig.copy.contactFormLabels.submit}
                         </button>
                     </div>
                 </form>

@@ -17,7 +17,7 @@ jest.mock("@/site.config", () => {
 
 const KEY_NAME = "NEXT_PUBLIC_CONTACT_FORM_EMAIL_KEY";
 const TEST_KEY = "test-access-key";
-const SUCCESS_RESPONSE = {json: async () => ({success: true})};
+const SUCCESS_RESPONSE = {ok: true, json: async () => ({success: true})};
 
 const field = (label: string) => screen.getByLabelText(label);
 const honeypot = (container: HTMLElement) => container.querySelector<HTMLInputElement>('input[name="botcheck"]')!;
@@ -204,7 +204,7 @@ describe("ContactForm", () => {
 
     describe("failed submit", () => {
         it("Given_TheApiRejectsWithAMessage_When_Submitted_Then_ShowsThatMessage", async () => {
-            global.fetch = jest.fn().mockResolvedValue({json: async () => ({success: false, message: "Rejected"})});
+            global.fetch = jest.fn().mockResolvedValue({ok: true, json: async () => ({success: false, message: "Rejected"})});
             render(<ContactForm/>);
             fillForm();
             submit();
@@ -213,7 +213,7 @@ describe("ContactForm", () => {
         });
 
         it("Given_TheApiRejectsWithoutAMessage_When_Submitted_Then_ShowsTheFailureMessage", async () => {
-            global.fetch = jest.fn().mockResolvedValue({json: async () => ({success: false})});
+            global.fetch = jest.fn().mockResolvedValue({ok: true, json: async () => ({success: false})});
             render(<ContactForm/>);
             fillForm();
             submit();
@@ -222,7 +222,7 @@ describe("ContactForm", () => {
         });
 
         it("Given_TheApiRejectsWithABlankMessage_When_Submitted_Then_ShowsTheFailureMessage", async () => {
-            global.fetch = jest.fn().mockResolvedValue({json: async () => ({success: false, message: "  "})});
+            global.fetch = jest.fn().mockResolvedValue({ok: true, json: async () => ({success: false, message: "  "})});
             render(<ContactForm/>);
             fillForm();
             submit();
@@ -456,6 +456,243 @@ describe("ContactForm", () => {
             expect(await screen.findByText("Form is off.")).toBeInTheDocument();
         });
 
+    });
+
+
+    describe("non-2xx responses", () => {
+        const RAW_TEXT = "Raw provider failure text";
+
+        const submitWith = (response: unknown) => {
+            global.fetch = jest.fn().mockResolvedValue(response);
+            render(<ContactForm/>);
+            fillForm("Kept Name", "kept@example.com", "A kept message long enough.");
+            submit();
+        };
+
+        const nonJsonBody = jest.fn(async () => {
+            throw new SyntaxError("Unexpected token < in JSON");
+        });
+
+        const cases: [string, unknown][] = [
+            ["JsonBody", {ok: false, status: 400, json: async () => ({success: false, message: RAW_TEXT})}],
+            ["HtmlBody", {ok: false, status: 502, json: nonJsonBody, text: async () => "<html>" + RAW_TEXT + "</html>"}],
+            ["EmptyBody", {ok: false, status: 500, json: nonJsonBody, text: async () => ""}],
+        ];
+
+        it.each(cases)("Given_ANon2xxResponseWith%s_When_Submitted_Then_ShowsTheFailureMessage", async (_kind, response) => {
+            submitWith(response);
+
+            expect(await screen.findByText(FAILURE_TEXT)).toBeInTheDocument();
+        });
+
+        it.each(cases)("Given_ANon2xxResponseWith%s_When_Submitted_Then_TheRawBodyIsNotShown", async (_kind, response) => {
+            submitWith(response);
+            await screen.findByText(FAILURE_TEXT);
+
+            expect(document.body).not.toHaveTextContent(RAW_TEXT);
+        });
+
+        it.each(cases)("Given_ANon2xxResponseWith%s_When_Submitted_Then_TheEnteredTextIsKept", async (_kind, response) => {
+            submitWith(response);
+            await screen.findByText(FAILURE_TEXT);
+
+            expect([field("Name"), field("Email"), field("Message")].map((input) => (input as HTMLInputElement).value))
+                .toEqual(["Kept Name", "kept@example.com", "A kept message long enough."]);
+        });
+
+        it("Given_ANon2xxJsonResponse_When_Submitted_Then_TheBodyIsNotRead", async () => {
+            const json = jest.fn(async () => ({success: false, message: RAW_TEXT}));
+            submitWith({ok: false, status: 400, json});
+            await screen.findByText(FAILURE_TEXT);
+
+            expect(json).not.toHaveBeenCalled();
+        });
+
+        it("Given_ANon2xxResponse_When_ALaterSubmitSucceeds_Then_TheErrorIsCleared", async () => {
+            global.fetch = jest.fn()
+                .mockResolvedValueOnce({ok: false, status: 500, json: async () => ({})})
+                .mockResolvedValueOnce(SUCCESS_RESPONSE);
+            render(<ContactForm/>);
+            fillForm();
+            submit();
+            await screen.findByText(FAILURE_TEXT);
+            submit();
+            await waitForSuccess();
+
+            expect(screen.queryByText(FAILURE_TEXT)).not.toBeInTheDocument();
+        });
+    });
+
+    describe("2xx responses with an unreadable body", () => {
+        it("Given_A2xxResponseWithANonJsonBody_When_Submitted_Then_ShowsTheFailureMessage", async () => {
+            global.fetch = jest.fn().mockResolvedValue({
+                ok: true,
+                json: async () => {
+                    throw new SyntaxError("Unexpected token < in JSON");
+                },
+            });
+            render(<ContactForm/>);
+            fillForm();
+            submit();
+
+            expect(await screen.findByText(FAILURE_TEXT)).toBeInTheDocument();
+        });
+
+        it("Given_A2xxResponseWithANullBody_When_Submitted_Then_ShowsTheFailureMessage", async () => {
+            global.fetch = jest.fn().mockResolvedValue({ok: true, json: async () => null});
+            render(<ContactForm/>);
+            fillForm();
+            submit();
+
+            expect(await screen.findByText(FAILURE_TEXT)).toBeInTheDocument();
+        });
+    });
+
+    describe("rejection messages", () => {
+        const rejectWith = (message: unknown) => {
+            global.fetch = jest.fn().mockResolvedValue({ok: true, json: async () => ({success: false, message})});
+            render(<ContactForm/>);
+            fillForm("Kept Name", "kept@example.com", "A kept message long enough.");
+            submit();
+        };
+
+        const EXACTLY_200 = "a".repeat(200);
+
+        const shown: [string, string, string][] = [
+            ["AValidMessage", "Try again tomorrow", "Try again tomorrow"],
+            ["AMessageWithSurroundingWhitespace", "  Try again tomorrow \n", "Try again tomorrow"],
+            ["AnExactly200CharacterMessage", EXACTLY_200, EXACTLY_200],
+            ["A200CharacterMessageWithWhitespace", "  " + EXACTLY_200 + "  ", EXACTLY_200],
+        ];
+
+        it.each(shown)("Given_ARejectionWith%s_When_Submitted_Then_ShowsTheTrimmedMessage", async (_kind, message, expected) => {
+            rejectWith(message);
+
+            expect(await screen.findByRole("alert")).toHaveTextContent(expected);
+        });
+
+        it("Given_ARejectionWithSurroundingWhitespace_When_Submitted_Then_TheWhitespaceIsTrimmed", async () => {
+            rejectWith("  Try again tomorrow  ");
+            const alert = await screen.findByRole("alert");
+
+            expect(alert.textContent).toBe("Try again tomorrow");
+        });
+
+        it("Given_ARejectionWithHtmlMarkup_When_Submitted_Then_TheMarkupIsShownAsPlainText", async () => {
+            rejectWith("<b>Blocked</b><img src=x>");
+            const alert = await screen.findByRole("alert");
+
+            expect(alert.textContent).toBe("<b>Blocked</b><img src=x>");
+        });
+
+        it("Given_ARejectionWithHtmlMarkup_When_Submitted_Then_NoElementsAreInjected", async () => {
+            rejectWith("<b>Blocked</b><img src=x>");
+            const alert = await screen.findByRole("alert");
+
+            expect(alert.children).toHaveLength(0);
+        });
+
+        const fallback: [string, unknown][] = [
+            ["AnEmptyMessage", ""],
+            ["AWhitespaceOnlyMessage", "   \t\n "],
+            ["ANullMessage", null],
+            ["ANumberMessage", 42],
+            ["AnObjectMessage", {text: "Rejected"}],
+            ["AnArrayMessage", ["Rejected"]],
+            ["ABooleanMessage", true],
+            ["A201CharacterMessage", "a".repeat(201)],
+            ["A3000CharacterMessage", "a".repeat(3000)],
+        ];
+
+        it.each(fallback)("Given_ARejectionWith%s_When_Submitted_Then_ShowsTheFailureMessage", async (_kind, message) => {
+            rejectWith(message);
+
+            expect(await screen.findByText(FAILURE_TEXT)).toBeInTheDocument();
+        });
+
+        it.each(fallback)("Given_ARejectionWith%s_When_Submitted_Then_TheEnteredTextIsKept", async (_kind, message) => {
+            rejectWith(message);
+            await screen.findByRole("alert");
+
+            expect([field("Name"), field("Email"), field("Message")].map((input) => (input as HTMLInputElement).value))
+                .toEqual(["Kept Name", "kept@example.com", "A kept message long enough."]);
+        });
+
+        it("Given_ARejection_When_ALaterSubmitSucceeds_Then_TheErrorIsCleared", async () => {
+            global.fetch = jest.fn()
+                .mockResolvedValueOnce({ok: true, json: async () => ({success: false, message: "Rejected"})})
+                .mockResolvedValueOnce(SUCCESS_RESPONSE);
+            render(<ContactForm/>);
+            fillForm();
+            submit();
+            await screen.findByText("Rejected");
+            submit();
+            await waitForSuccess();
+
+            expect(screen.queryByText("Rejected")).not.toBeInTheDocument();
+        });
+
+        it("Given_ARejection_When_Submitted_Then_TheErrorIsAnAlert", async () => {
+            rejectWith("Rejected");
+
+            expect(await screen.findByRole("alert")).toHaveTextContent("Rejected");
+        });
+    });
+
+    describe("labels from the site config", () => {
+        it("Given_TheDefaultLabels_When_Rendered_Then_TheRegionIsNamedContactForm", () => {
+            render(<ContactForm/>);
+
+            expect(screen.getByRole("region", {name: "Contact form"})).toBeInTheDocument();
+        });
+
+        it("Given_TheDefaultLabels_When_Rendered_Then_TheInstructionsMatchTheCurrentSite", () => {
+            const {container} = render(<ContactForm/>);
+
+            expect(container.querySelector("#form-instructions")).toHaveTextContent(
+                "Complete the form below to send a message. All fields are required.",
+            );
+        });
+
+        it.each([["Name"], ["Email"], ["Message"]])(
+            "Given_TheDefaultLabels_When_Rendered_Then_The%sFieldHasItsLabel",
+            (label) => {
+                render(<ContactForm/>);
+
+                expect(field(label)).toBeInTheDocument();
+            },
+        );
+
+        it("Given_CustomLabels_When_Rendered_Then_TheRegionUsesTheCustomName", () => {
+            siteConfig.copy.contactFormLabels = {...DEFAULT_COPY.contactFormLabels, formAriaLabel: "Write to me"};
+            render(<ContactForm/>);
+
+            expect(screen.getByRole("region", {name: "Write to me"})).toBeInTheDocument();
+        });
+
+        it("Given_CustomLabels_When_Rendered_Then_TheNameFieldUsesTheCustomLabel", () => {
+            siteConfig.copy.contactFormLabels = {...DEFAULT_COPY.contactFormLabels, name: "Your name"};
+            render(<ContactForm/>);
+
+            expect(field("Your name")).toBeInTheDocument();
+        });
+
+        it("Given_CustomLabels_When_Rendered_Then_TheSubmitButtonUsesTheCustomText", () => {
+            siteConfig.copy.contactFormLabels = {...DEFAULT_COPY.contactFormLabels, submit: "Send it"};
+            render(<ContactForm/>);
+
+            expect(sendButton("Send it")).toBeInTheDocument();
+        });
+
+        it("Given_CustomLabels_When_ASubmitIsInFlight_Then_TheButtonUsesTheCustomSubmittingText", async () => {
+            siteConfig.copy.contactFormLabels = {...DEFAULT_COPY.contactFormLabels, submitting: "Working..."};
+            global.fetch = jest.fn().mockReturnValue(new Promise(() => undefined));
+            render(<ContactForm/>);
+            fillForm();
+            submit();
+
+            expect(await screen.findByRole("button", {name: "Working..."})).toBeDisabled();
+        });
     });
 
     describe("submit button", () => {

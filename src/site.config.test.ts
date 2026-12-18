@@ -47,4 +47,16 @@ describe("siteConfig", () => {
             "Tools",
         ]);
     });
+
+    it("Given_DefaultConfig_When_Read_Then_ContactFormLabelsMatchTheCurrentSite", () => {
+        expect(siteConfig.copy.contactFormLabels).toEqual({
+            formAriaLabel: "Contact form",
+            instructions: "Complete the form below to send a message. All fields are required.",
+            name: "Name",
+            email: "Email",
+            message: "Message",
+            submit: "Send Message",
+            submitting: "Sending...",
+        });
+    });
 });

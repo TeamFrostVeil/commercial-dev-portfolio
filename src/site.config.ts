@@ -62,6 +62,15 @@ export const siteConfig: ISiteConfig = {
             messageRequired: "Message is required",
             messageTooShort: "Message must be at least 10 characters",
         },
+        contactFormLabels: {
+            formAriaLabel: "Contact form",
+            instructions: "Complete the form below to send a message. All fields are required.",
+            name: "Name",
+            email: "Email",
+            message: "Message",
+            submit: "Send Message",
+            submitting: "Sending...",
+        },
         languages: "Languages",
         tools: "Tools",
         availability: {
