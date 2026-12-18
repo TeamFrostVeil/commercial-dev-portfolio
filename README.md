@@ -63,18 +63,25 @@ Site-wide settings live in `src/site.config.ts`. The person's content (profile, 
 
 | Setting | What it controls |
 |---|---|
-| `site.name` | The site name. |
-| `site.url` | The site URL. A placeholder for now. |
+| `site.name` | The site name. Also used as the site title when `seo.title` is empty, and on the social preview image. |
+| `site.url` | The public address of the deployed site (for example `https://example.com`). Used for canonical, Open Graph and Twitter URLs, `sitemap.xml` and `robots.txt`. If it is empty or invalid, `http://localhost:3000` is used instead. |
 | `site.logo` | The logo image and its alt text. |
 | `resume` | The resume file path and the name used when it is downloaded. |
 | `navigation` | The nav links: label, path and the section each link belongs to. |
-| `sections` | On/off switches for `about`, `experience`, `projects`, `articles` and `contact`. A section set to `false` hides its nav item and its home-page links, and its route shows the not-found page. |
+| `sections` | On/off switches for `about`, `experience`, `projects`, `articles` and `contact`. A section set to `false` hides its nav item and its home-page links, and its route returns HTTP 404 with the not-found page. A switched-off section is also left out of `sitemap.xml`. |
 | `copy` | UI text and button labels, such as "Download Resume" and the availability messages. |
 | `contactForm.endpoint` | The URL the contact form posts to. The access key is read from the environment variable above, not from this file. |
-| `seo` | Title, description and share image. Placeholders for now. |
+| `seo` | `title`: the site title, shown after each page title. `description`: the site description, used as the site-wide description, on the social preview image and in JSON-LD. `ogImage`: optional path or URL of a custom social preview image; leave it empty to use the generated 1200x630 card. |
 | `analytics` | Analytics provider and ID. Placeholders for now. |
 
 Never put keys or other secrets in `src/site.config.ts`.
+
+## SEO and metadata
+
+- The root layout exports site-wide metadata built by `src/app/_utilities/metadata.ts` from `site.name`, `site.url` and `seo` in `src/site.config.ts`.
+- Each page sets its own title and description in its `page.tsx` (see `pageSeo` in `src/app/_utilities/metadata.ts`). Page titles follow the pattern `Page | seo.title`.
+- The root layout also renders JSON-LD (`WebSite` and `Person`) built from `src/site.config.ts` and `data/user.ts`.
+- `src/app/icon.svg` and `src/app/apple-icon.png` are neutral placeholder icons. Replace them to use your own.
 
 ## Content customization
 
@@ -107,12 +114,18 @@ src/app/
   layout.tsx            Root layout: theme, header and footer
   page.tsx              Home page
   not-found.tsx         Not-found (404) page
+  sitemap.ts            /sitemap.xml: home plus the sections that are switched on
+  robots.ts             /robots.txt, with the sitemap link
+  icon.svg              Favicon (neutral </> mark)
+  apple-icon.png        180x180 app icon
+  opengraph-image.tsx   Generated social preview image
+  twitter-image.tsx     Generated Twitter preview image
   error.tsx             Error page
   (public)/             AboutMe, Experience, Projects, Articles and Contact routes
   _components/          Shared UI: header, navigation, footer, containers
   _features/            Page sections
   _models/              TypeScript types
-  _utilities/           Helpers
+  _utilities/           Helpers, including metadata.ts and structuredData.ts (JSON-LD)
   _styles/              Global styles
 ```
 

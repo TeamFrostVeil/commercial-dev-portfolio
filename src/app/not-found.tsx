@@ -1,6 +1,9 @@
 import React from "react";
 import ButtonGeneric from "@/app/_components/common/buttons/ButtonGeneric";
 import StatusPage from "@/app/_components/common/StatusPage";
+import {buildPageMetadata, pageSeo} from "@/app/_utilities/metadata";
+
+export const metadata = buildPageMetadata(pageSeo.notFound);
 
 /** Shown for unknown URLs and for sections switched off in src/site.config.ts. */
 const NotFound: React.FC = () => {

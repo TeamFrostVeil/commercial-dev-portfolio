@@ -1,30 +1,32 @@
-"use client";
-
 import './_styles/globals.css'
-import { Inter } from "next/font/google";
-import { ThemeProvider } from "next-themes";
-import MainClientView from "./_components/ui/MainClientView";
+import {Inter} from "next/font/google";
+import ThemeProviders from "./_components/ui/ThemeProviders";
+import Header from "./_components/ui/Header";
+import Footer from "./_components/ui/Footer";
+import JsonLd from "./_components/common/JsonLd";
+import {buildRootMetadata} from "./_utilities/metadata";
+import {user} from "../../data/user";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({subsets: ["latin"]});
 
+export const metadata = buildRootMetadata();
 
-// formally MyApp
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
-        <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
-        >
-          <MainClientView>{children}</MainClientView>
-        </ThemeProvider>
+        <ThemeProviders>
+          <div className="m-auto min-h-screen text-text">
+            <Header profileMain={user}/>
+            <div>{children}</div>
+            <Footer profileMain={user}/>
+          </div>
+        </ThemeProviders>
+        <JsonLd/>
       </body>
     </html>
   );
