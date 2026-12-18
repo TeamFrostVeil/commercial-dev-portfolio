@@ -1,0 +1,90 @@
+/**
+ * @jest-environment node
+ */
+import {NextRequest} from "next/server";
+import {siteConfig} from "@/site.config";
+import type {SectionId} from "@/app/_models/siteConfig";
+import {getSectionForPath, proxy} from "./proxy";
+
+const request = (path: string) => new NextRequest(new URL(path, "http://localhost:3000"));
+
+const rewriteTarget = (path: string): string | null => {
+    const response = proxy(request(path));
+    return response.headers.get("x-middleware-rewrite");
+};
+
+describe("getSectionForPath", () => {
+    it("Given_ASectionRoute_When_LookedUp_Then_TheSectionIsReturned", () => {
+        expect(getSectionForPath("/Articles")).toBe("articles");
+    });
+
+    it("Given_ASectionRouteInLowerCase_When_LookedUp_Then_TheSectionIsReturned", () => {
+        expect(getSectionForPath("/projects")).toBe("projects");
+    });
+
+    it("Given_ASectionRouteWithATrailingSlash_When_LookedUp_Then_TheSectionIsReturned", () => {
+        expect(getSectionForPath("/Contact/")).toBe("contact");
+    });
+
+    it("Given_APathThatIsNotASectionRoute_When_LookedUp_Then_NoSectionIsReturned", () => {
+        expect(getSectionForPath("/")).toBeUndefined();
+    });
+});
+
+describe("proxy", () => {
+    const sections: SectionId[] = ["about", "experience", "projects", "articles", "contact"];
+
+    beforeEach(() => {
+        sections.forEach((section) => {
+            siteConfig.sections[section] = true;
+        });
+    });
+
+    it("Given_ArticlesSwitchedOff_When_ArticlesIsRequested_Then_ItIsRewrittenToTheNotFoundRoute", () => {
+        siteConfig.sections.articles = false;
+
+        expect(rewriteTarget("/Articles")).toBe("http://localhost:3000/_not-found");
+    });
+
+    it("Given_ProjectsSwitchedOff_When_ProjectsIsRequested_Then_ItIsRewrittenToTheNotFoundRoute", () => {
+        siteConfig.sections.projects = false;
+
+        expect(rewriteTarget("/Projects")).toBe("http://localhost:3000/_not-found");
+    });
+
+    it("Given_AboutSwitchedOff_When_AboutMeIsRequested_Then_ItIsRewrittenToTheNotFoundRoute", () => {
+        siteConfig.sections.about = false;
+
+        expect(rewriteTarget("/AboutMe")).toBe("http://localhost:3000/_not-found");
+    });
+
+    it("Given_ExperienceSwitchedOff_When_ExperienceIsRequested_Then_ItIsRewrittenToTheNotFoundRoute", () => {
+        siteConfig.sections.experience = false;
+
+        expect(rewriteTarget("/Experience")).toBe("http://localhost:3000/_not-found");
+    });
+
+    it("Given_ContactSwitchedOff_When_ContactIsRequested_Then_ItIsRewrittenToTheNotFoundRoute", () => {
+        siteConfig.sections.contact = false;
+
+        expect(rewriteTarget("/Contact")).toBe("http://localhost:3000/_not-found");
+    });
+
+    it("Given_ArticlesSwitchedOn_When_ArticlesIsRequested_Then_TheRequestContinuesToThePage", () => {
+        expect(rewriteTarget("/Articles")).toBeNull();
+    });
+
+    it("Given_ProjectsSwitchedOff_When_ArticlesIsRequested_Then_TheRequestContinuesToThePage", () => {
+        siteConfig.sections.projects = false;
+
+        expect(proxy(request("/Articles")).headers.get("x-middleware-next")).toBe("1");
+    });
+
+    it("Given_AllSectionsSwitchedOff_When_HomeIsRequested_Then_TheRequestContinuesToThePage", () => {
+        sections.forEach((section) => {
+            siteConfig.sections[section] = false;
+        });
+
+        expect(rewriteTarget("/")).toBeNull();
+    });
+});
