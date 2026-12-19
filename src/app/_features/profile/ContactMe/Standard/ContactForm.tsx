@@ -1,6 +1,6 @@
 "use client";
 
-import React, {useState} from "react";
+import React, {useRef, useState} from "react";
 import {useFormik} from "formik";
 import * as Yup from "yup";
 import {siteConfig} from "@/site.config";
@@ -85,6 +85,9 @@ const buildValidationSchema = () => {
 
 const ContactForm: React.FC = () => {
     const [submission, setSubmission] = useState<SubmissionState>(IDLE);
+    const nameRef = useRef<HTMLInputElement>(null);
+    const emailRef = useRef<HTMLInputElement>(null);
+    const messageRef = useRef<HTMLTextAreaElement>(null);
 
     // Centralized Tailwind styles
     const styles = {
@@ -106,7 +109,7 @@ const ContactForm: React.FC = () => {
         inputBase:
             "mt-1 block w-full min-w-0 rounded-md px-3 py-2.5 bg-page text-primary " +
             "placeholder:text-muted border shadow-sm focus:outline-none " +
-            "focus:ring-2 focus:ring-accent focus:border-accent transition-colors",
+            "focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-page focus:border-accent transition-colors",
         inputValid: "border-border",
         inputInvalid: "border-red-600 dark:border-red-400",
         errorText: "mt-1 text-sm text-red-700 dark:text-red-300 text-left",
@@ -117,7 +120,7 @@ const ContactForm: React.FC = () => {
             "inline-flex items-center justify-center min-h-[44px] w-full sm:w-auto px-6 py-2.5 " +
             "bg-accent hover:bg-accent-hover text-on-accent border border-accent rounded-md " +
             "text-base font-medium transition-colors focus:outline-none focus-visible:ring-2 " +
-            "focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-60",
+            "focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-page disabled:opacity-60",
     };
 
     const formik = useFormik<ContactFormData>({
@@ -177,6 +180,24 @@ const ContactForm: React.FC = () => {
         },
     });
 
+    /** Moves keyboard focus to the first field (in form order) that failed validation. */
+    const focusFirstInvalid = (errors: Partial<Record<keyof ContactFormData, unknown>>) => {
+        if (errors.name) nameRef.current?.focus();
+        else if (errors.email) emailRef.current?.focus();
+        else if (errors.message) messageRef.current?.focus();
+    };
+
+    const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        const errors = await formik.validateForm();
+        if (errors.name || errors.email || errors.message) {
+            await formik.setTouched({...formik.touched, name: true, email: true, message: true}, false);
+            focusFirstInvalid(errors);
+            return;
+        }
+        await formik.submitForm();
+    };
+
     const getInputClasses = (field: keyof ContactFormData) =>
         `${styles.inputBase} ${
             formik.touched[field] && formik.errors[field] ? styles.inputInvalid : styles.inputValid
@@ -206,7 +227,7 @@ const ContactForm: React.FC = () => {
                     </div>
                 )}
 
-                <form onSubmit={formik.handleSubmit} className="space-y-5" noValidate>
+                <form onSubmit={handleSubmit} className="space-y-5" noValidate>
                     <p id="form-instructions" className="sr-only">
                         {siteConfig.copy.contactFormLabels.instructions}
                     </p>
@@ -217,6 +238,7 @@ const ContactForm: React.FC = () => {
                             {siteConfig.copy.contactFormLabels.name}
                         </label>
                         <input
+                            ref={nameRef}
                             id="name"
                             name="name"
                             type="text"
@@ -224,6 +246,7 @@ const ContactForm: React.FC = () => {
                             value={formik.values.name}
                             onChange={formik.handleChange}
                             onBlur={formik.handleBlur}
+                            disabled={formik.isSubmitting}
                             aria-required="true"
                             aria-invalid={formik.touched.name && !!formik.errors.name}
                             aria-describedby={formik.touched.name && formik.errors.name ? "name-error" : undefined}
@@ -241,6 +264,7 @@ const ContactForm: React.FC = () => {
                             {siteConfig.copy.contactFormLabels.email}
                         </label>
                         <input
+                            ref={emailRef}
                             id="email"
                             name="email"
                             type="email"
@@ -248,6 +272,7 @@ const ContactForm: React.FC = () => {
                             value={formik.values.email}
                             onChange={formik.handleChange}
                             onBlur={formik.handleBlur}
+                            disabled={formik.isSubmitting}
                             aria-required="true"
                             aria-invalid={formik.touched.email && !!formik.errors.email}
                             aria-describedby={formik.touched.email && formik.errors.email ? "email-error" : undefined}
@@ -265,6 +290,7 @@ const ContactForm: React.FC = () => {
                             {siteConfig.copy.contactFormLabels.message}
                         </label>
                         <textarea
+                            ref={messageRef}
                             id="message"
                             name="message"
                             rows={4}
@@ -272,6 +298,7 @@ const ContactForm: React.FC = () => {
                             value={formik.values.message}
                             onChange={formik.handleChange}
                             onBlur={formik.handleBlur}
+                            disabled={formik.isSubmitting}
                             aria-required="true"
                             aria-invalid={formik.touched.message && !!formik.errors.message}
                             aria-describedby={

@@ -6,6 +6,7 @@ import SummaryBio from "./AboutMe/Standard/SummaryBio";
 import Skills from "./AboutMe/Standard/Skills";
 import ButtonGeneric from "@/app/_components/common/buttons/ButtonGeneric";
 import {siteConfig} from "@/site.config";
+import {user} from "../../../../data/user";
 import {getSectionPath, isSectionEnabled} from "@/app/_utilities/siteSections";
 
 interface IAboutMeProps {
@@ -23,7 +24,7 @@ export const AboutMe: React.FC<IAboutMeProps> = ({aboutMe}) => {
                         <Image
                             className="rounded-lg w-full h-auto object-cover"
                             src={aboutMe.profileImage}
-                            alt="profileImage"
+                            alt={`Portrait of ${user.profile.name}`}
                             sizes="(max-width: 768px) 80vw, 320px"
                         />
                     </div>

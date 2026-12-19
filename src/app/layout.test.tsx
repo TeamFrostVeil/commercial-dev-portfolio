@@ -1,0 +1,53 @@
+jest.mock("./_styles/globals.css", () => ({}));
+import React from "react";
+import {render, screen} from "@testing-library/react";
+import RootLayout from "./layout";
+
+jest.mock("next/font/google", () => ({
+    Inter: () => ({variable: "--font-inter", className: "inter"}),
+}));
+
+jest.mock("./_components/ui/ThemeProviders", () => ({
+    __esModule: true,
+    default: ({children}: { children: React.ReactNode }) => <>{children}</>,
+}));
+
+jest.mock("./_components/ui/Header", () => ({
+    __esModule: true,
+    default: () => <header><span>Logo</span></header>,
+}));
+
+jest.mock("./_components/ui/Footer", () => ({
+    __esModule: true,
+    default: () => <footer>Footer</footer>,
+}));
+
+jest.mock("./_components/common/JsonLd", () => ({
+    __esModule: true,
+    default: () => null,
+}));
+
+// React hoists <html> and <body> onto the document, so render into the real document body.
+const renderLayout = () =>
+    render(
+        <RootLayout>
+            <main id="main-content" tabIndex={-1}>Page</main>
+        </RootLayout>,
+        {container: document.body},
+    );
+
+describe("RootLayout", () => {
+    it("Given_TheRootLayout_When_Rendered_Then_TheSkipLinkTargetsMainContent", () => {
+        renderLayout();
+
+        expect(screen.getByRole("link", {name: "Skip to main content"})).toHaveAttribute("href", "#main-content");
+    });
+
+    it("Given_TheRootLayout_When_Rendered_Then_TheSkipLinkIsTheFirstFocusableElement", () => {
+        renderLayout();
+
+        expect(document.body.querySelector("a[href], button, input, select, textarea, [tabindex]")).toBe(
+            screen.getByRole("link", {name: "Skip to main content"}),
+        );
+    });
+});

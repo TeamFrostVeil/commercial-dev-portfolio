@@ -711,4 +711,92 @@ describe("ContactForm", () => {
             expect(await screen.findByRole("button", {name: "Sending..."})).toBeDisabled();
         });
     });
+
+    describe("focus and disabled state", () => {
+        const pendingFetch = () => {
+            let resolve: (value: unknown) => void = () => undefined;
+            global.fetch = jest.fn().mockImplementation(() => new Promise((r) => {
+                resolve = r;
+            }));
+            return (value: unknown) => resolve(value);
+        };
+
+        it("Given_AnEmptyForm_When_Submitted_Then_FocusMovesToTheNameField", async () => {
+            render(<ContactForm/>);
+            submit();
+
+            await screen.findByText(siteConfig.copy.contactFormValidation.nameRequired);
+            expect(field("Name")).toHaveFocus();
+        });
+
+        it("Given_AValidNameAndAnEmptyEmail_When_Submitted_Then_FocusMovesToTheEmailField", async () => {
+            render(<ContactForm/>);
+            fillForm("Test User", "", "");
+            submit();
+
+            await screen.findByText(siteConfig.copy.contactFormValidation.emailRequired);
+            expect(field("Email")).toHaveFocus();
+        });
+
+        it("Given_OnlyTheMessageIsInvalid_When_Submitted_Then_FocusMovesToTheMessageField", async () => {
+            render(<ContactForm/>);
+            fillForm("Test User", "test@example.com", "short");
+            submit();
+
+            await screen.findByText(siteConfig.copy.contactFormValidation.messageTooShort);
+            expect(field("Message")).toHaveFocus();
+        });
+
+        it("Given_AnEmptyForm_When_Submitted_Then_TheApiIsNotCalledAfterTheFocusMove", async () => {
+            render(<ContactForm/>);
+            submit();
+
+            await screen.findByText(siteConfig.copy.contactFormValidation.nameRequired);
+            expect(global.fetch).not.toHaveBeenCalled();
+        });
+
+        it.each(["Name", "Email", "Message"])(
+            "Given_AValidForm_When_ASubmitIsInFlight_Then_The%sFieldIsDisabled",
+            async (label) => {
+                const finish = pendingFetch();
+                render(<ContactForm/>);
+                fillForm();
+                submit();
+
+                await screen.findByRole("button", {name: "Sending..."});
+                expect(field(label)).toBeDisabled();
+                await act(async () => finish(SUCCESS_RESPONSE));
+            },
+        );
+
+        it.each(["Name", "Email", "Message"])(
+            "Given_ASubmitInFlight_When_ItSucceeds_Then_The%sFieldIsEnabledAgain",
+            async (label) => {
+                const finish = pendingFetch();
+                render(<ContactForm/>);
+                fillForm();
+                submit();
+                await screen.findByRole("button", {name: "Sending..."});
+                await act(async () => finish(SUCCESS_RESPONSE));
+
+                await waitForSuccess();
+                expect(field(label)).toBeEnabled();
+            },
+        );
+
+        it.each(["Name", "Email", "Message"])(
+            "Given_ASubmitInFlight_When_ItFails_Then_The%sFieldIsEnabledAgain",
+            async (label) => {
+                const finish = pendingFetch();
+                render(<ContactForm/>);
+                fillForm();
+                submit();
+                await screen.findByRole("button", {name: "Sending..."});
+                await act(async () => finish({ok: false, status: 500, json: async () => ({})}));
+
+                await screen.findByText(FAILURE_TEXT);
+                expect(field(label)).toBeEnabled();
+            },
+        );
+    });
 });

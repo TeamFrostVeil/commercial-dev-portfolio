@@ -10,7 +10,10 @@ export const MainContainer: React.FC<IMainContainerProps> = ({children}) => {
     };
 
     return (
-        <main className={styles.container}>{children}</main>
+        // tabIndex={-1} lets the "Skip to main content" link move keyboard focus here.
+        <main id="main-content" tabIndex={-1} className={`${styles.container} focus:outline-none`}>
+            {children}
+        </main>
     );
 };
 

@@ -15,7 +15,7 @@ export const ProjectInfo: React.FC<IProjectInfoProps> = ({project}) => {
             <ProjectInfoHeader title={project.title}/>
             <ProjectInfoDescription description={project.description}/>
             <ProjectInfoToolList toolList={project.toolList}/>
-            <ProjectInfoLinks urlList={project.urlList}/>
+            <ProjectInfoLinks urlList={project.urlList} projectTitle={project.title}/>
         </div>
     );
 };

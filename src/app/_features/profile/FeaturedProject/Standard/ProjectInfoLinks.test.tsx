@@ -10,12 +10,12 @@ describe("ProjectInfoLinks component", () => {
   ];
 
   //   test("renders without crashing", () => {
-  //     const { getByText } = render(<ProjectInfoLinks urlList={mockUrlList} />);
+  //     const { getByText } = render(<ProjectInfoLinks urlList={mockUrlList} projectTitle="Project one" />);
   //     expect(getByText("GitHub")).toBeInTheDocument();
   //   });
 
   test("renders the correct number of links", () => {
-    const { container } = render(<ProjectInfoLinks urlList={mockUrlList} />);
+    const { container } = render(<ProjectInfoLinks urlList={mockUrlList} projectTitle="Project one" />);
     const listItems = container.querySelectorAll("li");
     expect(listItems.length).toBe(mockUrlList.length);
   });
