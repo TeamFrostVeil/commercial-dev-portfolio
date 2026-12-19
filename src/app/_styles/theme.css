@@ -1,0 +1,35 @@
+/* Single source of truth for buyer-editable theme tokens. */
+:root {
+  --bg-page: #ffffff;
+  --bg-surface: #f5f5f4;
+  --text-primary: #292524;
+  --text-muted: #57534e;
+  --border: #57534e;
+  --accent: #475569;
+  --accent-hover: #44403c;
+  --on-accent: #f5f5f4;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+}
+
+.dark {
+  --bg-page: #1c1917;
+  --bg-surface: #292524;
+  --text-primary: #e2e8f0;
+  --text-muted: #a8a29e;
+  --border: #94a3b8;
+  --accent: #475569;
+  --accent-hover: #57534e;
+  --on-accent: #f5f5f4;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+  }
+}

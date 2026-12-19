@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import ButtonGeneric from "@/app/_components/common/buttons/ButtonGeneric";
+import ButtonGeneric, {getButtonClassName} from "@/app/_components/common/buttons/ButtonGeneric";
 import StatusPage from "@/app/_components/common/StatusPage";
 
 interface IErrorProps {
@@ -11,21 +11,20 @@ interface IErrorProps {
 
 /** Shown when a page throws while rendering. "Try again" asks Next.js to re-render the page. */
 const ErrorPage: React.FC<IErrorProps> = ({reset}) => {
-    const styles = {
-        message: "text-3xl font-bold mb-4",
-        detail: "text-lg mb-2",
-        retry:
-            "inline-flex items-center justify-center w-full sm:w-auto mx-0 sm:mx-2 mb-2 mt-4 sm:mt-2 px-4 py-2 text-base sm:text-lg border border-solid rounded-md bg-primary-dark border-primary text-text-dark",
-    };
-
     return (
         <StatusPage>
-            <h1 className={styles.message}>Something went wrong.</h1>
-            <p className={styles.detail}>Try again, or head back home.</p>
-            <button type="button" onClick={reset} className={styles.retry}>
-                Try again
-            </button>
-            <ButtonGeneric text="Back to home" url="/" isPrimary={false}/>
+            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-primary">
+                Something went wrong.
+            </h1>
+            <p className="text-base leading-relaxed text-muted mb-2">
+                Try again, or head back home.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto justify-center">
+                <button type="button" onClick={reset} className={getButtonClassName(true)}>
+                    Try again
+                </button>
+                <ButtonGeneric text="Back to home" url="/" isPrimary={false}/>
+            </div>
         </StatusPage>
     );
 };

@@ -5,12 +5,11 @@ import {getSectionPath, isSectionEnabled} from "@/app/_utilities/siteSections";
 
 export const ActionButtonContainer: React.FC = () => {
     const projectsPath = getSectionPath("projects");
-    const styles = {
-        container: `my-6`
-    }
+    const showProjects = isSectionEnabled("projects") && Boolean(projectsPath);
+
     return (
-        <div className={`${styles.container} `}>
-            {isSectionEnabled("projects") && projectsPath && (
+        <div className="flex flex-col sm:flex-row flex-wrap gap-3 my-6">
+            {showProjects && projectsPath && (
                 <ButtonGeneric
                     text={siteConfig.copy.viewProjects}
                     url={projectsPath}
@@ -21,7 +20,7 @@ export const ActionButtonContainer: React.FC = () => {
             <ButtonGeneric
                 text={siteConfig.copy.downloadResume}
                 url={siteConfig.resume.path}
-                isPrimary={false}
+                isPrimary={!showProjects}
                 download={siteConfig.resume.downloadName}
             />
         </div>

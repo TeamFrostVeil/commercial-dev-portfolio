@@ -10,12 +10,8 @@ interface IProjectInfoProps {
 }
 
 export const ProjectInfo: React.FC<IProjectInfoProps> = ({project}) => {
-    const styles = {
-        container: "inline-block w-3/5 align-top border-solid border-r-4 border-secondary",
-    };
-
     return (
-        <div className={styles.container}>
+        <div className="flex-1 min-w-0 flex flex-col gap-3 w-full">
             <ProjectInfoHeader title={project.title}/>
             <ProjectInfoDescription description={project.description}/>
             <ProjectInfoToolList toolList={project.toolList}/>

@@ -3,6 +3,11 @@ import {fireEvent, render, screen} from "@testing-library/react";
 import NavBar from "./NavBar";
 import type {INavigation} from "@/app/_models/navigation";
 
+let mockPathname = "/";
+jest.mock("next/navigation", () => ({
+    usePathname: () => mockPathname,
+}));
+
 const setTheme = jest.fn();
 let themeMock: { systemTheme?: string; theme?: string; setTheme: jest.Mock } = {
     systemTheme: "light",
@@ -23,211 +28,81 @@ jest.mock("@fortawesome/react-fontawesome", () => ({
 jest.mock("@fortawesome/free-solid-svg-icons", () => ({
     faSun: {iconName: "sun"},
     faMoon: {iconName: "moon"},
+    faBars: {iconName: "bars"},
+    faXmark: {iconName: "xmark"},
 }));
 
-jest.mock("./NavBar/NavBarContainer", () => ({
-    __esModule: true,
-    default: ({
-                  logo,
-                  children,
-              }: {
-        logo: unknown;
-        children: React.ReactNode;
-    }) => (
-        <div data-testid="nav-bar-container" data-logo={String(logo)}>
-            {children}
-        </div>
-    ),
-}));
-
-jest.mock("./NavBar/NavBarStandardView", () => ({
-    __esModule: true,
-    default: ({
-                  navigations,
-                  renderThemeChanger,
-                  showThemeChange,
-              }: {
-        navigations: INavigation[];
-        renderThemeChanger: () => React.ReactNode;
-        showThemeChange: boolean;
-    }) => (
-        <div
-            data-testid="nav-bar-standard"
-            data-nav-count={navigations.length}
-            data-show-theme={String(showThemeChange)}
-        >
-            {renderThemeChanger()}
-        </div>
-    ),
-}));
-
-jest.mock("./NavBar/NavBarMobileView", () => ({
-    __esModule: true,
-    default: ({navigations}: { navigations: INavigation[] }) => (
-        <div data-testid="nav-bar-mobile" data-nav-count={navigations.length}/>
-    ),
-}));
-
-const navigations = [
-    {path: "/", label: "Home"},
-    {path: "/work", label: "Work"},
-] as INavigation[];
-
-const logo = {image: "/logo.png", alt: "Logo"};
+const navigations: INavigation[] = [
+    {label: "About", path: "/AboutMe"},
+    {label: "Projects", path: "/Projects"},
+    {label: "Contact", path: "/Contact"},
+];
 
 describe("NavBar", () => {
     beforeEach(() => {
-        setTheme.mockClear();
-        themeMock = {
-            systemTheme: "light",
-            theme: "light",
-            setTheme,
-        };
+        mockPathname = "/";
+        setTheme.mockReset();
+        themeMock = {systemTheme: "light", theme: "light", setTheme};
     });
 
-    it("renders container, standard view, and mobile view", () => {
-        render(
-            <NavBar
-                navigations={navigations}
-                logo={logo}
-                showThemeChange
-            />
-        );
+    it("Given_NavigationItems_When_Rendered_Then_RendersSingleLinkPerItemWhenMenuClosed", () => {
+        render(<NavBar navigations={navigations} showThemeChange={true}/>);
 
-        expect(screen.getByTestId("nav-bar-container")).toBeInTheDocument();
-        expect(screen.getByTestId("nav-bar-standard")).toBeInTheDocument();
-        expect(screen.getByTestId("nav-bar-mobile")).toBeInTheDocument();
+        expect(screen.getAllByRole("link", {name: "Projects"})).toHaveLength(1);
     });
 
-    it("passes logo to NavBarContainer", () => {
-        render(
-            <NavBar
-                navigations={navigations}
-                logo={logo}
-                showThemeChange
-            />
-        );
-        expect(screen.getByTestId("nav-bar-container")).toHaveAttribute(
-            "data-logo",
-            String(logo)
-        );
+    it("Given_ActiveRoute_When_Rendered_Then_MarksActiveLinkWithAriaCurrentPage", () => {
+        mockPathname = "/Projects";
+        render(<NavBar navigations={navigations} showThemeChange={true}/>);
+
+        expect(screen.getByRole("link", {name: "Projects"})).toHaveAttribute("aria-current", "page");
     });
 
-    it("forwards navigations to standard and mobile views", () => {
-        render(
-            <NavBar
-                navigations={navigations}
-                logo={logo}
-                showThemeChange={false}
-            />
-        );
-        expect(screen.getByTestId("nav-bar-standard")).toHaveAttribute(
-            "data-nav-count",
-            "2"
-        );
-        expect(screen.getByTestId("nav-bar-mobile")).toHaveAttribute(
-            "data-nav-count",
-            "2"
-        );
+    it("Given_InactiveRoute_When_Rendered_Then_OmitsAriaCurrentOnOtherLinks", () => {
+        mockPathname = "/Projects";
+        render(<NavBar navigations={navigations} showThemeChange={true}/>);
+
+        expect(screen.getByRole("link", {name: "About"})).not.toHaveAttribute("aria-current");
     });
 
-    it("forwards showThemeChange to the standard view", () => {
-        const {rerender} = render(
-            <NavBar
-                navigations={navigations}
-                logo={logo}
-                showThemeChange={false}
-            />
-        );
-        expect(screen.getByTestId("nav-bar-standard")).toHaveAttribute(
-            "data-show-theme",
-            "false"
-        );
+    it("Given_LightTheme_When_ThemeButtonClicked_Then_SwitchesToDarkTheme", () => {
+        render(<NavBar navigations={navigations} showThemeChange={true}/>);
 
-        rerender(
-            <NavBar
-                navigations={navigations}
-                logo={logo}
-                showThemeChange
-            />
-        );
-        expect(screen.getByTestId("nav-bar-standard")).toHaveAttribute(
-            "data-show-theme",
-            "true"
-        );
-    });
+        fireEvent.click(screen.getByRole("button", {name: "Switch to dark mode"}));
 
-    it("renders a moon button in light theme and switches to dark", () => {
-        themeMock.theme = "light";
-        render(
-            <NavBar
-                navigations={navigations}
-                logo={logo}
-                showThemeChange
-            />
-        );
-
-        expect(screen.getByTestId("icon-moon")).toBeInTheDocument();
-        expect(screen.queryByTestId("icon-sun")).not.toBeInTheDocument();
-
-        fireEvent.click(screen.getByRole("button"));
         expect(setTheme).toHaveBeenCalledWith("dark");
     });
 
-    it("renders a sun button in dark theme and switches to light", () => {
-        themeMock.theme = "dark";
-        render(
-            <NavBar
-                navigations={navigations}
-                logo={logo}
-                showThemeChange
-            />
-        );
+    it("Given_DarkTheme_When_ThemeButtonClicked_Then_SwitchesToLightTheme", () => {
+        themeMock = {systemTheme: "dark", theme: "dark", setTheme};
+        render(<NavBar navigations={navigations} showThemeChange={true}/>);
 
-        expect(screen.getByTestId("icon-sun")).toBeInTheDocument();
-        expect(screen.queryByTestId("icon-moon")).not.toBeInTheDocument();
+        fireEvent.click(screen.getByRole("button", {name: "Switch to light mode"}));
 
-        fireEvent.click(screen.getByRole("button"));
         expect(setTheme).toHaveBeenCalledWith("light");
     });
 
-    it("uses systemTheme when theme is system", () => {
-        themeMock.theme = "system";
-        themeMock.systemTheme = "dark";
-        render(
-            <NavBar
-                navigations={navigations}
-                logo={logo}
-                showThemeChange
-            />
-        );
+    it("Given_ShowThemeChangeFalse_When_Rendered_Then_OmitsThemeToggleButton", () => {
+        render(<NavBar navigations={navigations} showThemeChange={false}/>);
 
-        expect(screen.getByTestId("icon-sun")).toBeInTheDocument();
-        fireEvent.click(screen.getByRole("button"));
-        expect(setTheme).toHaveBeenCalledWith("light");
+        expect(screen.queryByRole("button", {name: /Switch to/i})).not.toBeInTheDocument();
     });
 
-    it("applies light text class on the dark-theme sun button", () => {
-        themeMock.theme = "dark";
-        render(
-            <NavBar
-                navigations={navigations}
-                logo={logo}
-                showThemeChange
-            />
-        );
-        expect(screen.getByRole("button")).toHaveClass("text-text-dark");
+    it("Given_MobileMenuClosed_When_ToggleClicked_Then_OpensMobileMenu", () => {
+        render(<NavBar navigations={navigations} showThemeChange={true}/>);
+
+        fireEvent.click(screen.getByRole("button", {name: "Open navigation menu"}));
+
+        expect(screen.getByRole("button", {name: "Close navigation menu"})).toHaveAttribute("aria-expanded", "true");
     });
 
-    it("applies dark text class on the light-theme moon button", () => {
-        themeMock.theme = "light";
-        render(
-            <NavBar
-                navigations={navigations}
-                logo={logo}
-                showThemeChange
-            />
-        );
-        expect(screen.getByRole("button")).toHaveClass("text-text");
+    it("Given_MobileMenuOpen_When_MobileLinkClicked_Then_ClosesMobileMenu", () => {
+        render(<NavBar navigations={navigations} showThemeChange={true}/>);
+
+        fireEvent.click(screen.getByRole("button", {name: "Open navigation menu"}));
+        const aboutLinks = screen.getAllByRole("link", {name: "About"});
+        fireEvent.click(aboutLinks[aboutLinks.length - 1]);
+
+        expect(screen.getByRole("button", {name: "Open navigation menu"})).toHaveAttribute("aria-expanded", "false");
     });
 });

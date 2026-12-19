@@ -4,14 +4,8 @@ interface IProjectInfoDescriptionProps {
     description: string;
 }
 
-export const ProjectInfoDescription: React.FC<IProjectInfoDescriptionProps> = ({
-                                                                                   description,
-                                                                               }) => {
-    const styles = {
-        projectDescription: `text-text dark:text-text-dark p-1 m-3 text-right pr-4`,
-    };
-
-    return <p className={styles.projectDescription}>{description}</p>;
+export const ProjectInfoDescription: React.FC<IProjectInfoDescriptionProps> = ({description}) => {
+    return <p className="text-base leading-relaxed text-primary text-left">{description}</p>;
 };
 
 export default ProjectInfoDescription;

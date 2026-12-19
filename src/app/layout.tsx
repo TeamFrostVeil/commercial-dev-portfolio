@@ -1,4 +1,4 @@
-import './_styles/globals.css'
+import "./_styles/globals.css";
 import {Inter} from "next/font/google";
 import ThemeProviders from "./_components/ui/ThemeProviders";
 import Header from "./_components/ui/Header";
@@ -7,7 +7,7 @@ import JsonLd from "./_components/common/JsonLd";
 import {buildRootMetadata} from "./_utilities/metadata";
 import {user} from "../../data/user";
 
-const inter = Inter({subsets: ["latin"]});
+const inter = Inter({subsets: ["latin"], variable: "--font-inter"});
 
 export const metadata = buildRootMetadata();
 
@@ -17,12 +17,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
+      <body className="min-h-screen bg-page text-primary font-sans antialiased">
         <ThemeProviders>
-          <div className="m-auto min-h-screen text-text">
+          <div className="min-h-screen flex flex-col bg-page text-primary">
             <Header profileMain={user}/>
-            <div>{children}</div>
+            <div className="flex-1 flex flex-col">{children}</div>
             <Footer profileMain={user}/>
           </div>
         </ThemeProviders>

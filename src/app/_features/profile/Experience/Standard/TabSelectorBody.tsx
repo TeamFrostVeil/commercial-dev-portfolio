@@ -7,17 +7,12 @@ interface ITabSelectorBodyProps {
     displayedCompany: IJobInfo;
 }
 
-export const TabSelectorBody: React.FC<ITabSelectorBodyProps> = ({
-                                                                     displayedCompany,
-                                                                 }) => {
-    const styles = {
-        container: `px-4 text-text dark:text-text-dark inline-block w-3/5 align-top border-l-2 border-secondary rounded-r-md mt-1 h-80`,
-        experienceBullets: "mt-4 p-4 text-sm w-full border-t border-secondary",
-        bulletPoint: "pl-6 pt-2",
-    };
-
+export const TabSelectorBody: React.FC<ITabSelectorBodyProps> = ({displayedCompany}) => {
     return (
-        <div className={styles.container}>
+        <div
+            role="tabpanel"
+            className="flex-1 min-w-0 text-primary md:border-l md:border-border md:pl-6"
+        >
             <TabSelectorBodyHeader displayedCompany={displayedCompany}/>
             <TabSelectorBodySummary displayedCompany={displayedCompany}/>
         </div>

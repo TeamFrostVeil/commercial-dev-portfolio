@@ -6,19 +6,20 @@ interface IBasicSectionHeader {
 }
 
 export const BasicSectionHeader: React.FC<IBasicSectionHeader> = ({
-                                                                      headerTitle,
-                                                                      subHeaderTitle,
-                                                                  }) => {
-    const styles = {
-        container: `flex justify-self-start flex-col mb-6 py-4 text-2xl text-text dark:text-text-dark font-semibold w-full`,
-        title: `text-3xl px-2 py-1`,
-        subPhrase: `text-sm pl-4 font-medium text-text dark:text-text-dark`,
-    };
+    headerTitle,
+    subHeaderTitle,
+}) => {
     return (
-        <h3 className={styles.container}>
-            <div className={styles.title}>{headerTitle}</div>
-            <div className={styles.subPhrase}>{subHeaderTitle}</div>
-        </h3>
+        <div className="flex flex-col mb-6 py-2 w-full">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-primary">
+                {headerTitle}
+            </h2>
+            {subHeaderTitle && (
+                <p className="text-sm font-medium text-muted mt-1">
+                    {subHeaderTitle}
+                </p>
+            )}
+        </div>
     );
 };
 

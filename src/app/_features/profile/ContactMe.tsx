@@ -1,21 +1,20 @@
 import React from "react";
 import {IContactInfo} from "@/app/_models/user";
 import ContentContainer from "@/app/_components/common/ContentContainer";
-import ContactMeMobileView from "./ContactMe/ContactMeMobileView";
-import ContactMeStandardView from "./ContactMe/ContactMeStandardView";
+import CallToActionContainer from "@/app/_features/profile/ContactMe/Standard/CallToActionContainer";
+import ContactForm from "@/app/_features/profile/ContactMe/Standard/ContactForm";
 
 interface IContactMeProps {
     contactInfo: IContactInfo;
 }
 
-export const ContactMe: React.FC<IContactMeProps> = ({
-                                                         contactInfo,
-                                                     }) => {
+export const ContactMe: React.FC<IContactMeProps> = ({contactInfo}) => {
     return (
         <ContentContainer id={"ContactSection"} title={"Contact"}>
-            <ContactMeStandardView contactInfo={contactInfo}/>
-
-            <ContactMeMobileView contactInfo={contactInfo}/>
+            <div className="flex flex-col md:flex-row gap-8 w-full min-w-0 border border-border rounded-lg bg-surface/40 p-4 sm:p-6 md:p-8">
+                <CallToActionContainer contactInfo={contactInfo}/>
+                <ContactForm/>
+            </div>
         </ContentContainer>
     );
 };

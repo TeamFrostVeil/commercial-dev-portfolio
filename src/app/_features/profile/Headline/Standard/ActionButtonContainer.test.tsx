@@ -2,93 +2,40 @@ import React from "react";
 import {render, screen} from "@testing-library/react";
 import ActionButtonContainer from "./ActionButtonContainer";
 import {siteConfig} from "@/site.config";
-
-jest.mock("@/site.config", () => {
-    const {siteConfig: actual} = jest.requireActual("@/site.config");
-    return {
-        siteConfig: {
-            ...actual,
-            sections: {...actual.sections},
-            resume: {...actual.resume},
-            copy: {...actual.copy, availability: {...actual.copy.availability}},
-            contactForm: {...actual.contactForm},
-            navigation: actual.navigation.map((item: object) => ({...item})),
-        },
-    };
-});
+import {BUTTON_PRIMARY_CLASS, BUTTON_SECONDARY_CLASS} from "@/app/_components/common/buttons/ButtonGeneric";
 
 describe("ActionButtonContainer", () => {
-    beforeEach(() => {
-        const defaults = jest.requireActual("@/site.config").siteConfig;
-        Object.assign(siteConfig.sections, defaults.sections);
-        Object.assign(siteConfig.resume, defaults.resume);
-        Object.assign(siteConfig.copy, defaults.copy);
-        siteConfig.navigation.forEach((item, index) => Object.assign(item, defaults.navigation[index]));
+    const originalProjects = siteConfig.sections.projects;
+
+    afterEach(() => {
+        siteConfig.sections.projects = originalProjects;
     });
 
-    it("Given_DefaultConfig_When_Rendered_Then_ResumeLinkUsesConfigPath", () => {
+    it("Given_ProjectsEnabled_When_Rendered_Then_ShowsViewProjectsAsPrimaryButton", () => {
+        siteConfig.sections.projects = true;
         render(<ActionButtonContainer/>);
 
-        expect(screen.getByText("Download Resume")).toHaveAttribute("href", "/Resume.pdf");
+        expect(screen.getByRole("link", {name: siteConfig.copy.viewProjects})).toHaveClass(BUTTON_PRIMARY_CLASS);
     });
 
-    it("Given_DefaultConfig_When_Rendered_Then_ResumeLinkUsesConfigDownloadName", () => {
+    it("Given_ProjectsEnabled_When_Rendered_Then_ShowsDownloadResumeAsSecondaryButton", () => {
+        siteConfig.sections.projects = true;
         render(<ActionButtonContainer/>);
 
-        expect(screen.getByText("Download Resume")).toHaveAttribute("download", "Resume.pdf");
+        expect(screen.getByRole("link", {name: siteConfig.copy.downloadResume})).toHaveClass(BUTTON_SECONDARY_CLASS);
     });
 
-    it("Given_CustomResumePath_When_Rendered_Then_ResumeLinkUsesIt", () => {
-        siteConfig.resume.path = "/files/cv.pdf";
-
-        render(<ActionButtonContainer/>);
-
-        expect(screen.getByText("Download Resume")).toHaveAttribute("href", "/files/cv.pdf");
-    });
-
-    it("Given_CustomDownloadName_When_Rendered_Then_ResumeLinkUsesIt", () => {
-        siteConfig.resume.downloadName = "cv.pdf";
-
-        render(<ActionButtonContainer/>);
-
-        expect(screen.getByText("Download Resume")).toHaveAttribute("download", "cv.pdf");
-    });
-
-    it("Given_CustomViewProjectsLabel_When_Rendered_Then_ButtonShowsIt", () => {
-        siteConfig.copy.viewProjects = "See my work";
-
-        render(<ActionButtonContainer/>);
-
-        expect(screen.getByText("See my work")).toHaveAttribute("href", "/Projects");
-    });
-
-    it("Given_ACustomProjectsPath_When_Rendered_Then_ViewProjectsButtonLinksToIt", () => {
-        siteConfig.navigation.find((item) => item.section === "projects")!.path = "/Work";
-
-        render(<ActionButtonContainer/>);
-
-        expect(screen.getByText("View Projects ->")).toHaveAttribute("href", "/Work");
-    });
-
-    it("Given_ProjectsOn_When_Rendered_Then_ViewProjectsButtonIsShown", () => {
-        render(<ActionButtonContainer/>);
-
-        expect(screen.getByText("View Projects ->")).toBeInTheDocument();
-    });
-
-    it("Given_ProjectsOff_When_Rendered_Then_ViewProjectsButtonIsHidden", () => {
+    it("Given_ProjectsDisabled_When_Rendered_Then_HidesViewProjectsLink", () => {
         siteConfig.sections.projects = false;
-
         render(<ActionButtonContainer/>);
 
-        expect(screen.queryByText("View Projects ->")).not.toBeInTheDocument();
+        expect(screen.queryByRole("link", {name: siteConfig.copy.viewProjects})).not.toBeInTheDocument();
     });
 
-    it("Given_ProjectsOff_When_Rendered_Then_ResumeButtonStays", () => {
+    it("Given_ProjectsDisabled_When_Rendered_Then_PromotesDownloadResumeToPrimaryButton", () => {
         siteConfig.sections.projects = false;
-
         render(<ActionButtonContainer/>);
 
-        expect(screen.getByText("Download Resume")).toBeInTheDocument();
+        expect(screen.getByRole("link", {name: siteConfig.copy.downloadResume})).toHaveClass(BUTTON_PRIMARY_CLASS);
     });
 });

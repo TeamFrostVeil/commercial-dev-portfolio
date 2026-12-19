@@ -10,34 +10,30 @@ interface IListBlockProps {
 }
 
 export const ListBlock: React.FC<IListBlockProps> = ({
-                                                         title,
-                                                         listProps,
-                                                         vertical = false,
-                                                     }) => {
-    const styles = vertical
-        ? {
-            ul: "dark:text-text-dark inline-block text-sm md:w-4/5",
-            liTitle: "text-semibold pb-4",
-            li: "border-1 border-secondary mx-2 rounded-md",
-        }
-        : {
-            ul: "dark:text-text-dark inline-block text-sm w-4/5",
-            liTitle: "pb-4 text-semibold",
-            li: "m-2 inline-block border-1 border-secondary mx-2 py-2 rounded-md",
-        };
-
+    title,
+    listProps,
+    vertical = false,
+}) => {
     return (
-        <ul className={styles.ul}>
-            <li className={styles.liTitle}>{title}:</li>
-            {listProps.map((item, idx) => (
-                <li
-                    key={idx}
-                    className={`${styles.li} px-2 italic`}
-                >
-                    {item}
-                </li>
-            ))}
-        </ul>
+        <div className="w-full text-primary">
+            <h3 className="text-lg sm:text-xl font-semibold text-primary mb-2">{title}:</h3>
+            <ul
+                className={
+                    vertical
+                        ? "flex flex-col gap-2 text-sm"
+                        : "flex flex-wrap gap-2 text-sm"
+                }
+            >
+                {listProps.map((item, idx) => (
+                    <li
+                        key={idx}
+                        className="border border-border bg-surface text-primary px-2.5 py-1 rounded-md italic"
+                    >
+                        {item}
+                    </li>
+                ))}
+            </ul>
+        </div>
     );
 };
 

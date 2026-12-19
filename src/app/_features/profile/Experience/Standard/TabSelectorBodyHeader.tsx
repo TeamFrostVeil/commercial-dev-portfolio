@@ -7,29 +7,28 @@ interface ITabSelectorBodyHeaderProps {
 }
 
 export const TabSelectorBodyHeader: React.FC<ITabSelectorBodyHeaderProps> = ({
-                                                                                 displayedCompany,
-                                                                             }) => {
-    const styles = {
-        container: `px-4 text-text dark:text-text-dark inline-block w-3/5 align-top border-l-2 border-secondary rounded-r-md mt-1 h-80`,
-        bodyHeader: "text-lg inline-block",
-        link: "inline-block",
-        hoverAnimation: "hover-underline-animation",
-        tenureText: `text-xs text-text dark:text-text-dark font-semibold`,
-    };
-
+    displayedCompany,
+}) => {
     return (
-        <>
-            <h3 className={styles.bodyHeader}>{displayedCompany?.Position} </h3>
-            <Link className={styles.link} href={displayedCompany?.CompanyURL}>
-        <span>{" "}--&gt;{" "}
-            <span className={styles.hoverAnimation}>
-            {displayedCompany?.CompanyName}
-          </span>
-        </span>
-            </Link>
-            <p className={styles.tenureText}>{displayedCompany?.Tenure}</p>
-        </>
-
+        <div className="flex flex-col gap-1">
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                <h3 className="text-lg sm:text-xl font-semibold text-primary">
+                    {displayedCompany?.Position}
+                </h3>
+                <Link
+                    className="text-base font-medium text-primary underline underline-offset-4 hover:text-muted transition-colors"
+                    href={displayedCompany?.CompanyURL}
+                >
+                    <span>
+                        {" "}--&gt;{" "}
+                        <span className="hover-underline-animation">
+                            {displayedCompany?.CompanyName}
+                        </span>
+                    </span>
+                </Link>
+            </div>
+            <p className="text-sm font-medium text-muted">{displayedCompany?.Tenure}</p>
+        </div>
     );
 };
 

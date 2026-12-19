@@ -6,13 +6,11 @@ interface IMainContainerProps {
 
 export const MainContainer: React.FC<IMainContainerProps> = ({children}) => {
     const styles = {
-        container: `m-auto w-5/6`,
+        container: "flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8",
     };
 
     return (
-        <>
-            <main className={styles.container}>{children}</main>
-        </>
+        <main className={styles.container}>{children}</main>
     );
 };
 

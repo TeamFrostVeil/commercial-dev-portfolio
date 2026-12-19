@@ -6,19 +6,16 @@ interface ITabSelectorSummaryProps {
 }
 
 export const TabSelectorBodySummary: React.FC<ITabSelectorSummaryProps> = ({
-                                                                               displayedCompany,
-                                                                           }) => {
-    const styles = {
-        container: `mt-4 p-4 text-sm w-full border-t border-secondary`,
-        experienceBullets: " ",
-        bulletPoint: "relative pl-6 pt-2 before:content-['-'] before:absolute before:left-0 before:text-inherit",
-    };
-
+    displayedCompany,
+}) => {
     return (
-        <div className={styles.container}>
-            <ul className={styles.experienceBullets}>
+        <div className="mt-4 pt-4 text-base leading-relaxed w-full border-t border-border text-primary">
+            <ul className="space-y-2">
                 {displayedCompany.BulletPoints.map((item, idx) => (
-                    <li key={idx} className={styles.bulletPoint}>
+                    <li
+                        key={idx}
+                        className="relative pl-5 before:content-['-'] before:absolute before:left-0 before:text-muted"
+                    >
                         {item}
                     </li>
                 ))}

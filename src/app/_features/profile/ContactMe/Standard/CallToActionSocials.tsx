@@ -9,30 +9,23 @@ interface ICallToActionSocialsProps {
 }
 
 export const CallToActionSocials: React.FC<ICallToActionSocialsProps> = ({
-                                                                             contactInfo,
-                                                                         }) => {
-    const styles = {
-        container: "w-full",
-        replyStatement: `pb-6 pl-2`,
-        socialList: `text-lg text-left text-text dark:text-text-dark p-3`,
-        url: "p-2",
-        name: `inline-block pl-4`
-    };
-
+    contactInfo,
+}) => {
     return (
-        <div className={styles.container}>
-            <ul className={styles.socialList}>
-                <li className={styles.replyStatement}>
-                    <FontAwesomeIcon icon={faEnvelope} size="lg"/>
-                    <p className={styles.name}>Replies in 24h</p>
+        <div className="w-full">
+            <ul className="flex flex-col gap-1 text-base text-left text-primary">
+                <li className="flex items-center gap-3 py-2 text-muted">
+                    <FontAwesomeIcon icon={faEnvelope} size="lg" aria-hidden="true"/>
+                    <span>Replies in 24h</span>
                 </li>
                 {contactInfo.socials.map((social) => (
-                    <li key={social.id} className={styles.url}>
-                        <Link href={social.url}>
-                            <span>
-                                <FontAwesomeIcon icon={social.icon}/>
-                            </span>
-                            <p className={styles.name}> - {social.name}</p>
+                    <li key={social.id}>
+                        <Link
+                            href={social.url}
+                            className="inline-flex items-center gap-3 min-h-[44px] py-1 text-primary hover:underline"
+                        >
+                            <FontAwesomeIcon icon={social.icon} aria-hidden="true"/>
+                            <span>{social.name}</span>
                         </Link>
                     </li>
                 ))}

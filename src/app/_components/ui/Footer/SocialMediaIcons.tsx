@@ -7,22 +7,18 @@ interface ISocialMediaIconsProps {
     socialMedia: ISocialInfo[];
 }
 
-export const SocialMediaIcons: React.FC<ISocialMediaIconsProps> = ({
-                                                                       socialMedia,
-                                                                   }) => {
-    const styles = {
-        iconsContainer: `m-auto m-0 inline`,
-        icons: `pt-1 inline`,
-    };
-
+export const SocialMediaIcons: React.FC<ISocialMediaIconsProps> = ({socialMedia}) => {
     return (
-        <div className={styles.iconsContainer}>
+        <div className="flex items-center gap-2">
             {socialMedia.map((item) => (
-                <div className={styles.icons} key={item.id}>
-                    <Link href={item.url}>
-                        <FontAwesomeIcon icon={item.icon}/>
-                    </Link>
-                </div>
+                <Link
+                    key={item.id}
+                    href={item.url}
+                    aria-label={item.name}
+                    className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-md text-primary hover:bg-surface transition-colors"
+                >
+                    <FontAwesomeIcon icon={item.icon}/>
+                </Link>
             ))}
         </div>
     );

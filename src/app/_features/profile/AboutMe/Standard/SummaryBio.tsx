@@ -6,18 +6,11 @@ interface ISummaryBio {
 }
 
 export const SummaryBio: React.FC<ISummaryBio> = ({elevator}) => {
-    const styles = {
-        container: `p-4`,
-        containerStandard: "hidden sm:flex flex-col",
-    };
-
     return (
-        <div className={styles.container}>
-            <div className={styles.containerStandard}>
-                {elevator.map((text, idx) => (
-                    <ParagraphText key={`${text}-${idx}`} text={text}/>
-                ))}
-            </div>
+        <div className="flex flex-col gap-2">
+            {elevator.map((text, idx) => (
+                <ParagraphText key={`${text}-${idx}`} text={text}/>
+            ))}
         </div>
     );
 };

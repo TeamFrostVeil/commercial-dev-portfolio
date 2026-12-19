@@ -9,13 +9,8 @@ interface IFooterProps {
 }
 
 export const Footer: React.FC<IFooterProps> = ({profileMain}) => {
-    const styles = {
-        footer: `text-center content-center`,
-        copyright: `text-text dark:text-text-dark italic pt-4`,
-    };
-
     return (
-        <footer className={styles.footer}>
+        <footer className="w-full text-center mt-auto bg-page text-primary">
             <ThreeQuarterView divider={true}>
                 <CopyrightText text={profileMain.profile.name}/>
                 <SocialMediaIcons socialMedia={profileMain.contactInfo.socials}/>

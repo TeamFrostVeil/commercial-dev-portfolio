@@ -1,108 +1,76 @@
 import React from "react";
-import { render, screen, fireEvent } from "@testing-library/react";
-import { TabSelectorButtons } from "./TabSelectorButtons"; // Adjust the import path as necessary
-import { IJobInfo } from "@/app/_models/user";
+import {fireEvent, render, screen} from "@testing-library/react";
+import TabSelectorButtons from "./TabSelectorButtons";
+import type {IJobInfo} from "@/app/_models/user";
 
-// Mock data for testing
 const mockJobExperience: IJobInfo[] = [
-  {
-    id: "1",
-    CompanyName: "Company A",
-    Position: "Software Engineer",
-    CompanyURL: "https://companya.com",
-    Tenure: "Jan 2020 - Present",
-    BulletPoints: [
-      "Developed and maintained web applications",
-      "Collaborated with cross-functional teams",
-    ],
-  },
-  {
-    id: "2",
-    CompanyName: "Company B",
-    Position: "Frontend Developer",
-    CompanyURL: "https://companyb.com",
-    Tenure: "Mar 2018 - Dec 2019",
-    BulletPoints: [
-      "Led the redesign of the company's main website",
-      "Optimized web applications for performance",
-    ],
-  },
+    {
+        id: "1",
+        CompanyName: "Company A",
+        Position: "Developer",
+        CompanyURL: "https://companya.example",
+        Tenure: "2020 - 2022",
+        BulletPoints: ["Built features"],
+    },
+    {
+        id: "2",
+        CompanyName: "Company B",
+        Position: "Senior Developer",
+        CompanyURL: "https://companyb.example",
+        Tenure: "2022 - Present",
+        BulletPoints: ["Led architecture"],
+    },
 ];
-const mockOpenExperience = jest.fn();
 
-describe("TabSelectorButtons component", () => {
-  beforeEach(() => {
-    mockOpenExperience.mockClear();
-  });
+describe("TabSelectorButtons", () => {
+    it("Given_Jobs_When_Rendered_Then_RendersTabForEachCompany", () => {
+        render(
+            <TabSelectorButtons
+                jobExperience={mockJobExperience}
+                openExperience={jest.fn()}
+                companyInBodyId="1"
+            />
+        );
 
-  test("renders without crashing", () => {
-    render(
-      <TabSelectorButtons
-        jobExperience={mockJobExperience}
-        openExperience={mockOpenExperience}
-        companyInBodyId={""}
-      />
-    );
-    expect(
-      screen.getByRole("button", { name: /Company A/i })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: /Company B/i })
-    ).toBeInTheDocument();
-  });
+        expect(screen.getAllByRole("tab")).toHaveLength(2);
+    });
 
-  test("applies the correct styling to the tab container", () => {
-    render(
-      <TabSelectorButtons
-        jobExperience={mockJobExperience}
-        openExperience={mockOpenExperience}
-        companyInBodyId={""}
-      />
-    );
-    const tabContainer = screen
-      .getByRole("button", { name: /Company A/i })
-      .closest("div");
-    expect(tabContainer).toHaveClass("w-1/5 inline-block");
-  });
+    it("Given_SelectedCompany_When_Rendered_Then_MarksActiveTabWithAriaSelectedTrue", () => {
+        render(
+            <TabSelectorButtons
+                jobExperience={mockJobExperience}
+                openExperience={jest.fn()}
+                companyInBodyId="1"
+            />
+        );
 
-  test("calls openExperience with the correct id when a button is clicked", () => {
-    render(
-      <TabSelectorButtons
-        jobExperience={mockJobExperience}
-        openExperience={mockOpenExperience}
-        companyInBodyId={""}
-      />
-    );
-    const buttonA = screen.getByRole("button", { name: /Company A/i });
-    fireEvent.click(buttonA);
-    expect(mockOpenExperience).toHaveBeenCalledWith("1");
+        expect(screen.getByRole("tab", {name: "Company A"})).toHaveAttribute("aria-selected", "true");
+    });
 
-    const buttonB = screen.getByRole("button", { name: /Company B/i });
-    fireEvent.click(buttonB);
-    expect(mockOpenExperience).toHaveBeenCalledWith("2");
-  });
+    it("Given_InactiveTabClicked_When_Clicked_Then_CallsOpenExperienceWithCompanyId", () => {
+        const openExperience = jest.fn();
+        render(
+            <TabSelectorButtons
+                jobExperience={mockJobExperience}
+                openExperience={openExperience}
+                companyInBodyId="1"
+            />
+        );
 
-  test("renders the correct number of buttons", () => {
-    render(
-      <TabSelectorButtons
-        jobExperience={mockJobExperience}
-        openExperience={mockOpenExperience}
-        companyInBodyId={""}
-      />
-    );
-    const buttons = screen.getAllByRole("button");
-    expect(buttons).toHaveLength(mockJobExperience.length);
-  });
+        fireEvent.click(screen.getByRole("tab", {name: "Company B"}));
 
-  test("renders correctly when jobExperience is empty", () => {
-    render(
-      <TabSelectorButtons
-        jobExperience={[]}
-        openExperience={mockOpenExperience}
-        companyInBodyId={""}
-      />
-    );
-    const buttons = screen.queryAllByRole("button");
-    expect(buttons).toHaveLength(0);
-  });
+        expect(openExperience).toHaveBeenCalledWith("2");
+    });
+
+    it("Given_EmptyJobs_When_Rendered_Then_RendersNoTabs", () => {
+        render(
+            <TabSelectorButtons
+                jobExperience={[]}
+                openExperience={jest.fn()}
+                companyInBodyId=""
+            />
+        );
+
+        expect(screen.queryAllByRole("tab")).toHaveLength(0);
+    });
 });

@@ -4,18 +4,14 @@ interface IProjectInfoToolListProps {
     toolList: string[];
 }
 
-export const ProjectInfoToolList: React.FC<IProjectInfoToolListProps> = ({
-                                                                             toolList,
-                                                                         }) => {
-    const styles = {
-        toolListContainer: "text-right p-3 pr-4",
-        tool: `inline-block px-2 text-xs text-text dark:text-text-dark bg-secondary/25 border-2 border-solid border-secondary rounded-full mx-2`,
-    };
-
+export const ProjectInfoToolList: React.FC<IProjectInfoToolListProps> = ({toolList}) => {
     return (
-        <ul className={styles.toolListContainer}>
+        <ul className="flex flex-wrap gap-2 pt-1">
             {toolList.map((tool) => (
-                <li key={tool} className={styles.tool}>
+                <li
+                    key={tool}
+                    className="inline-block px-2.5 py-1 text-sm text-primary bg-page border border-border rounded-md"
+                >
                     {tool}
                 </li>
             ))}

@@ -7,16 +7,13 @@ export const metadata = buildPageMetadata(pageSeo.notFound);
 
 /** Shown for unknown URLs and for sections switched off in src/site.config.ts. */
 const NotFound: React.FC = () => {
-    const styles = {
-        code: "text-5xl font-bold mb-4",
-        message: "text-lg mb-4",
-    };
-
     return (
         <StatusPage>
-            <h1 className={styles.code}>404</h1>
-            <p className={styles.message}>This page doesn&apos;t exist or has moved.</p>
-            <ButtonGeneric text="Back to home" url="/"/>
+            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-primary">404</h1>
+            <p className="text-base leading-relaxed text-muted mb-2">
+                This page doesn&apos;t exist or has moved.
+            </p>
+            <ButtonGeneric text="Back to home" url="/" isPrimary={true}/>
         </StatusPage>
     );
 };
