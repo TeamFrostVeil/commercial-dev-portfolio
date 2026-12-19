@@ -14,7 +14,7 @@ export const SocialMediaIcons: React.FC<ISocialMediaIconsProps> = ({socialMedia}
                 <Link
                     key={item.id}
                     href={item.url}
-                    aria-label={item.name}
+                    aria-label={item.name.trim() || "Social media profile"}
                     className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-md text-primary hover:bg-surface transition-colors"
                 >
                     <FontAwesomeIcon icon={item.icon}/>

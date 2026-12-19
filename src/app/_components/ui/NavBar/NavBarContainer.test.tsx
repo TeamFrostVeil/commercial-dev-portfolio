@@ -10,10 +10,10 @@ const mockLogo: IImageData = {
 };
 
 describe("NavBarContainer", () => {
-    it("Given_LogoProp_When_Rendered_Then_DisplaysLogoImage", () => {
-        render(<NavBarContainer logo={mockLogo}><span>Child</span></NavBarContainer>);
+    it("Given_LogoProp_When_Rendered_Then_DisplaysLogoImageAsDecorative", () => {
+        const {container} = render(<NavBarContainer logo={mockLogo}><span>Child</span></NavBarContainer>);
 
-        expect(screen.getByAltText("Mock Logo")).toBeInTheDocument();
+        expect(container.querySelector("img")).toHaveAttribute("alt", "");
     });
 
     it("Given_SiteConfig_When_Rendered_Then_DisplaysSiteNameInHomeLink", () => {

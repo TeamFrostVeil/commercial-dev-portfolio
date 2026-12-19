@@ -12,9 +12,9 @@ export const TabSelectorBodyHeader: React.FC<ITabSelectorBodyHeaderProps> = ({
     return (
         <div className="flex flex-col gap-1">
             <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                <h3 className="text-lg sm:text-xl font-semibold text-primary">
+                <h2 className="text-lg sm:text-xl font-semibold text-primary">
                     {displayedCompany?.Position}
-                </h3>
+                </h2>
                 <Link
                     className="text-base font-medium text-primary underline underline-offset-4 hover:text-muted transition-colors"
                     href={displayedCompany?.CompanyURL}

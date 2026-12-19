@@ -5,7 +5,7 @@ interface IHeaderGenericTextProps {
 }
 
 export const HeaderGenericText: React.FC<IHeaderGenericTextProps> = ({text}) => {
-    return <h2 className="py-1 text-primary text-2xl sm:text-3xl font-semibold">{text}</h2>;
+    return <h1 className="py-1 text-primary text-2xl sm:text-3xl font-semibold">{text}</h1>;
 };
 
 export default HeaderGenericText;
