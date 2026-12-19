@@ -24,7 +24,7 @@ Never commit a real key to the repository.
 - Validates name (at least 2 characters), email (valid format) and message (at least 10 characters) before sending. The messages shown for each problem are in `copy.contactFormValidation` in `src/site.config.ts`.
 - Posts `access_key`, `name`, `email`, `message`, `subject`, `from_name` and `botcheck` as JSON to the endpoint in `src/site.config.ts` (`contactForm.endpoint`).
 - **Spam trap:** the form has a hidden field that real visitors never see. It is sent to Web3Forms as `botcheck`, a boolean: `false` when the field is empty and `true` when it is filled in. According to the Web3Forms docs, a submission with this field filled in is flagged as spam. This has not been verified against the live service. If Web3Forms does not accept the submission, the form shows the result message described below.
-- **Result messages:** a successful send shows `copy.contactFormSuccess`. If the request fails (for example, the network is down), the form shows `copy.contactFormFailure`. If Web3Forms answers that it did not accept the submission, the form shows the message Web3Forms sent back, or `copy.contactFormFailure` when it sent none. The form keeps what the visitor typed after an error, and an old error is replaced by the next result.
+- **Result messages:** a successful send shows `copy.contactFormSuccess`. If the request fails (for example, the network is down), the form shows `copy.contactFormFailure`. If Web3Forms answers that it did not accept the submission, the form shows the message Web3Forms sent back, trimmed, as plain text. If that message is missing, not text, empty or only spaces, or longer than 200 characters, the form shows `copy.contactFormFailure` instead. If Web3Forms answers with an error status (anything other than a successful 2xx reply), or with a reply that is not valid JSON, the form shows `copy.contactFormFailure` and never shows the provider's raw reply. The form keeps what the visitor typed after an error, and an old error is replaced by the next result.
 - **Missing key:** if the variable is unset or empty, the form does not call the API. It shows the "not configured" message from `copy.contactFormNotConfigured` in `src/site.config.ts`. The `{email}` placeholder in that message is replaced by the address in `contactInfo.email` (`data/user.ts`), shown as a `mailto:` link.
 
 ## Settings in `src/site.config.ts`
@@ -34,6 +34,7 @@ Never commit a real key to the repository.
 | `contactForm.endpoint` | The Web3Forms submit URL. |
 | `copy.contactFormSuccess` | The message shown after a successful send. |
 | `copy.contactFormFailure` | The message shown when sending fails. |
+| `copy.contactFormLabels` | The form's labels and text: region name, screen-reader instructions, Name/Email/Message labels, and the Send Message / Sending... button text. |
 | `copy.contactFormValidation` | The six field messages (name, email and message: required, too short or invalid). |
 | `copy.contactFormNotConfigured` | The message shown when the key is missing. `{email}` is replaced by the contact email link. |
 | `sections.contact` | Turn the whole Contact section off. |

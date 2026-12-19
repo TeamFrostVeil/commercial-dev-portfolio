@@ -41,6 +41,16 @@ export interface IContactFormValidationCopy {
     messageTooShort: string;
 }
 
+export interface IContactFormLabelsCopy {
+    formAriaLabel: string;
+    instructions: string;
+    name: string;
+    email: string;
+    message: string;
+    submit: string;
+    submitting: string;
+}
+
 export interface ISiteCopy {
     downloadResume: string;
     viewProjects: string;
@@ -50,6 +60,7 @@ export interface ISiteCopy {
     contactFormSuccess: string;
     contactFormFailure: string;
     contactFormValidation: IContactFormValidationCopy;
+    contactFormLabels: IContactFormLabelsCopy;
     languages: string;
     tools: string;
     availability: IAvailabilityCopy;
