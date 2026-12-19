@@ -1,31 +1,6 @@
 @import "tailwindcss";
 @config "../../../tailwind.config.js";
-
-/* :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
-} */
-
-/* body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
-} */
-
-
+@import "./theme.css";
 
 * {
   box-sizing: border-box;
@@ -38,9 +13,7 @@ html {
 .hover-underline-animation {
   display: inline-block;
   position: relative;
-  /* color: #bae6fd; */
 }
-
 
 .hover-underline-animation:after {
   content: '';
@@ -50,7 +23,7 @@ html {
   height: 2px;
   bottom: 0;
   left: 0;
-  background-color: #bae6fd;
+  background-color: var(--accent);
   transform-origin: bottom right;
   transition: transform 0.25s ease-out;
 }

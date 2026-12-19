@@ -25,7 +25,7 @@ const NotConfiguredMessage: React.FC<{template: string; email: string}> = ({temp
     return (
         <>
             {before}
-            <a href={"mailto:" + email} className="underline">{email}</a>
+            <a href={`mailto:${email.trim()}`} className="underline break-all">{email.trim()}</a>
             {after}
         </>
     );
@@ -88,28 +88,36 @@ const ContactForm: React.FC = () => {
 
     // Centralized Tailwind styles
     const styles = {
-        container: "hidden sm:block inline-block w-full min-w-0 p-4",
-        innerWrapper: "max-w-3xl mx-auto",
+        container: "w-full md:w-7/12 min-w-0",
+        innerWrapper: "w-full min-w-0",
 
         // Status Messages
-        successMessage: "bg-green-100 text-green-700 p-4 mb-6 text-left",
-        errorMessage: "bg-red-100 text-red-700 p-4 rounded-md mb-6 text-left break-words",
+        successMessage:
+            "w-full min-w-0 rounded-md p-4 mb-6 text-left text-sm sm:text-base break-words " +
+            "bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-700 " +
+            "text-emerald-900 dark:text-emerald-100",
+        errorMessage:
+            "w-full min-w-0 rounded-md p-4 mb-6 text-left text-sm sm:text-base break-words " +
+            "bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-700 " +
+            "text-red-900 dark:text-red-100",
 
         // Form Field Shared Styles
-        label: "block text-sm font-medium text-text dark:text-text-dark text-left",
+        label: "block text-sm font-medium text-primary text-left",
         inputBase:
-            "mt-1 block w-full px-3 py-2 bg-text-light dark:bg-background-dark text-text dark:text-text-dark " +
-            "placeholder:text-primary dark:placeholder:text-border-light border shadow-sm focus:outline-none " +
-            "focus:ring-2 focus:ring-primary-dark focus:border-primary-dark " +
-            "dark:focus:ring-border-dark dark:focus:border-border-dark transition-colors",
-        inputValid: "border-border dark:border-border-light",
-        inputInvalid: "border-red-500 dark:border-red-400",
-        errorText: "mt-1 text-sm text-red-600 dark:text-red-400",
+            "mt-1 block w-full min-w-0 rounded-md px-3 py-2.5 bg-page text-primary " +
+            "placeholder:text-muted border shadow-sm focus:outline-none " +
+            "focus:ring-2 focus:ring-accent focus:border-accent transition-colors",
+        inputValid: "border-border",
+        inputInvalid: "border-red-600 dark:border-red-400",
+        errorText: "mt-1 text-sm text-red-700 dark:text-red-300 text-left",
 
         // Submit Section
-        submitWrapper: "flex flex-col w-1/3 gap-4 mt-6",
+        submitWrapper: "mt-6 w-full",
         submitButton:
-            "bg-secondary hover:bg-primary text-text-dark rounded-md font-medium py-4 px-6 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2",
+            "inline-flex items-center justify-center min-h-[44px] w-full sm:w-auto px-6 py-2.5 " +
+            "bg-accent hover:bg-accent-hover text-on-accent border border-accent rounded-md " +
+            "text-base font-medium transition-colors focus:outline-none focus-visible:ring-2 " +
+            "focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-60",
     };
 
     const formik = useFormik<ContactFormData>({
@@ -198,7 +206,7 @@ const ContactForm: React.FC = () => {
                     </div>
                 )}
 
-                <form onSubmit={formik.handleSubmit} className="space-y-6" noValidate>
+                <form onSubmit={formik.handleSubmit} className="space-y-5" noValidate>
                     <p id="form-instructions" className="sr-only">
                         {siteConfig.copy.contactFormLabels.instructions}
                     </p>

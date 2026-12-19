@@ -9,13 +9,13 @@ interface IProfileSectionProps {
 }
 
 export const ContentContainer: React.FC<IProfileSectionProps> = ({
-                                                                     id,
-                                                                     title,
-                                                                     subTitle,
-                                                                     children,
-                                                                 }) => {
+    id,
+    title,
+    subTitle,
+    children,
+}) => {
     const styles = {
-        container: `min-h-[85vh] flex flex-col justify-top md:w-3/4 m-auto`,
+        container: "w-full max-w-5xl mx-auto py-8 sm:py-12 flex flex-col",
     };
 
     return (

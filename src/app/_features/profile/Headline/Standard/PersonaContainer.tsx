@@ -5,20 +5,13 @@ interface IPersonaContainerProps {
     persona: IProfile;
 }
 
-export const PersonaContainer: React.FC<IPersonaContainerProps> = ({
-                                                                       persona,
-                                                                   }) => {
-    const styles = {
-        container: `block w-full mt-6 mb-4`,
-        mainHeadline: `dark:text-text-dark text-3xl sm:text-4xl md:text-6xl font-semibold py-1 leading-tight`,
-        subHeadline: `dark:text-text-dark text-base sm:text-lg md:text-xl font-semibold italic pt-1 pb-3 opacity-70`,
-        quickDescription: `dark:text-text-dark text-sm sm:text-base md:text-md font-semibold italic pt-1 pb-3 opacity-70`,
-    };
-
+export const PersonaContainer: React.FC<IPersonaContainerProps> = ({persona}) => {
     return (
-        <div className={styles.container}>
-            <p className={styles.mainHeadline}>{persona.name}</p>
-            <p className={styles.subHeadline}>
+        <div className="block w-full mt-4 mb-4">
+            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-primary py-1 leading-tight">
+                {persona.name}
+            </h1>
+            <p className="text-base sm:text-lg md:text-xl font-medium text-muted pt-2 pb-2 leading-relaxed">
                 {persona.headline}
                 {persona.quickDescription ? ` — ${persona.quickDescription}` : ""}
             </p>

@@ -1,20 +1,18 @@
 import React from "react";
 import {IJobInfo} from "@/app/_models/user";
 import ContentContainer from "@/app/_components/common/ContentContainer";
-import ExperienceMobileView from "./Experience/ExperienceMobileView";
-import ExperienceStandardView from "./Experience/ExperienceStandardView";
+import TabSelector from "./Experience/Standard/TabSelector";
 
 interface IExperienceProps {
     jobExperience: IJobInfo[];
 }
 
-export const Experience: React.FC<IExperienceProps> = ({
-                                                           jobExperience,
-                                                       }) => {
+export const Experience: React.FC<IExperienceProps> = ({jobExperience}) => {
     return (
         <ContentContainer id={"ExperienceSection"} title={"Experience"}>
-            <ExperienceStandardView jobExperience={jobExperience}/>
-            <ExperienceMobileView jobExperience={jobExperience}/>
+            <div className="w-full border border-border rounded-lg bg-surface/40 p-4 sm:p-6">
+                <TabSelector jobExperience={jobExperience}/>
+            </div>
         </ContentContainer>
     );
 };

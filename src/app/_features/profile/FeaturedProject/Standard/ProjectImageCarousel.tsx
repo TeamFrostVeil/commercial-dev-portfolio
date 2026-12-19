@@ -10,20 +10,11 @@ interface IProjectCarouselProps {
 }
 
 export const ProjectImageCarousel: React.FC<IProjectCarouselProps> = ({
-                                                                          images,
-                                                                          className = "",
-                                                                      }) => {
+    images,
+    className = "",
+}) => {
     const [index, setIndex] = useState(0);
     const count = images.length;
-
-    const styles = {
-        container: "relative inline-block w-1/3 mx-2 max-w-3xl",
-        imageContainer: "relative overflow-hidden rounded-md",
-        imageSubcontainer: "relative aspect-[16/10] w-full",
-        image: "object-cover transition-opacity duration-300",
-        leftImageButton: "absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-black/50 px-3 py-2 text-white hover:bg-black/70",
-        rightImageButton: "absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-black/50 px-3 py-2 text-white hover:bg-black/70",
-    }
 
     const goTo = useCallback(
         (next: number) => {
@@ -50,15 +41,15 @@ export const ProjectImageCarousel: React.FC<IProjectCarouselProps> = ({
     const current = images[index];
 
     return (
-        <div className={`${styles.container} ${className}`}>
-            <div className={styles.imageContainer}>
-                <div className={styles.imageSubcontainer}>
+        <div className={`relative w-full lg:w-1/2 shrink-0 min-w-0 ${className}`}>
+            <div className="relative overflow-hidden rounded-md bg-page">
+                <div className="relative aspect-[16/10] w-full">
                     <Image
                         src={current.image}
                         alt={current.alt}
                         fill
-                        className={styles.image}
-                        sizes="(max-width: 768px) 100vw, 60vw"
+                        className="object-cover"
+                        sizes="(max-width: 1024px) 100vw, 50vw"
                         priority={index === 0}
                     />
                 </div>
@@ -69,7 +60,7 @@ export const ProjectImageCarousel: React.FC<IProjectCarouselProps> = ({
                             type="button"
                             onClick={prev}
                             aria-label="Previous image"
-                            className={styles.leftImageButton}
+                            className="absolute left-2 top-1/2 -translate-y-1/2 inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-full bg-black/60 text-white hover:bg-black/80 transition-colors"
                         >
                             ‹
                         </button>
@@ -77,7 +68,7 @@ export const ProjectImageCarousel: React.FC<IProjectCarouselProps> = ({
                             type="button"
                             onClick={next}
                             aria-label="Next image"
-                            className={styles.rightImageButton}
+                            className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-full bg-black/60 text-white hover:bg-black/80 transition-colors"
                         >
                             ›
                         </button>
@@ -94,8 +85,8 @@ export const ProjectImageCarousel: React.FC<IProjectCarouselProps> = ({
                             onClick={() => goTo(i)}
                             aria-label={`Go to image ${i + 1}`}
                             aria-current={i === index}
-                            className={`h-2.5 w-2.5 rounded-full transition-opacity ${
-                                i === index ? "bg-white opacity-100" : "bg-white opacity-40 hover:opacity-70"
+                            className={`h-3 w-3 rounded-full border border-border transition-colors ${
+                                i === index ? "bg-accent" : "bg-page hover:bg-border"
                             }`}
                         />
                     ))}

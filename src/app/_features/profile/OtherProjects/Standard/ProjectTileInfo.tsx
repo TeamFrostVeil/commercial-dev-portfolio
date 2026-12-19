@@ -1,40 +1,33 @@
 import React from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import Link from "next/link";
-import { IProjectInfo } from "@/app/_models/user";
+import {IProjectInfo} from "@/app/_models/user";
 
 interface IProjectTileInfoProps {
-  project: IProjectInfo;
+    project: IProjectInfo;
 }
 
-export const ProjectTileInfo: React.FC<IProjectTileInfoProps> = ({
-  project,
-}) => {
-  const styles = {
-    container: "pb-4 pl-1",
-    tileHeader: `pb-0 text-lg dark:text-text-dark py-1 font-semibold`,
-    tileDescription: `px-1 text-xs dark:text-text-dark py-1 font-semibold`,
-    urlContainer: `inline-block px-2 dark:text-text-dark`,
-    urlIcon: "text-md",
-  };
-  return (
-    <div className={styles.container}>
-      <h3 className={styles.tileHeader}>{project.title}</h3>
-      <p className={styles.tileDescription}>{project.description}</p>
+export const ProjectTileInfo: React.FC<IProjectTileInfoProps> = ({project}) => {
+    return (
+        <div className="p-4 flex flex-col flex-1 gap-2 text-primary">
+            <h3 className="text-lg sm:text-xl font-semibold text-primary">{project.title}</h3>
+            <p className="text-base leading-relaxed text-muted flex-1">{project.description}</p>
 
-      <ul className="">
-        {project.urlList.map((url) => (
-          <li key={url.name} className={styles.urlContainer}>
-            <Link href={url.url}>
-              <span>
-                <FontAwesomeIcon className={styles.urlIcon} icon={url.icon} />
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
+            <ul className="flex flex-wrap items-center gap-2 pt-2">
+                {project.urlList.map((url) => (
+                    <li key={url.name}>
+                        <Link
+                            href={url.url}
+                            aria-label={url.name}
+                            className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-md text-primary hover:bg-page transition-colors"
+                        >
+                            <FontAwesomeIcon className="text-lg" icon={url.icon}/>
+                        </Link>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
 };
 
 export default ProjectTileInfo;

@@ -4,17 +4,10 @@ interface IProjectInfoHeaderProps {
     title: string;
 }
 
-export const ProjectInfoHeader: React.FC<IProjectInfoHeaderProps> = ({
-                                                                         title,
-                                                                     }) => {
-    const styles = {
-        container: `flex w-full rounded-l-md bg-secondary`,
-        header: `flex-end pl-4 text-xl text-text-dark py-1 font-semibold text-left`,
-    };
-
+export const ProjectInfoHeader: React.FC<IProjectInfoHeaderProps> = ({title}) => {
     return (
-        <div className={styles.container}>
-            <h3 className={styles.header}>{title}</h3>
+        <div className="w-full rounded-md bg-accent px-4 py-2">
+            <h3 className="text-lg sm:text-xl font-semibold text-on-accent text-left">{title}</h3>
         </div>
     );
 };

@@ -6,18 +6,16 @@ interface IThreeQuarterViewProps {
 }
 
 export const ThreeQuarterView: React.FC<IThreeQuarterViewProps> = ({
-                                                                       children,
-                                                                       divider,
-                                                                   }) => {
-    const styles = {
-        outerContainer: `flex justify-center`,
-        innerContainer: divider
-            ? `flex flex-wrap py-4 md:w-3/4 w-full border-solid border-t-2 text-text dark:text-text-dark`
-            : `flex flex-wrap py-4 md:w-3/4 w-full text-text dark:text-text-dark`,
-    };
+    children,
+    divider,
+}) => {
+    const innerClass = divider
+        ? "flex flex-wrap items-center justify-between gap-4 py-4 w-full max-w-5xl border-t border-border text-primary"
+        : "flex flex-wrap items-center justify-between gap-4 py-4 w-full max-w-5xl text-primary";
+
     return (
-        <div className={styles.outerContainer}>
-            <div className={styles.innerContainer}>{children}</div>
+        <div className="flex justify-center w-full px-4 sm:px-6 lg:px-8">
+            <div className={innerClass}>{children}</div>
         </div>
     );
 };

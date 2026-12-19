@@ -18,6 +18,10 @@ jest.mock("./NavBar", () => ({
 
 jest.mock("@/site.config", () => ({
     siteConfig: {
+        site: {
+            name: "Test Portfolio",
+            logo: {image: "/logo.png", alt: "Test Logo"},
+        },
         sections: {about: true, experience: true, projects: true, articles: true, contact: true},
         navigation: [
             {label: "Home Base", path: "/AboutMe", section: "about"},

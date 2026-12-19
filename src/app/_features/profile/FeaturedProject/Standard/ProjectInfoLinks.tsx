@@ -7,23 +7,17 @@ interface IProjectInfoLinksProps {
     urlList: IUrl[];
 }
 
-export const ProjectInfoLinks: React.FC<IProjectInfoLinksProps> = ({
-                                                                       urlList,
-                                                                   }) => {
-    const styles = {
-        urlContainer: "text-right py-4 pr-4 text-text dark:text-text-dark",
-        url: `inline-block px-2 dark:text-text`,
-        urlIcon: "text-2xl text-text dark:text-text-dark",
-    };
-
+export const ProjectInfoLinks: React.FC<IProjectInfoLinksProps> = ({urlList}) => {
     return (
-        <ul className={styles.urlContainer}>
+        <ul className="flex flex-wrap items-center gap-2 pt-2 text-primary">
             {urlList.map((url) => (
-                <li key={url.name} className={styles.url}>
-                    <Link href={url.url}>
-            <span>
-              <FontAwesomeIcon className={styles.urlIcon} icon={url.icon}/>
-            </span>
+                <li key={url.name}>
+                    <Link
+                        href={url.url}
+                        aria-label={url.name}
+                        className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-md text-primary hover:bg-page transition-colors"
+                    >
+                        <FontAwesomeIcon className="text-xl" icon={url.icon}/>
                     </Link>
                 </li>
             ))}

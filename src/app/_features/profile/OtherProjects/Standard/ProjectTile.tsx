@@ -1,35 +1,27 @@
 import React from "react";
 import Image from "next/image";
-import { IProjectInfo } from "@/app/_models/user";
+import {IProjectInfo} from "@/app/_models/user";
 import ProjectTileInfo from "./ProjectTileInfo";
 
 interface IProjectTileProps {
-  project: IProjectInfo;
+    project: IProjectInfo;
 }
 
-export const ProjectTile: React.FC<IProjectTileProps> = ({
-  project,
-}) => {
-  const styles = {
-    container: "py-0 min-w-[25%] min-h-[30%] py-8 col-span-1 ",
-    subContainer: "block w-full relative ",
-    image: "opacity-40 rounded-md ",
-  };
-  return (
-    <div className={styles.container}>
-      <div className={styles.subContainer}>
-        <Image
-          className={styles.image}
-          src={project.images[0].image}
-          alt={project.images[0].alt}
-          width={300}
-          height={300}
-        />
-
-        <ProjectTileInfo project={project} />
-      </div>
-    </div>
-  );
+export const ProjectTile: React.FC<IProjectTileProps> = ({project}) => {
+    return (
+        <article className="flex flex-col bg-surface border border-border rounded-lg overflow-hidden w-full min-w-0">
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-page">
+                <Image
+                    className="object-cover"
+                    src={project.images[0].image}
+                    alt={project.images[0].alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+            </div>
+            <ProjectTileInfo project={project}/>
+        </article>
+    );
 };
 
 export default ProjectTile;

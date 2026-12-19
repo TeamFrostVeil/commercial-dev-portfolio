@@ -7,17 +7,9 @@ interface ISkills {
 }
 
 export const Skills: React.FC<ISkills> = ({title, skills}) => {
-    const styles = {
-        skillsContainer: `my-4 pl-4`,
-    };
-
     return (
-        <div className={styles.skillsContainer}>
-            <ListBlock
-                title={title}
-                listProps={skills}
-            />
-
+        <div className="w-full">
+            <ListBlock title={title} listProps={skills}/>
         </div>
     );
 };

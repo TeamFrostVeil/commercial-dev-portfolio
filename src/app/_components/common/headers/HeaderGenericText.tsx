@@ -1,18 +1,11 @@
 import React from "react";
 
-
 interface IHeaderGenericTextProps {
-  text: string;
+    text: string;
 }
 
-export const HeaderGenericText: React.FC<IHeaderGenericTextProps> = ({
-  text,
-}) => {
-  const styles = {
-    header: `py-1 text-text dark:text-text-dark text-xl font-semibold`,
-  };
-
-  return <div className={styles.header}>{text}</div>;
+export const HeaderGenericText: React.FC<IHeaderGenericTextProps> = ({text}) => {
+    return <h2 className="py-1 text-primary text-2xl sm:text-3xl font-semibold">{text}</h2>;
 };
 
 export default HeaderGenericText;

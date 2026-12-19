@@ -8,16 +8,11 @@ interface IProjectBasicProps {
 }
 
 export const ProjectBasic: React.FC<IProjectBasicProps> = ({project}) => {
-    const styles = {
-        container: "mt-12 mb-6 py-8",
-    };
-
     return (
-        <div key={project["id"]} className={styles.container}>
+        <article className="mt-6 mb-4 flex flex-col lg:flex-row gap-6 items-start bg-surface border border-border rounded-lg p-4 sm:p-6 w-full min-w-0">
             <ProjectImageCarousel images={project.images}/>
-
             <ProjectInfo project={project}/>
-        </div>
+        </article>
     );
 };
 
