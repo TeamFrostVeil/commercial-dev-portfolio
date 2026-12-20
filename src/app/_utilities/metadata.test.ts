@@ -3,6 +3,7 @@ import type {ISiteConfig} from "@/app/_models/siteConfig";
 import {
     FALLBACK_SITE_URL,
     buildHomeMetadata,
+    buildNotFoundMetadata,
     buildPageMetadata,
     buildRootMetadata,
     getDefaultDescription,
@@ -142,6 +143,26 @@ describe("buildPageMetadata", () => {
 
     it("Given_TheNotFoundPage_When_PageMetadataIsBuilt_Then_NoCanonicalIsSet", () => {
         expect(buildPageMetadata(pageSeo.notFound, config).alternates).toBeUndefined();
+    });
+});
+
+describe("buildNotFoundMetadata", () => {
+    const config = withConfig({title: "My Site"});
+
+    it("Given_TheNotFoundPage_When_NotFoundMetadataIsBuilt_Then_NoOpenGraphUrlIsSet", () => {
+        expect(buildNotFoundMetadata(config).openGraph).not.toHaveProperty("url");
+    });
+
+    it("Given_TheNotFoundPage_When_NotFoundMetadataIsBuilt_Then_NoCanonicalIsSet", () => {
+        expect(buildNotFoundMetadata(config).alternates).toBeUndefined();
+    });
+
+    it("Given_TheNotFoundPage_When_NotFoundMetadataIsBuilt_Then_TheOpenGraphTitleIsTheNotFoundTitle", () => {
+        expect(buildNotFoundMetadata(config).openGraph).toMatchObject({title: "Page Not Found | My Site"});
+    });
+
+    it("Given_AnEnabledPage_When_PageMetadataIsBuilt_Then_TheOpenGraphUrlIsThePagePath", () => {
+        expect(buildPageMetadata(pageSeo.about, config).openGraph).toMatchObject({url: "/AboutMe"});
     });
 });
 
