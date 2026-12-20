@@ -1,18 +1,11 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
-import "@testing-library/jest-dom";
+import {render, screen} from "@testing-library/react";
 import HeaderGenericText from "./HeaderGenericText";
 
-describe("HeaderGenericText Component", () => {
-  const text = "Test Header";
+describe("HeaderGenericText", () => {
+    it("Given_Text_When_Rendered_Then_TheTextIsThePageHeading", () => {
+        render(<HeaderGenericText text="Test Header"/>);
 
-  test("renders without crashing", () => {
-    render(<HeaderGenericText text={text} />);
-    expect(screen.getByText(text)).toBeInTheDocument();
-  });
-
-  test("displays the correct text", () => {
-    render(<HeaderGenericText text={text} />);
-    expect(screen.getByText(text)).toHaveTextContent(text);
-  });
+        expect(screen.getByRole("heading", {level: 1, name: "Test Header"})).toBeInTheDocument();
+    });
 });

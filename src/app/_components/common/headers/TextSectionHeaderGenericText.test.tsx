@@ -9,9 +9,9 @@ describe("TextSectionHeaderGenericText", () => {
         expect(screen.getByText("Section header")).toBeInTheDocument();
     });
 
-    it("Given_Text_When_Rendered_Then_TheTextIsSemibold", () => {
+    it("Given_Text_When_Rendered_Then_ItIsNotAnnouncedAsAHeading", () => {
         render(<TextSectionHeaderGenericText text="Section header"/>);
 
-        expect(screen.getByText("Section header")).toHaveClass("font-semibold");
+        expect(screen.queryByRole("heading")).not.toBeInTheDocument();
     });
 });

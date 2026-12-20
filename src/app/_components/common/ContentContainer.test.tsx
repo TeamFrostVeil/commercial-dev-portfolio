@@ -1,29 +1,29 @@
 import React from "react";
-import {render} from "@testing-library/react";
+import {render, screen} from "@testing-library/react";
 import ContentContainer from "./ContentContainer";
 
-describe("ContentContainer Tests", () => {
-    test("renders Title", () => {
+describe("ContentContainer", () => {
+    it("Given_ATitle_When_Rendered_Then_TheTitleIsShownAsAHeading", () => {
+        render(<ContentContainer title="Help" id="Test_id"><p>Test</p></ContentContainer>);
 
-
-        const {getByText} = render(
-            <ContentContainer title="Help" id={"Test_id"}>
-                <p>Test</p>
-            </ContentContainer>
-        );
-
-        const element = getByText("Help");
-        expect(element).toBeInTheDocument();
+        expect(screen.getByRole("heading", {level: 1, name: "Help"})).toBeInTheDocument();
     });
 
-    // test("renders without title", () => {
+    it("Given_Children_When_Rendered_Then_TheChildrenAreShown", () => {
+        render(<ContentContainer title="Help" id="Test_id"><p>Test</p></ContentContainer>);
 
+        expect(screen.getByText("Test")).toBeInTheDocument();
+    });
 
-    //   const { getByTestId } = render(
-    //     <ContentContainer id={"Test_id"} children={undefined} />
-    //   );
+    it("Given_AnId_When_Rendered_Then_TheSectionHasThatId", () => {
+        const {container} = render(<ContentContainer id="Test_id"><p>Test</p></ContentContainer>);
 
-    //   const paragraphElement = getByTestId("Test_id");
-    //   expect(paragraphElement).toBeInTheDocument();
-    // });
+        expect(container.querySelector("section")).toHaveAttribute("id", "Test_id");
+    });
+
+    it("Given_NoTitle_When_Rendered_Then_NoHeadingIsShown", () => {
+        render(<ContentContainer id="Test_id"><p>Test</p></ContentContainer>);
+
+        expect(screen.queryByRole("heading")).not.toBeInTheDocument();
+    });
 });

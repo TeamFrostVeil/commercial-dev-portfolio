@@ -1,16 +1,11 @@
 import React from "react";
-import { render } from "@testing-library/react";
-import { ProjectInfoHeader } from "./ProjectInfoHeader";
+import {render, screen} from "@testing-library/react";
+import ProjectInfoHeader from "./ProjectInfoHeader";
 
-describe("ProjectInfoHeader component", () => {
-  test("renders without crashing", () => {
-    const { getByText } = render(<ProjectInfoHeader title="Test Title" />);
-    expect(getByText("Test Title")).toBeInTheDocument();
-  });
+describe("ProjectInfoHeader", () => {
+    it("Given_ATitle_When_Rendered_Then_TheTitleIsShownAsAHeading", () => {
+        render(<ProjectInfoHeader title="Project Header Title"/>);
 
-  test("renders the title text correctly", () => {
-    const testTitle = "Project Header Title";
-    const { getByText } = render(<ProjectInfoHeader title={testTitle} />);
-    expect(getByText(testTitle)).toBeInTheDocument();
-  });
+        expect(screen.getByRole("heading", {name: "Project Header Title"})).toBeInTheDocument();
+    });
 });

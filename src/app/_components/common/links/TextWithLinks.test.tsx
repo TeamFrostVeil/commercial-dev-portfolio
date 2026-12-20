@@ -1,40 +1,23 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
-import "@testing-library/jest-dom"; // Import for jest-dom matchers
+import {render, screen} from "@testing-library/react";
 import TextWithLink from "./TextWithLinks";
 
-// Mock the LinkText component to isolate testing
-jest.mock("./LinkText", () => ({
-  __esModule: true,
-  LinkText: (props: { url: string; urlText: string }) => <a href={props.url}>{props.urlText}</a>,
-}));
+describe("TextWithLink", () => {
+    it("Given_TextAndALink_When_Rendered_Then_TheLinkIsNamedAfterTheLinkText", () => {
+        render(<TextWithLink text="Read more at " url="/docs" urlText="the docs"/>);
 
-describe("TextWithLink Component", () => {
-  const text = "Here is a link:";
-  const url = "/test-url";
-  const urlText = "Click Here";
+        expect(screen.getByRole("link", {name: "the docs"})).toBeInTheDocument();
+    });
 
-  // test("renders without crashing", () => {
-  //   render(<TextWithLink text={text} url={url} urlText={urlText} />);
-  //   expect(screen.getByText(text)).toBeInTheDocument();
-  //   expect(screen.getByText(urlText)).toBeInTheDocument();
-  // });
+    it("Given_AUrl_When_Rendered_Then_TheLinkPointsToIt", () => {
+        render(<TextWithLink text="Read more at " url="/docs" urlText="the docs"/>);
 
-  test("renders the correct URL in the LinkText component", () => {
-    render(<TextWithLink text={text} url={url} urlText={urlText} />);
-    const linkElement = screen.getByText(urlText).closest("a");
-    expect(linkElement).toHaveAttribute("href", url);
-  });
+        expect(screen.getByRole("link", {name: "the docs"})).toHaveAttribute("href", "/docs");
+    });
 
-  // test("renders the correct text with the link", () => {
-  //   render(<TextWithLink text={text} url={url} urlText={urlText} />);
-  //   expect(screen.getByText(text)).toBeInTheDocument();
-  //   expect(screen.getByText(urlText)).toHaveTextContent(urlText);
-  // });
+    it("Given_TextAndALink_When_Rendered_Then_TheParagraphReadsAsOneSentence", () => {
+        render(<TextWithLink text="Read more at " url="/docs" urlText="the docs"/>);
 
-  // test("applies correct text alignment", () => {
-  //   render(<TextWithLink text={text} url={url} urlText={urlText} />);
-  //   const paragraphElement = screen.getByText(text).closest("p");
-  //   expect(paragraphElement).toHaveStyle("text-align: right");
-  // });
+        expect(screen.getByRole("paragraph")).toHaveTextContent(/^Read more at the docs\.$/);
+    });
 });

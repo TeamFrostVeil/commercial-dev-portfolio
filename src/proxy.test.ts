@@ -4,7 +4,8 @@
 import {NextRequest} from "next/server";
 import {siteConfig} from "@/site.config";
 import type {SectionId} from "@/app/_models/siteConfig";
-import {getSectionForPath, proxy} from "./proxy";
+import {config, getSectionForPath, proxy} from "./proxy";
+import {sectionRoutes} from "@/app/sitemap";
 
 const request = (path: string) => new NextRequest(new URL(path, "http://localhost:3000"));
 
@@ -86,5 +87,13 @@ describe("proxy", () => {
         });
 
         expect(rewriteTarget("/")).toBeNull();
+    });
+});
+
+describe("proxy and sitemap section paths", () => {
+    it("Given_TheProxyMatcherAndTheSitemapSectionRoutes_When_Compared_Then_TheyListTheSamePaths", () => {
+        const sitemapPaths = Object.values(sectionRoutes).map((path) => path.toLowerCase()).sort();
+
+        expect([...config.matcher].map((path) => path.toLowerCase()).sort()).toEqual(sitemapPaths);
     });
 });

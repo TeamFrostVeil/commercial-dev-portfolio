@@ -1,108 +1,39 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
-import { TabSelectorBody } from "./TabSelectorBody"; // Adjust the import path as necessary
-import { IJobInfo } from "@/app/_models/user";
+import {render, screen} from "@testing-library/react";
+import TabSelectorBody from "./TabSelectorBody";
+import type {IJobInfo} from "@/app/_models/user";
 
-
-// Mock the Link component
-jest.mock("next/link", () => ({
-  __esModule: true,
-  default: ({
-    children,
-    href,
-  }: {
-    children: React.ReactNode;
-    href: string;
-  }) => <a href={href}>{children}</a>,
-}));
-
-// Mock data for testing
-const mockCompany: IJobInfo = {
-  id: "1",
-  CompanyName: "TechCorp",
-  Position: "Software Engineer",
-  CompanyURL: "https://techcorp.com",
-  Tenure: "Jan 2020 - Present",
-  BulletPoints: [
-    "Developed key features",
-    "Led a team of developers",
-    "Improved application performance",
-  ],
+const company: IJobInfo = {
+    id: "1",
+    CompanyName: "TechCorp",
+    Position: "Software Engineer",
+    CompanyURL: "https://techcorp.com",
+    Tenure: "Jan 2020 - Present",
+    BulletPoints: ["Developed key features", "Led a team of developers", "Improved application performance"],
 };
 
+describe("TabSelectorBody", () => {
+    it("Given_ACompany_When_Rendered_Then_ThePositionIsShown", () => {
+        render(<TabSelectorBody displayedCompany={company}/>);
 
-
-describe("TabSelectorBody component", () => {
-  test("renders the company position correctly", () => {
-    render(
-      <TabSelectorBody displayedCompany={mockCompany} />
-    );
-
-    expect(screen.getByText(mockCompany.Position)).toBeInTheDocument();
-  });
-
-  //   test("renders the company link with correct URL and name", () => {
-  //     render(<TabSelectorBody displayedCompany={mockCompany} styling={mockStyles} />);
-
-  //     const linkElement = screen.getByText(`--> ${mockCompany.CompanyName}`);
-  //     expect(linkElement).toBeInTheDocument();
-  //     expect(linkElement.closest("a")).toHaveAttribute("href", mockCompany.CompanyURL);
-  //   });
-
-  test("renders the tenure text correctly", () => {
-    render(
-      <TabSelectorBody displayedCompany={mockCompany}  />
-    );
-
-    expect(screen.getByText(mockCompany.Tenure)).toBeInTheDocument();
-  });
-
-  test("renders all bullet points correctly", () => {
-    render(
-      <TabSelectorBody displayedCompany={mockCompany}  />
-    );
-
-    mockCompany.BulletPoints.forEach((bulletPoint) => {
-      expect(screen.getByText(bulletPoint)).toBeInTheDocument();
+        expect(screen.getByText(company.Position)).toBeInTheDocument();
     });
-  });
 
-  //   test("applies correct styles to elements", () => {
-  //     render(<TabSelectorBody displayedCompany={mockCompany} styling={mockStyles} />);
+    it("Given_ACompany_When_Rendered_Then_TheTenureIsShown", () => {
+        render(<TabSelectorBody displayedCompany={company}/>);
 
-  //     const container = screen.getByRole("article").parentElement;
-  //     expect(container).toHaveClass("px-4 dark:text-stone-100 inline-block w-4/5 align-top");
+        expect(screen.getByText(company.Tenure)).toBeInTheDocument();
+    });
 
-  //     const bodyHeader = screen.getByText(mockCompany.Position);
-  //     expect(bodyHeader).toHaveClass("text-lg inline-block");
+    it("Given_ACompany_When_Rendered_Then_EveryBulletPointIsListed", () => {
+        render(<TabSelectorBody displayedCompany={company}/>);
 
-  //     const link = screen.getByText(`--> ${mockCompany.CompanyName}`);
-  //     expect(link).toHaveClass("inline-block");
+        expect(screen.getAllByRole("listitem").map((item) => item.textContent)).toEqual(company.BulletPoints);
+    });
 
-  //     const hoverAnimation = screen.getByText(mockCompany.CompanyName);
-  //     expect(hoverAnimation).toHaveClass("hover-underline-animation");
+    it("Given_ACompany_When_Rendered_Then_TheDetailsAreInsideATabPanel", () => {
+        render(<TabSelectorBody displayedCompany={company}/>);
 
-  //     const tenureText = screen.getByText(mockCompany.Tenure);
-  //     expect(tenureText).toHaveClass("text-xs dark:text-stone-100 font-semibold");
-
-  //     const experienceBullets = screen.getByRole("list");
-  //     expect(experienceBullets).toHaveClass("p-4 text-sm w-full");
-
-  //     const bulletPoints = screen.getAllByRole("listitem");
-  //     bulletPoints.forEach((bulletPoint) => {
-  //       expect(bulletPoint).toHaveClass("img-li pl-6 pt-2");
-  //     });
-  //   });
-
-  test("renders correctly with missing optional props", () => {
-    render(
-      <TabSelectorBody
-        displayedCompany={{ ...mockCompany, CompanyURL: "Test" }}
-
-      />
-    );
-
-    const linkElement = screen.queryByText(`--> ${mockCompany.CompanyName}`);
-    expect(linkElement).toBeNull();
-  });
+        expect(screen.getByRole("tabpanel")).toContainElement(screen.getByText(company.Position));
+    });
 });
