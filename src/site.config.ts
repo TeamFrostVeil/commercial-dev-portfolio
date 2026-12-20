@@ -42,7 +42,7 @@ export const siteConfig: ISiteConfig = {
         about: true,
         experience: true,
         projects: true,
-        articles: true,
+        articles: false,
         contact: true,
     },
 
@@ -88,7 +88,7 @@ export const siteConfig: ISiteConfig = {
     // Search and social metadata. Pages add their own title in front of seo.title.
     seo: {
         title: "Portfolio Landing Page",
-        description: "A portfolio site with pages for an introduction, work experience, projects, articles, and contact.",
+        description: "A portfolio site with pages for an introduction, work experience, projects, and contact.",
         // Optional: path or URL of a custom social preview image. Leave empty to use the generated card.
         ogImage: "",
     },

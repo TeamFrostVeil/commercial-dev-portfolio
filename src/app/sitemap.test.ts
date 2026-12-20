@@ -28,7 +28,7 @@ describe("getSitemapPaths", () => {
 describe("sitemap", () => {
     afterEach(() => {
         jest.restoreAllMocks();
-        siteConfig.sections.articles = true;
+        siteConfig.sections.articles = false;
     });
 
     it("Given_TheSiteUrl_When_TheSitemapIsBuilt_Then_EveryUrlStartsWithTheSiteUrl", () => {

@@ -29,6 +29,24 @@ describe("ProjectImageCarousel", () => {
         expect(screen.queryByRole("button", {name: "Next image"})).not.toBeInTheDocument();
     });
 
+    it("Given_OneImage_When_Rendered_Then_NoPreviousButtonIsShown", () => {
+        render(<ProjectImageCarousel images={[image("only")]}/>);
+
+        expect(screen.queryByRole("button", {name: "Previous image"})).not.toBeInTheDocument();
+    });
+
+    it("Given_OneImage_When_Rendered_Then_NoPaginationDotsAreShown", () => {
+        render(<ProjectImageCarousel images={[image("only")]}/>);
+
+        expect(screen.queryByRole("button", {name: /^Go to image/})).not.toBeInTheDocument();
+    });
+
+    it("Given_OneImage_When_Rendered_Then_TheImageIsShown", () => {
+        render(<ProjectImageCarousel images={[image("only")]}/>);
+
+        expect(shownAlt()).toBe("only");
+    });
+
     it("Given_Images_When_NextIsClicked_Then_TheSecondImageIsShown", () => {
         render(<ProjectImageCarousel images={images}/>);
         fireEvent.click(screen.getByRole("button", {name: "Next image"}));

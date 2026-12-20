@@ -14,7 +14,8 @@ export const ProjectTileInfo: React.FC<IProjectTileInfoProps> = ({project}) => {
             <h2 className="text-lg sm:text-xl font-semibold text-primary">{project.title}</h2>
             <p className="text-base leading-relaxed text-muted flex-1">{project.description}</p>
 
-            <ul className="flex flex-wrap items-center gap-2 pt-2">
+            {/* The row keeps the link height even with no links, so card footers line up across the grid. */}
+            <ul className="flex flex-wrap items-center gap-2 pt-2 min-h-[52px]">
                 {project.urlList.map((url, index) => (
                     <li key={url.name}>
                         <Link
