@@ -25,9 +25,12 @@ const DEFAULT_SCRIPT_URL: Record<"plausible" | "umami", string> = {
 /** True when the value is an absolute https:// URL with a host and no unsafe characters. */
 export const isSafeHttpsUrl = (value: unknown): boolean => {
     if (typeof value !== "string" || !SAFE_URL_CHARS.test(value)) return false;
-    // The character check above guarantees a parseable absolute URL, so URL parsing cannot throw here.
-    const url = new URL(value);
-    return url.hostname.length > 0 && url.username === "" && url.password === "";
+    try {
+        const url = new URL(value);
+        return url.protocol === "https:" && url.hostname.length > 0 && url.username === "" && url.password === "";
+    } catch {
+        return false;
+    }
 };
 
 /**

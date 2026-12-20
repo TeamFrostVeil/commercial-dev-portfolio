@@ -115,6 +115,9 @@ describe("resolveAnalyticsScripts", () => {
             'https://x.com/a.js" onload="alert(1)',
             "https://user:pass@stats.example.com/js.js",
             "data:text/javascript,alert(1)",
+            "https://[bad",
+            "https://example.com:99999/script.js",
+            "https://:80/script.js",
         ];
         (["plausible", "umami"] as const).forEach((provider) => {
             const id = provider === "plausible" ? "example.com" : "94db1cb1-74f4-4a40-ad6c-962362670409";
