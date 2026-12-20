@@ -110,7 +110,7 @@ export const buildPageMetadata = (
             siteName: config.site.name,
             title: fullTitle,
             description,
-            url: path,
+            ...(isNotFound ? {} : {url: path}),
             images: [social.openGraph],
         },
         twitter: {
@@ -161,6 +161,10 @@ export const pageSeo = {
     },
 } satisfies Record<string, IPageSeo>;
 
+
+/** Not-found metadata for unknown URLs and disabled sections: no canonical URL and no og:url. */
+export const buildNotFoundMetadata = (config: ISiteConfig = siteConfig): Metadata =>
+    buildPageMetadata(pageSeo.notFound, config);
 
 /** Home page metadata, with the full "Home | site title" title set explicitly. */
 export const buildHomeMetadata = (config: ISiteConfig = siteConfig): Metadata =>
