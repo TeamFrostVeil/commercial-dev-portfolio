@@ -1,6 +1,6 @@
 "use client";
 
-import React, {useState, useSyncExternalStore} from "react";
+import React, {useCallback, useEffect, useRef, useState, useSyncExternalStore} from "react";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
@@ -16,6 +16,11 @@ interface INavBarProps {
     showThemeChange: boolean;
 }
 
+/** Id shared by the burger button's aria-controls and the mobile drawer. */
+export const MOBILE_NAV_DRAWER_ID = "mobile-nav-drawer";
+
+const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 const subscribeToNothing = () => () => undefined;
 const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
@@ -28,6 +33,73 @@ export const NavBar: React.FC<INavBarProps> = ({
     const pathname = usePathname();
     const {systemTheme, theme, setTheme} = useTheme();
     const [menuOpen, setMenuOpen] = useState(false);
+    const burgerRef = useRef<HTMLButtonElement>(null);
+    const drawerRef = useRef<HTMLDivElement>(null);
+
+    const drawerLinks = (): HTMLElement[] =>
+        Array.from(drawerRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR) ?? []);
+
+    /** Closes the drawer and returns focus to the burger button. */
+    const closeMenu = useCallback(() => {
+        setMenuOpen(false);
+        burgerRef.current?.focus();
+    }, []);
+
+    // Move focus into the drawer when it opens.
+    useEffect(() => {
+        if (menuOpen) {
+            drawerLinks()[0]?.focus();
+        }
+    }, [menuOpen]);
+
+    // While open: Escape closes the drawer, and Tab / Shift+Tab cycle through the drawer links and the burger button.
+    useEffect(() => {
+        if (!menuOpen) return;
+
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape") {
+                event.preventDefault();
+                closeMenu();
+                return;
+            }
+            if (event.key !== "Tab") return;
+
+            // DOM order: the burger button comes before the drawer links.
+            const cycle = [burgerRef.current, ...drawerLinks()].filter(
+                (element): element is HTMLElement => element !== null,
+            );
+            if (cycle.length === 0) return;
+
+            const first = cycle[0];
+            const last = cycle[cycle.length - 1];
+            const active = document.activeElement;
+
+            if (!cycle.includes(active as HTMLElement)) {
+                event.preventDefault();
+                first.focus();
+            } else if (event.shiftKey && active === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && active === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        };
+
+        document.addEventListener("keydown", onKeyDown);
+        return () => document.removeEventListener("keydown", onKeyDown);
+    }, [menuOpen, closeMenu]);
+
+    // Close the drawer if the viewport grows to the desktop layout, where the burger is hidden.
+    useEffect(() => {
+        if (!menuOpen || typeof window.matchMedia !== "function") return;
+        const desktop = window.matchMedia("(min-width: 640px)");
+        const onChange = () => {
+            if (desktop.matches) setMenuOpen(false);
+        };
+        desktop.addEventListener("change", onChange);
+        return () => desktop.removeEventListener("change", onChange);
+    }, [menuOpen]);
 
     // The saved theme is only known in the browser, so the server HTML and the first
     // client render show a placeholder. The real icon is shown once mounted.
@@ -84,6 +156,15 @@ export const NavBar: React.FC<INavBarProps> = ({
 
     return (
         <div className="w-full">
+            {menuOpen && (
+                <div
+                    data-testid="mobile-nav-backdrop"
+                    aria-hidden="true"
+                    onClick={() => closeMenu()}
+                    className="sm:hidden fixed inset-0 z-30 bg-black/40"
+                />
+            )}
+
             <NavBarContainer logo={logo}>
                 <div className="flex items-center gap-1 sm:gap-2 shrink-0">
                     <ul className="hidden sm:flex items-center gap-1">
@@ -108,40 +189,52 @@ export const NavBar: React.FC<INavBarProps> = ({
                     {showThemeChange && renderThemeChanger()}
 
                     <button
+                        ref={burgerRef}
                         type="button"
                         className="sm:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-md text-primary hover:bg-surface transition-colors"
                         aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
                         aria-expanded={menuOpen}
-                        onClick={() => setMenuOpen((prev) => !prev)}
+                        aria-controls={MOBILE_NAV_DRAWER_ID}
+                        onClick={() => {
+                            if (menuOpen) {
+                                closeMenu();
+                            } else {
+                                setMenuOpen(true);
+                            }
+                        }}
                     >
                         <FontAwesomeIcon icon={menuOpen ? faXmark : faBars}/>
                     </button>
                 </div>
             </NavBarContainer>
 
-            {menuOpen && (
-                <div className="sm:hidden border-t border-border/30 bg-surface px-4 py-3">
-                    <ul className="flex flex-col gap-1">
-                        {navigations.map((nav) => {
-                            const active = isActivePath(nav.path);
-                            return (
-                                <li key={nav.label}>
-                                    <Link
-                                        href={nav.path}
-                                        aria-current={active ? "page" : undefined}
-                                        onClick={() => setMenuOpen(false)}
-                                        className={`flex items-center min-h-[44px] px-3 py-2 rounded-md text-base text-primary hover:bg-page transition-colors ${
-                                            active ? "font-semibold underline underline-offset-4 decoration-2" : ""
-                                        }`}
-                                    >
-                                        {nav.label}
-                                    </Link>
-                                </li>
-                            );
-                        })}
-                    </ul>
-                </div>
-            )}
+            {/* Kept mounted so aria-controls always points at an element; `hidden` keeps closed links out of the tab order. */}
+            <div
+                ref={drawerRef}
+                id={MOBILE_NAV_DRAWER_ID}
+                hidden={!menuOpen}
+                className="sm:hidden relative z-40 border-t border-border/30 bg-surface px-4 py-3"
+            >
+                <ul className="flex flex-col gap-1">
+                    {navigations.map((nav) => {
+                        const active = isActivePath(nav.path);
+                        return (
+                            <li key={nav.label}>
+                                <Link
+                                    href={nav.path}
+                                    aria-current={active ? "page" : undefined}
+                                    onClick={() => closeMenu()}
+                                    className={`flex items-center min-h-[44px] px-3 py-2 rounded-md text-base text-primary hover:bg-page transition-colors ${
+                                        active ? "font-semibold underline underline-offset-4 decoration-2" : ""
+                                    }`}
+                                >
+                                    {nav.label}
+                                </Link>
+                            </li>
+                        );
+                    })}
+                </ul>
+            </div>
         </div>
     );
 };

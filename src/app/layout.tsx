@@ -20,6 +20,9 @@ export default function RootLayout({
     <html lang="en" className={inter.variable} suppressHydrationWarning>
       <body className="min-h-screen bg-page text-primary font-sans antialiased">
         <ThemeProviders>
+          <a href="#main-content" className="skip-link">
+            Skip to main content
+          </a>
           <div className="min-h-screen flex flex-col bg-page text-primary">
             <Header profileMain={user}/>
             <div className="flex-1 flex flex-col">{children}</div>

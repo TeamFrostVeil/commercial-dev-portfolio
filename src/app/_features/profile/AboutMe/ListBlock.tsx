@@ -16,7 +16,7 @@ export const ListBlock: React.FC<IListBlockProps> = ({
 }) => {
     return (
         <div className="w-full text-primary">
-            <h3 className="text-lg sm:text-xl font-semibold text-primary mb-2">{title}:</h3>
+            <h2 className="text-lg sm:text-xl font-semibold text-primary mb-2">{title}:</h2>
             <ul
                 className={
                     vertical
