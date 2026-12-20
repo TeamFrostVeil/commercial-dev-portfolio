@@ -95,6 +95,11 @@ Never put keys or other secrets in `src/site.config.ts`.
 
 ## Deploy
 
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FTeamFrostVeil%2Fcommercial-dev-portfolio&env=NEXT_PUBLIC_CONTACT_FORM_EMAIL_KEY&envDescription=Access%20key%20for%20the%20contact%20form.%20See%20the%20Environment%20variables%20section%20of%20the%20README.)
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/TeamFrostVeil/commercial-dev-portfolio)
+
+The buttons deploy a copy of this repository to your own Vercel or Netlify account. The Vercel button asks for the `NEXT_PUBLIC_CONTACT_FORM_EMAIL_KEY` value during setup. On Netlify, add `NEXT_PUBLIC_CONTACT_FORM_EMAIL_KEY` under the site's environment variables, then trigger a new deploy so the value is built into the site.
+
 On [Vercel](https://vercel.com/):
 
 1. Import the repository into Vercel.
