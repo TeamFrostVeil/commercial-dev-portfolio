@@ -1,22 +1,23 @@
 import React from "react";
-import { render } from "@testing-library/react";
-import { ProjectInfoLinks } from "./ProjectInfoLinks";
-import { IUrl } from "@/app/_models/user";
-import { faGithub } from "@fortawesome/free-brands-svg-icons";
+import {render, screen} from "@testing-library/react";
+import ProjectInfoLinks from "./ProjectInfoLinks";
+import type {IUrl} from "@/app/_models/user";
+import {faGithub} from "@fortawesome/free-brands-svg-icons";
 
-describe("ProjectInfoLinks component", () => {
-  const mockUrlList: IUrl[] = [
-    { name: "GitHub", url: "https://github.com", icon: faGithub },
-  ];
+const urlList: IUrl[] = [
+    {name: "GitHub", url: "https://github.com", icon: faGithub},
+];
 
-  //   test("renders without crashing", () => {
-  //     const { getByText } = render(<ProjectInfoLinks urlList={mockUrlList} projectTitle="Project one" />);
-  //     expect(getByText("GitHub")).toBeInTheDocument();
-  //   });
+describe("ProjectInfoLinks", () => {
+    it("Given_OneUrl_When_Rendered_Then_OneLinkIsShown", () => {
+        render(<ProjectInfoLinks urlList={urlList} projectTitle="Project one"/>);
 
-  test("renders the correct number of links", () => {
-    const { container } = render(<ProjectInfoLinks urlList={mockUrlList} projectTitle="Project one" />);
-    const listItems = container.querySelectorAll("li");
-    expect(listItems.length).toBe(mockUrlList.length);
-  });
+        expect(screen.getAllByRole("link")).toHaveLength(1);
+    });
+
+    it("Given_OneUrl_When_Rendered_Then_TheLinkPointsToIt", () => {
+        render(<ProjectInfoLinks urlList={urlList} projectTitle="Project one"/>);
+
+        expect(screen.getByRole("link")).toHaveAttribute("href", "https://github.com");
+    });
 });

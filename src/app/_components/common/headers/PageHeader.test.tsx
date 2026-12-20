@@ -1,18 +1,11 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
-import "@testing-library/jest-dom";
+import {render, screen} from "@testing-library/react";
 import PageHeader from "./PageHeader";
 
-describe("PageHeader Component", () => {
-  const title = "Page Title";
+describe("PageHeader", () => {
+    it("Given_ATitle_When_Rendered_Then_TheTitleIsThePageHeading", () => {
+        render(<PageHeader title="Page Title"/>);
 
-  test("renders without crashing", () => {
-    render(<PageHeader title={title} />);
-    expect(screen.getByText(title)).toBeInTheDocument();
-  });
-
-  test("displays the correct title text", () => {
-    render(<PageHeader title={title} />);
-    expect(screen.getByText(title)).toHaveTextContent(title);
-  });
+        expect(screen.getByRole("heading", {level: 1, name: "Page Title"})).toBeInTheDocument();
+    });
 });

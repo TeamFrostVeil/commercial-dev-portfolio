@@ -14,6 +14,7 @@ module.exports = {
     coverageReporters: ["text", "lcov"],
     collectCoverageFrom: [
         "src/app/*.{ts,tsx}",
+        "src/proxy.ts",
         "src/app/_components/**/*.{ts,tsx}",
         "src/app/_utilities/**/*.{ts,tsx}",
         "src/app/_features/**/*.{ts,tsx}",

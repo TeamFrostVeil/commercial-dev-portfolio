@@ -1,25 +1,23 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
-import "@testing-library/jest-dom"; // Import for jest-dom matchers
+import {render, screen} from "@testing-library/react";
 import LinkText from "./LinkText";
 
-describe("LinkText Component", () => {
-  const url = "/test-url";
-  const urlText = "Test Link";
+describe("LinkText", () => {
+    it("Given_LinkText_When_Rendered_Then_TheLinkIsNamedAfterIt", () => {
+        render(<LinkText url="/test-url" urlText="Test Link"/>);
 
-  test("renders without crashing", () => {
-    render(<LinkText url={url} urlText={urlText} />);
-    expect(screen.getByText(urlText)).toBeInTheDocument();
-  });
+        expect(screen.getByRole("link", {name: "Test Link"})).toBeInTheDocument();
+    });
 
-  test("renders the correct URL in the Link component", () => {
-    render(<LinkText url={url} urlText={urlText} />);
-    const linkElement = screen.getByText(urlText).closest("a");
-    expect(linkElement).toHaveAttribute("href", url);
-  });
+    it("Given_AUrl_When_Rendered_Then_TheLinkPointsToIt", () => {
+        render(<LinkText url="/test-url" urlText="Test Link"/>);
 
-  //   test("renders the correct text with leading space", () => {
-  //     render(<LinkText url={url} urlText={urlText} />);
-  //     expect(screen.getByText(` ${urlText}`)).toBeInTheDocument();
-  //   });
+        expect(screen.getByRole("link", {name: "Test Link"})).toHaveAttribute("href", "/test-url");
+    });
+
+    it("Given_NoLinkText_When_Rendered_Then_TheLinkShowsTheFallbackText", () => {
+        render(<LinkText url="/test-url"/>);
+
+        expect(screen.getByRole("link", {name: "no text"})).toBeInTheDocument();
+    });
 });

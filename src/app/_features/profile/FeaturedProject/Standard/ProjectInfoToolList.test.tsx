@@ -1,33 +1,13 @@
 import React from "react";
-import { render } from "@testing-library/react";
-import { ProjectInfoToolList } from "./ProjectInfoToolList";
+import {render, screen} from "@testing-library/react";
+import ProjectInfoToolList from "./ProjectInfoToolList";
 
-describe("ProjectInfoToolList component", () => {
-  const mockToolList = ["React", "TypeScript", "Tailwind CSS"];
+const toolList = ["React", "TypeScript", "Tailwind CSS"];
 
-  test("renders without crashing", () => {
-    const { getByText } = render(
-      <ProjectInfoToolList toolList={mockToolList} />
-    );
-    mockToolList.forEach((tool) => {
-      expect(getByText(tool)).toBeInTheDocument();
+describe("ProjectInfoToolList", () => {
+    it("Given_Tools_When_Rendered_Then_EveryToolIsListedInOrder", () => {
+        render(<ProjectInfoToolList toolList={toolList}/>);
+
+        expect(screen.getAllByRole("listitem").map((item) => item.textContent)).toEqual(toolList);
     });
-  });
-
-  test("renders the correct number of tools", () => {
-    const { container } = render(
-      <ProjectInfoToolList toolList={mockToolList} />
-    );
-    const listItems = container.querySelectorAll("li");
-    expect(listItems.length).toBe(mockToolList.length);
-  });
-
-  test("renders the tools text correctly", () => {
-    const { getByText } = render(
-      <ProjectInfoToolList toolList={mockToolList} />
-    );
-    mockToolList.forEach((tool) => {
-      expect(getByText(tool)).toHaveTextContent(tool);
-    });
-  });
 });

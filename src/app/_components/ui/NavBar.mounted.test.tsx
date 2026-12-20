@@ -1,33 +1,24 @@
 import React from "react";
 import {renderToString} from "react-dom/server";
-import {render} from "@testing-library/react";
+import {render, screen} from "@testing-library/react";
 import NavBar from "./NavBar";
 
 jest.mock("next-themes", () => ({
     useTheme: () => ({systemTheme: "dark", theme: "dark", setTheme: jest.fn()}),
 }));
 
-jest.mock("@fortawesome/react-fontawesome", () => ({
-    FontAwesomeIcon: ({icon, className}: { icon: { iconName?: string }; className?: string }) => (
-        <span data-testid={"icon-" + (icon?.iconName ?? "unknown")} className={className}/>
-    ),
-}));
-
-jest.mock("@fortawesome/free-solid-svg-icons", () => ({
-    faSun: {iconName: "sun"},
-    faMoon: {iconName: "moon"},
-}));
-
 describe("NavBar theme toggle", () => {
-    it("Given_ServerRendering_When_TheNavBarIsRendered_Then_TheThemeIconIsAHiddenPlaceholder", () => {
+    it("Given_ServerRendering_When_TheNavBarIsRendered_Then_NoThemeToggleIsExposedToAssistiveTech", () => {
         const html = renderToString(<NavBar navigations={[]} showThemeChange/>);
+        const server = document.createElement("div");
+        server.innerHTML = html;
 
-        expect(html).toContain("invisible");
+        expect(server.querySelector("button[aria-label^='Switch to']")).toBeNull();
     });
 
-    it("Given_TheBrowserAfterMount_When_TheNavBarIsRenderedInDarkTheme_Then_TheSunIconIsShown", () => {
-        const {getByTestId} = render(<NavBar navigations={[]} showThemeChange/>);
+    it("Given_TheBrowserAfterMount_When_TheNavBarIsRenderedInDarkTheme_Then_TheToggleOffersLightMode", () => {
+        render(<NavBar navigations={[]} showThemeChange/>);
 
-        expect(getByTestId("icon-sun")).toBeInTheDocument();
+        expect(screen.getByRole("button", {name: "Switch to light mode"})).toBeInTheDocument();
     });
 });

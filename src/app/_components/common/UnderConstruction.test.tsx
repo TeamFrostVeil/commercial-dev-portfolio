@@ -1,14 +1,11 @@
 import React from "react";
-import {render} from "@testing-library/react";
+import {render, screen} from "@testing-library/react";
 import UnderConstruction from "./UnderConstruction";
 
-describe("UnderConstruction Tests", () => {
-    test("renders element", () => {
+describe("UnderConstruction", () => {
+    it("Given_TheUnderConstructionNotice_When_Rendered_Then_ItIsThePageHeading", () => {
+        render(<UnderConstruction/>);
 
-
-        const {getByText} = render(<UnderConstruction/>);
-
-        const element = getByText("Under Construction. Come Back Soon!!");
-        expect(element).toBeInTheDocument();
+        expect(screen.getByRole("heading", {level: 1, name: "Under Construction. Come Back Soon!!"})).toBeInTheDocument();
     });
 });

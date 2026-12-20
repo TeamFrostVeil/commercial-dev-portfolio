@@ -1,17 +1,20 @@
 import React from "react";
 import {render, screen} from "@testing-library/react";
 import Home from "./page";
-
-jest.mock("../../data/user", () => ({user: {profile: {name: "Pat Example"}, projects: []}}));
-jest.mock("@/app/_features/profile/ProfileMain", () => ({
-    __esModule: true,
-    default: ({profileMain}: { profileMain: { profile: { name: string } } }) => <p>profile of {profileMain.profile.name}</p>,
-}));
+import {user} from "../../data/user";
 
 describe("Home page", () => {
-    it("Given_TheUserData_When_Rendered_Then_TheProfileMainGetsIt", () => {
+    it("Given_TheUserData_When_Rendered_Then_TheProfileNameIsThePageHeading", () => {
         render(<Home/>);
 
-        expect(screen.getByText("profile of Pat Example")).toBeInTheDocument();
+        expect(screen.getByRole("heading", {level: 1, name: user.profile.name})).toBeInTheDocument();
+    });
+
+    it("Given_TheHomePage_When_Rendered_Then_TheContentIsInsideTheMainLandmark", () => {
+        render(<Home/>);
+
+        expect(screen.getByRole("main")).toContainElement(
+            screen.getByRole("heading", {level: 1, name: user.profile.name}),
+        );
     });
 });

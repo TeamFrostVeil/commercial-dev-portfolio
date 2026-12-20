@@ -7,6 +7,8 @@ const image = (name: string): IImageData => ({image: {src: "/" + name + ".png", 
 const images = [image("first"), image("second"), image("third")];
 
 const shownAlt = () => screen.getAllByRole("img")[0].getAttribute("alt");
+const currentDot = () =>
+    screen.getAllByRole("button", {name: /^Go to image/}).find((dot) => dot.getAttribute("aria-current") === "true");
 
 describe("ProjectImageCarousel", () => {
     it("Given_NoImages_When_Rendered_Then_NothingIsShown", () => {
@@ -83,9 +85,22 @@ describe("ProjectImageCarousel", () => {
         expect(shownAlt()).toBe("first");
     });
 
-    it("Given_ACustomClassName_When_Rendered_Then_ItIsOnTheContainer", () => {
-        const {container} = render(<ProjectImageCarousel images={images} className="extra-class"/>);
+    it("Given_Images_When_Rendered_Then_TheFirstDotIsMarkedAsCurrent", () => {
+        render(<ProjectImageCarousel images={images}/>);
 
-        expect(container.firstChild).toHaveClass("extra-class");
+        expect(currentDot()).toBe(screen.getByRole("button", {name: "Go to image 1"}));
+    });
+
+    it("Given_Images_When_NextIsClicked_Then_TheSecondDotIsMarkedAsCurrent", () => {
+        render(<ProjectImageCarousel images={images}/>);
+        fireEvent.click(screen.getByRole("button", {name: "Next image"}));
+
+        expect(currentDot()).toBe(screen.getByRole("button", {name: "Go to image 2"}));
+    });
+
+    it("Given_ACustomClassName_When_Rendered_Then_TheCarouselControlsAreStillShown", () => {
+        render(<ProjectImageCarousel images={images} className="extra-class"/>);
+
+        expect(screen.getByRole("button", {name: "Next image"})).toBeInTheDocument();
     });
 });

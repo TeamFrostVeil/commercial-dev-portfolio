@@ -1,30 +1,23 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
-import "@testing-library/jest-dom";
+import {render, screen} from "@testing-library/react";
 import HeaderLinkText from "./HeaderLinkText";
 
-jest.mock("../headers/HeaderLogoText", () => ({
-  __esModule: true,
-  default: (props: { text: string }) => <div data-testid="header-logo-text">{props.text}</div>,
-}));
+describe("HeaderLinkText", () => {
+    it("Given_LinkText_When_Rendered_Then_TheLinkIsNamedAfterIt", () => {
+        render(<HeaderLinkText url="/test-url" urlText="Test Link"/>);
 
-describe("HeaderLinkText Component", () => {
-  const url = "/test-url";
-  const urlText = "Test Link";
+        expect(screen.getByRole("link", {name: "Test Link"})).toBeInTheDocument();
+    });
 
-  test("renders without crashing", () => {
-    render(<HeaderLinkText url={url} urlText={urlText} />);
-    expect(screen.getByText(urlText)).toBeInTheDocument();
-  });
+    it("Given_AUrl_When_Rendered_Then_TheLinkPointsToIt", () => {
+        render(<HeaderLinkText url="/test-url" urlText="Test Link"/>);
 
-  test("renders the correct URL in the Link component", () => {
-    render(<HeaderLinkText url={url} urlText={urlText} />);
-    const linkElement = screen.getByText(urlText).closest("a");
-    expect(linkElement).toHaveAttribute("href", url);
-  });
+        expect(screen.getByRole("link", {name: "Test Link"})).toHaveAttribute("href", "/test-url");
+    });
 
-  test("renders the correct text within HeaderLogoText", () => {
-    render(<HeaderLinkText url={url} urlText={urlText} />);
-    expect(screen.getByTestId("header-logo-text")).toHaveTextContent(`${urlText}`);
-  });
+    it("Given_LinkText_When_Rendered_Then_TheTextIsASecondLevelHeading", () => {
+        render(<HeaderLinkText url="/test-url" urlText="Test Link"/>);
+
+        expect(screen.getByRole("heading", {level: 2, name: "Test Link"})).toBeInTheDocument();
+    });
 });

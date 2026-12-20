@@ -1,20 +1,11 @@
 import React from "react";
-import { render } from "@testing-library/react";
-import { ProjectInfoDescription } from "./ProjectInfoDescription";
+import {render, screen} from "@testing-library/react";
+import ProjectInfoDescription from "./ProjectInfoDescription";
 
-describe("ProjectInfoDescription component", () => {
-  test("renders without crashing", () => {
-    const { getByText } = render(
-      <ProjectInfoDescription description="Test description" />
-    );
-    expect(getByText("Test description")).toBeInTheDocument();
-  });
+describe("ProjectInfoDescription", () => {
+    it("Given_ADescription_When_Rendered_Then_TheDescriptionIsShown", () => {
+        render(<ProjectInfoDescription description="This is a project description"/>);
 
-  test("renders the description text correctly", () => {
-    const testDescription = "This is a project description";
-    const { getByText } = render(
-      <ProjectInfoDescription description={testDescription} />
-    );
-    expect(getByText(testDescription)).toBeInTheDocument();
-  });
+        expect(screen.getByText("This is a project description")).toBeInTheDocument();
+    });
 });
