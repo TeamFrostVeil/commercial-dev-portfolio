@@ -134,3 +134,7 @@ src/app/
 ### Hover Underline Animation
 
 [30 Seconds of code](https://www.30secondsofcode.org/css/s/hover-underline-animation)
+
+## License
+
+Copyright (c) 2026 Ayris and Company LLC. This template is provided under a commercial single-site, no-resale license: you may use, modify, and deploy it for one personal or single-client portfolio website, but you may not resell, redistribute, sublicense, publish it as open source, or package it as a competing template or theme. See [LICENSE](./LICENSE) for the full terms.

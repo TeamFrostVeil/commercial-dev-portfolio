@@ -5,6 +5,7 @@
     "node": "24.x"
   },
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
