@@ -119,6 +119,15 @@ describe("Main landmark", () => {
 });
 
 describe("Headings per page", () => {
+    // Articles is switched off for v1; switch it on here so the page itself can still be checked.
+    beforeEach(() => {
+        siteConfig.sections.articles = true;
+    });
+
+    afterEach(() => {
+        siteConfig.sections.articles = false;
+    });
+
     const pages: [string, React.ReactElement][] = [
         ["Home", <Home key="home"/>],
         ["AboutMe", <AboutMePage key="about"/>],

@@ -137,14 +137,6 @@ export const user: IUserData = {
                     image: confinPic01,
                     alt: "Personal Fintech App Pic",
                 },
-                {
-                    image: confinPic01,
-                    alt: "Personal Fintech App Pic",
-                },
-                {
-                    image: confinPic01,
-                    alt: "Personal Fintech App Pic",
-                },
             ],
         },
     ],
@@ -200,18 +192,7 @@ export const user: IUserData = {
             description:
                 "Reading list application with full CRUD operations, user authentication via Auth0, and MongoDB persistence. A straightforward full-stack project focused on clean data modeling and basic API design.",
             toolList: ["React", "Node.js", "Auth0", "MongoDB", "VS Code"],
-            urlList: [
-                {
-                    name: "github1",
-                    url: "https://github.com/reichertc2/can-of-books",
-                    icon: faGithub,
-                },
-                {
-                    name: "github2",
-                    url: "https://github.com/reichertc2/can-of-books-api",
-                    icon: faGithub,
-                },
-            ],
+            urlList: [],
             images: [
                 {
                     image: booksPic01,

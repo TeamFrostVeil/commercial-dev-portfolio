@@ -31,4 +31,16 @@ describe("ProjectTileInfo", () => {
 
         expect(screen.getByRole("link")).toHaveAttribute("href", "https://github.com/example/p1");
     });
+
+    it("Given_AProjectWithoutUrls_When_Rendered_Then_NoLinkIsShown", () => {
+        render(<ProjectTileInfo project={{...project, urlList: []}}/>);
+
+        expect(screen.queryByRole("link")).not.toBeInTheDocument();
+    });
+
+    it("Given_AProjectWithoutUrls_When_Rendered_Then_TheDescriptionIsStillShown", () => {
+        render(<ProjectTileInfo project={{...project, urlList: []}}/>);
+
+        expect(screen.getByText("What it does")).toBeInTheDocument();
+    });
 });

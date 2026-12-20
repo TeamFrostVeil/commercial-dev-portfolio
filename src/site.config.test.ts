@@ -7,8 +7,20 @@ describe("siteConfig", () => {
         expect(Object.keys(siteConfig.sections).sort()).toEqual(requiredSections);
     });
 
-    it("Given_DefaultConfig_When_Read_Then_EverySectionIsOn", () => {
-        expect(Object.values(siteConfig.sections).every(Boolean)).toBe(true);
+    it("Given_DefaultConfig_When_Read_Then_EverySectionExceptArticlesIsOn", () => {
+        const otherSections = Object.entries(siteConfig.sections)
+            .filter(([section]) => section !== "articles")
+            .map(([, enabled]) => enabled);
+
+        expect(otherSections.every(Boolean)).toBe(true);
+    });
+
+    it("Given_DefaultConfig_When_Read_Then_ArticlesIsOffForV1", () => {
+        expect(siteConfig.sections.articles).toBe(false);
+    });
+
+    it("Given_DefaultConfig_When_Read_Then_TheSeoDescriptionDoesNotMentionArticles", () => {
+        expect(siteConfig.seo.description.toLowerCase()).not.toContain("articles");
     });
 
     it("Given_DefaultConfig_When_Read_Then_EveryNavItemPointsAtAKnownSection", () => {
