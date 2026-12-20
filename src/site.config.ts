@@ -93,7 +93,8 @@ export const siteConfig: ISiteConfig = {
         ogImage: "",
     },
 
-    // Placeholder for the analytics ticket.
+    // Optional analytics. Off by default (provider: "").
+    // Setup and required CSP directives: docs/analytics.md.
     analytics: {
         provider: "",
         id: "",
