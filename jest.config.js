@@ -3,6 +3,7 @@ module.exports = {
     preset: "ts-jest",
     testEnvironment: "jsdom",
     testMatch: ["**/?(*.)+(spec|test).[tj]s?(x)"],
+    testPathIgnorePatterns: ["/node_modules/", "<rootDir>/e2e/"],
     setupFilesAfterEnv: ["<rootDir>/src/setupTests.ts"],
     moduleNameMapper: {
         "^@/(.*)$": "<rootDir>/src/$1",

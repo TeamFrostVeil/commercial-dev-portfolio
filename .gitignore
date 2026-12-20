@@ -37,3 +37,7 @@ next-env.d.ts
 # editors
 /.idea/
 /.vscode/
+
+# playwright
+/playwright-report/
+/test-results/
