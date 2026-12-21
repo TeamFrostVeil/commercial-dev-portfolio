@@ -140,6 +140,13 @@ src/app/
 
 [30 Seconds of code](https://www.30secondsofcode.org/css/s/hover-underline-animation)
 
+## Documentation & Support
+
+- [Support & FAQ](./docs/support.md) — setup, customization, deployment troubleshooting, and support scope
+- [Changelog](./CHANGELOG.md) — release history
+- [Contact form setup](./docs/contact-form.md) — Web3Forms configuration
+- [Analytics setup](./docs/analytics.md) — opt-in Plausible, Umami, and GA4 setup
+
 ## License
 
 Copyright (c) 2026 Ayris and Company LLC. This template is provided under a commercial single-site, no-resale license: you may use, modify, and deploy it for one personal or single-client portfolio website, but you may not resell, redistribute, sublicense, publish it as open source, or package it as a competing template or theme. See [LICENSE](./LICENSE) for the full terms.

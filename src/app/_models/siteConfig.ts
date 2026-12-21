@@ -18,6 +18,8 @@ export interface ISiteLogo {
 export interface ISiteInfo {
     name: string;
     url: string;
+    /** BCP 47 language tag for <html lang="..."> (defaults to "en"). */
+    lang?: string;
     logo: ISiteLogo;
 }
 
@@ -51,7 +53,22 @@ export interface IContactFormLabelsCopy {
     submitting: string;
 }
 
+export interface INotFoundCopy {
+    heading: string;
+    message: string;
+    backToHome: string;
+}
+
+export interface IErrorPageCopy {
+    heading: string;
+    message: string;
+    tryAgain: string;
+    backToHome: string;
+}
+
 export interface ISiteCopy {
+    skipToMainContent: string;
+    testimonialsHeading: string;
     downloadResume: string;
     viewProjects: string;
     letsTalk: string;
@@ -64,6 +81,12 @@ export interface ISiteCopy {
     languages: string;
     tools: string;
     availability: IAvailabilityCopy;
+    notFound: INotFoundCopy;
+    errorPage: IErrorPageCopy;
+}
+
+export interface ITestimonialsConfig {
+    enabled: boolean;
 }
 
 export interface IContactFormConfig {
@@ -92,6 +115,7 @@ export interface ISiteConfig {
     resume: IResumeConfig;
     navigation: ISiteNavItem[];
     sections: SectionFlags;
+    testimonials: ITestimonialsConfig;
     copy: ISiteCopy;
     contactForm: IContactFormConfig;
     seo: ISeoConfig;

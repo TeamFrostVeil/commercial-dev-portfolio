@@ -2,10 +2,10 @@
  * Site-wide settings a buyer can edit.
  *
  * Which file holds what:
- * - src/site.config.ts (this file): site name, logo, resume file, navigation,
+ * - src/site.config.ts (this file): site name, language, logo, resume file, navigation,
  *   section on/off switches, UI copy and button labels, contact form endpoint,
  *   and the SEO and analytics placeholders.
- * - data/user.ts: the person's content (profile, bio, jobs, projects, contact details).
+ * - data/user.ts: the person's content (profile, bio, jobs, projects, testimonials, contact details).
  * - .env.local: secrets such as NEXT_PUBLIC_CONTACT_FORM_EMAIL_KEY. Never put keys in this file.
  */
 import logoImage from "../public/logo_basic.png";
@@ -17,6 +17,8 @@ export const siteConfig: ISiteConfig = {
         // Public address of the deployed site, used for canonical, Open Graph,
         // sitemap and robots URLs. Replace the example with the real domain.
         url: "https://example.com",
+        // BCP 47 language tag for <html lang="..."> (e.g. "en", "es", "fr-CA").
+        lang: "en",
         logo: {
             image: logoImage,
             alt: "CR Logo",
@@ -49,7 +51,15 @@ export const siteConfig: ISiteConfig = {
         styleGuide: true,
     },
 
+    // Embedded Testimonials section on the home page. Set enabled: false (or leave
+    // testimonials empty in data/user.ts) to omit the section completely.
+    testimonials: {
+        enabled: true,
+    },
+
     copy: {
+        skipToMainContent: "Skip to main content",
+        testimonialsHeading: "Testimonials",
         downloadResume: "Download Resume",
         viewProjects: "View Projects ->",
         letsTalk: "Let's Talk",
@@ -80,6 +90,17 @@ export const siteConfig: ISiteConfig = {
             openFullTime: "Open to full time work.",
             openContract: "Open to contract work.",
             closed: "Not available for work.",
+        },
+        notFound: {
+            heading: "404",
+            message: "This page doesn't exist or has moved.",
+            backToHome: "Back to home",
+        },
+        errorPage: {
+            heading: "Something went wrong.",
+            message: "Try again, or head back home.",
+            tryAgain: "Try again",
+            backToHome: "Back to home",
         },
     },
 

@@ -1,12 +1,21 @@
 import type {StaticImageData} from "next/image";
 import type {IconDefinition} from "@fortawesome/fontawesome-svg-core";
 
+export interface ITestimonial {
+    quote: string;
+    author: string;
+    role: string;
+    company?: string;
+    avatar?: StaticImageData | string;
+}
+
 export interface IUserData {
     profile: IProfile;
     aboutMe: IAboutMe;
     jobs: IJobInfo[];
     projects: IProjectInfo[];
     subprojects: IProjectInfo[];
+    testimonials?: ITestimonial[];
     contactInfo: IContactInfo;
 }
 

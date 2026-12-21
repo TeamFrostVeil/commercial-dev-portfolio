@@ -6,6 +6,8 @@ import Footer from "./_components/ui/Footer";
 import JsonLd from "./_components/common/JsonLd";
 import Analytics from "./_components/common/Analytics";
 import {buildRootMetadata} from "./_utilities/metadata";
+import {resolveSiteLang} from "./_utilities/siteLang";
+import {siteConfig} from "@/site.config";
 import {user} from "../../data/user";
 
 const inter = Inter({subsets: ["latin"], variable: "--font-inter"});
@@ -18,11 +20,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    <html lang={resolveSiteLang(siteConfig.site.lang)} className={inter.variable} suppressHydrationWarning>
       <body className="min-h-screen bg-page text-primary font-sans antialiased">
         <ThemeProviders>
           <a href="#main-content" className="skip-link">
-            Skip to main content
+            {siteConfig.copy.skipToMainContent}
           </a>
           <div className="min-h-screen flex flex-col bg-page text-primary">
             <Header profileMain={user}/>
