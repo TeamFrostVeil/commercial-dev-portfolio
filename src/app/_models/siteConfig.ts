@@ -76,9 +76,15 @@ export interface ISeoConfig {
     ogImage: string;
 }
 
+export type AnalyticsProvider = "" | "plausible" | "umami" | "ga4";
+
 export interface IAnalyticsConfig {
-    provider: string;
+    /** "" turns analytics off (the default). */
+    provider: AnalyticsProvider;
+    /** GA4 measurement ID, Plausible domain, or Umami website ID. */
     id: string;
+    /** Optional https:// script URL for self-hosted Plausible or Umami. */
+    scriptUrl?: string;
 }
 
 export interface ISiteConfig {

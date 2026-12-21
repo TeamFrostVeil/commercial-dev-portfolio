@@ -27,6 +27,11 @@ jest.mock("./_components/common/JsonLd", () => ({
     default: () => null,
 }));
 
+jest.mock("./_components/common/Analytics", () => ({
+    __esModule: true,
+    default: () => <div data-testid="analytics-slot"/>,
+}));
+
 // React hoists <html> and <body> onto the document, so render into the real document body.
 const renderLayout = () =>
     render(
@@ -49,5 +54,11 @@ describe("RootLayout", () => {
         expect(document.body.querySelector("a[href], button, input, select, textarea, [tabindex]")).toBe(
             screen.getByRole("link", {name: "Skip to main content"}),
         );
+    });
+
+    it("Given_TheRootLayout_When_Rendered_Then_TheAnalyticsSlotIsMounted", () => {
+        renderLayout();
+
+        expect(screen.getByTestId("analytics-slot")).toBeInTheDocument();
     });
 });

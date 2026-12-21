@@ -4,6 +4,7 @@ import ThemeProviders from "./_components/ui/ThemeProviders";
 import Header from "./_components/ui/Header";
 import Footer from "./_components/ui/Footer";
 import JsonLd from "./_components/common/JsonLd";
+import Analytics from "./_components/common/Analytics";
 import {buildRootMetadata} from "./_utilities/metadata";
 import {user} from "../../data/user";
 
@@ -30,6 +31,7 @@ export default function RootLayout({
           </div>
         </ThemeProviders>
         <JsonLd/>
+        <Analytics/>
       </body>
     </html>
   );
