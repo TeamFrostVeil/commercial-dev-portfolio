@@ -154,6 +154,11 @@ export const pageSeo = {
         description: "Get in touch by contact form or email.",
         path: "/Contact",
     },
+    styleGuide: {
+        title: "Style Guide",
+        description: "Theme tokens and reusable UI components: colours, typography, buttons, pills, cards, and form inputs.",
+        path: "/StyleGuide",
+    },
     notFound: {
         title: "Page Not Found",
         description: "This page doesn't exist or has moved.",

@@ -37,13 +37,16 @@ export const siteConfig: ISiteConfig = {
     ],
 
     // Set a section to false to hide its nav item, its home-page links, and to
-    // make its route return the not-found page.
+    // make its route return the not-found page. styleGuide has no nav item.
     sections: {
         about: true,
         experience: true,
         projects: true,
         articles: false,
         contact: true,
+        // Demo page at /StyleGuide showing the theme tokens and UI components. Not in the nav.
+        // Set to false before going live to return HTTP 404 for /StyleGuide and drop it from sitemap.xml.
+        styleGuide: true,
     },
 
     copy: {
