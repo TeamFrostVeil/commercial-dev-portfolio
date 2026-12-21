@@ -2,6 +2,7 @@ import type {MetadataRoute} from "next";
 import {siteConfig} from "@/site.config";
 import type {SectionFlags, SectionId} from "@/app/_models/siteConfig";
 import {getSiteUrl} from "@/app/_utilities/metadata";
+import {getAllProjects, getProjectPath} from "@/app/_utilities/projects";
 
 /** Every section route. Articles is not in the nav list, so the paths live here. */
 export const sectionRoutes: Record<SectionId, string> = {
@@ -13,13 +14,18 @@ export const sectionRoutes: Record<SectionId, string> = {
     styleGuide: "/StyleGuide",
 };
 
-/** Home plus the routes of sections that are switched on. */
-export const getSitemapPaths = (sections: SectionFlags = siteConfig.sections): string[] => [
-    "/",
-    ...(Object.keys(sectionRoutes) as SectionId[])
+/** Home, every switched-on section route, and project case-study pages when projects are enabled. */
+export const getSitemapPaths = (sections: SectionFlags = siteConfig.sections): string[] => {
+    const sectionPaths = (Object.keys(sectionRoutes) as SectionId[])
         .filter((section) => sections[section])
-        .map((section) => sectionRoutes[section]),
-];
+        .map((section) => sectionRoutes[section]);
+
+    const projectDetailPaths = sections.projects
+        ? getAllProjects().map((project) => getProjectPath(project.slug))
+        : [];
+
+    return ["/", ...sectionPaths, ...projectDetailPaths];
+};
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const siteUrl = getSiteUrl();

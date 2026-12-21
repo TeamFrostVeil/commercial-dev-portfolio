@@ -34,6 +34,7 @@ const githubLink = (name: string, url = "https://github.com/example/repo"): IUrl
 
 const project = (title: string, urlList: IUrl[]): IProjectInfo => ({
     id: title,
+    slug: title.toLowerCase().replace(/\s+/g, "-"),
     title,
     description: "Description",
     toolList: [],

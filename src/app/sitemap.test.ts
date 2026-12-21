@@ -1,16 +1,32 @@
 import sitemap, {getSitemapPaths, sectionRoutes} from "./sitemap";
 import {siteConfig} from "@/site.config";
 import type {SectionId} from "@/app/_models/siteConfig";
+import {getAllProjects, getProjectPath} from "@/app/_utilities/projects";
 
 describe("getSitemapPaths", () => {
-    it("Given_AllSectionsOn_When_PathsAreBuilt_Then_HomeAndEverySectionAreListed", () => {
+    it("Given_AllSectionsOn_When_PathsAreBuilt_Then_HomeEverySectionAndProjectDetailsAreListed", () => {
+        const expectedProjectPaths = getAllProjects().map((project) => getProjectPath(project.slug));
+
         expect(getSitemapPaths({about: true, experience: true, projects: true, articles: true, contact: true, styleGuide: true}))
-            .toEqual(["/", "/AboutMe", "/Experience", "/Projects", "/Articles", "/Contact", "/StyleGuide"]);
+            .toEqual(["/", "/AboutMe", "/Experience", "/Projects", "/Articles", "/Contact", "/StyleGuide", ...expectedProjectPaths]);
     });
 
     it("Given_ASectionOff_When_PathsAreBuilt_Then_ThatSectionIsLeftOut", () => {
         expect(getSitemapPaths({about: true, experience: true, projects: false, articles: true, contact: true, styleGuide: true}))
             .not.toContain("/Projects");
+    });
+
+    it("Given_ProjectsSwitchedOff_When_PathsAreBuilt_Then_ProjectDetailPathsAreLeftOut", () => {
+        const paths = getSitemapPaths({about: true, experience: true, projects: false, articles: true, contact: true, styleGuide: true});
+
+        expect(paths.some((path) => path.startsWith("/Projects/"))).toBe(false);
+    });
+
+    it("Given_ProjectsSwitchedOn_When_PathsAreBuilt_Then_ProjectDetailPathsAreIncluded", () => {
+        const firstProjectPath = getProjectPath(getAllProjects()[0].slug);
+
+        expect(getSitemapPaths({about: true, experience: true, projects: true, articles: false, contact: true, styleGuide: true}))
+            .toContain(firstProjectPath);
     });
 
     it("Given_AllSectionsOff_When_PathsAreBuilt_Then_OnlyHomeIsListed", () => {
@@ -29,6 +45,7 @@ describe("sitemap", () => {
     afterEach(() => {
         jest.restoreAllMocks();
         siteConfig.sections.articles = false;
+        siteConfig.sections.projects = true;
     });
 
     it("Given_TheSiteUrl_When_TheSitemapIsBuilt_Then_EveryUrlStartsWithTheSiteUrl", () => {
@@ -41,6 +58,19 @@ describe("sitemap", () => {
         siteConfig.sections.articles = false;
 
         expect(sitemap().map((entry) => entry.url).some((url) => url.endsWith("/Articles"))).toBe(false);
+    });
+
+    it("Given_ProjectsSwitchedOn_When_TheSitemapIsBuilt_Then_ProjectDetailUrlsAreListed", () => {
+        siteConfig.sections.projects = true;
+        const firstProjectPath = getProjectPath(getAllProjects()[0].slug);
+
+        expect(sitemap().map((entry) => entry.url).some((url) => url.endsWith(firstProjectPath))).toBe(true);
+    });
+
+    it("Given_ProjectsSwitchedOff_When_TheSitemapIsBuilt_Then_ProjectDetailUrlsAreNotListed", () => {
+        siteConfig.sections.projects = false;
+
+        expect(sitemap().map((entry) => entry.url).some((url) => url.includes("/Projects/"))).toBe(false);
     });
 
     it("Given_TheCurrentConfig_When_TheSitemapIsBuilt_Then_HomeIsListed", () => {

@@ -41,13 +41,31 @@ export interface IJobInfo {
     BulletPoints: string[];
 }
 
+export interface IProjectCaseStudyLink {
+    label: string;
+    url: string;
+}
+
+export interface IProjectCaseStudy {
+    problem?: string;
+    approach?: string;
+    highlights?: string[];
+    results?: string[];
+    liveUrl?: string;
+    codeUrl?: string;
+    links?: IProjectCaseStudyLink[];
+    screenshots?: IImageData[];
+}
+
 export interface IProjectInfo {
     id: string;
+    slug: string;
     title: string;
     description: string;
     toolList: string[];
     urlList: IUrl[];
     images: IImageData[];
+    caseStudy?: IProjectCaseStudy;
 }
 
 export interface IContactInfo {

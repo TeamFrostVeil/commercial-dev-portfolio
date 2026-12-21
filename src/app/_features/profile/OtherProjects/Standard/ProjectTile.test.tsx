@@ -5,6 +5,7 @@ import type {IProjectInfo} from "@/app/_models/user";
 
 const project: IProjectInfo = {
     id: "p1",
+    slug: "project-one",
     title: "Project one",
     description: "What it does",
     toolList: [],
