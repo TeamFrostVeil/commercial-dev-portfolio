@@ -16,6 +16,7 @@ const mockProfile: IProfile = {
 const mockProjects: IProjectInfo[] = [
     {
         id: "p1",
+        slug: "featured-app",
         title: "Featured App",
         description: "A unified featured project.",
         images: [{image: "/p1.png", alt: "Featured App screenshot"}],

@@ -11,7 +11,7 @@ interface IProjectInfoLinksProps {
 
 export const ProjectInfoLinks: React.FC<IProjectInfoLinksProps> = ({urlList, projectTitle}) => {
     return (
-        <ul className="flex flex-wrap items-center gap-2 pt-2 text-primary">
+        <ul className="flex flex-wrap items-center gap-2 text-primary">
             {urlList.map((url, index) => (
                 <li key={url.name}>
                     <Link

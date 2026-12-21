@@ -7,6 +7,7 @@ const mockUserData = {
     projects: [
         {
             id: "feat-1",
+            slug: "main-showcase",
             title: "Main Showcase",
             description: "Primary project description.",
             images: [{image: "/feat.png", alt: "Main Showcase image"}],
@@ -17,6 +18,7 @@ const mockUserData = {
     subprojects: [
         {
             id: "sub-1",
+            slug: "side-utility",
             title: "Side Utility",
             description: "Secondary project description.",
             images: [{image: "/sub.png", alt: "Side Utility image"}],
@@ -37,5 +39,19 @@ describe("ProjectWorks", () => {
         render(<ProjectWorks userData={mockUserData}/>);
 
         expect(screen.getAllByRole("heading", {name: "Side Utility"})).toHaveLength(1);
+    });
+
+    it("Given_FeaturedProject_When_Rendered_Then_LinksToItsCaseStudyPage", () => {
+        render(<ProjectWorks userData={mockUserData}/>);
+
+        expect(screen.getByRole("link", {name: "Read case study for Main Showcase"}))
+            .toHaveAttribute("href", "/Projects/main-showcase");
+    });
+
+    it("Given_OtherProject_When_Rendered_Then_LinksToItsCaseStudyPage", () => {
+        render(<ProjectWorks userData={mockUserData}/>);
+
+        expect(screen.getByRole("link", {name: "Read case study for Side Utility"}))
+            .toHaveAttribute("href", "/Projects/side-utility");
     });
 });
