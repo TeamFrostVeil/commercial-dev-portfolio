@@ -1,6 +1,6 @@
 import type { StaticImageData } from "next/image";
 
-export type SectionId = "about" | "experience" | "projects" | "articles" | "contact";
+export type SectionId = "about" | "experience" | "projects" | "articles" | "contact" | "styleGuide";
 
 export type SectionFlags = Record<SectionId, boolean>;
 

@@ -1,7 +1,7 @@
 import {siteConfig} from "@/site.config";
 
 describe("siteConfig", () => {
-    const requiredSections = ["about", "articles", "contact", "experience", "projects"];
+    const requiredSections = ["about", "articles", "contact", "experience", "projects", "styleGuide"];
 
     it("Given_DefaultConfig_When_Read_Then_HasAFlagForEveryRequiredSection", () => {
         expect(Object.keys(siteConfig.sections).sort()).toEqual(requiredSections);
@@ -13,6 +13,14 @@ describe("siteConfig", () => {
             .map(([, enabled]) => enabled);
 
         expect(otherSections.every(Boolean)).toBe(true);
+    });
+
+    it("Given_DefaultConfig_When_Read_Then_StyleGuideIsOn", () => {
+        expect(siteConfig.sections.styleGuide).toBe(true);
+    });
+
+    it("Given_DefaultConfig_When_Read_Then_StyleGuideIsNotInTheNavigation", () => {
+        expect(siteConfig.navigation.some((item) => item.section === "styleGuide")).toBe(false);
     });
 
     it("Given_DefaultConfig_When_Read_Then_ArticlesIsOffForV1", () => {

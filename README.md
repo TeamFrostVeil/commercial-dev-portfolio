@@ -68,7 +68,7 @@ Site-wide settings live in `src/site.config.ts`. The person's content (profile, 
 | `site.logo` | The logo image and its alt text. |
 | `resume` | The resume file path and the name used when it is downloaded. |
 | `navigation` | The nav links: label, path and the section each link belongs to. |
-| `sections` | On/off switches for `about`, `experience`, `projects`, `articles` and `contact`. A section set to `false` hides its nav item and its home-page links, and its route returns HTTP 404 with the not-found page. A switched-off section is also left out of `sitemap.xml`. |
+| `sections` | On/off switches for `about`, `experience`, `projects`, `articles`, `contact` and `styleGuide`. A section set to `false` hides its nav item and its home-page links, and its route returns HTTP 404 with the not-found page. A switched-off section is also left out of `sitemap.xml`. `styleGuide` controls the demo page at `/StyleGuide`, which is on by default and not linked from the nav; set it to `false` before going live if you don't want it public. |
 | `copy` | UI text and button labels, such as "Download Resume" and the availability messages. |
 | `contactForm.endpoint` | The URL the contact form posts to. The access key is read from the environment variable above, not from this file. |
 | `seo` | `title`: the site title, shown after each page title. `description`: the site description, used as the site-wide description, on the social preview image and in JSON-LD. `ogImage`: optional path or URL of a custom social preview image; leave it empty to use the generated 1200x630 card. |
@@ -126,7 +126,7 @@ src/app/
   opengraph-image.tsx   Generated social preview image
   twitter-image.tsx     Generated Twitter preview image
   error.tsx             Error page
-  (public)/             AboutMe, Experience, Projects, Articles and Contact routes
+  (public)/             AboutMe, Experience, Projects, Articles, Contact and StyleGuide routes
   _components/          Shared UI: header, navigation, footer, containers
   _features/            Page sections
   _models/              TypeScript types

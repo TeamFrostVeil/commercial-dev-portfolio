@@ -97,3 +97,35 @@ describe("proxy and sitemap section paths", () => {
         expect([...config.matcher].map((path) => path.toLowerCase()).sort()).toEqual(sitemapPaths);
     });
 });
+
+describe("proxy style guide", () => {
+    afterEach(() => {
+        siteConfig.sections.styleGuide = true;
+    });
+
+    it("Given_TheStyleGuideRoute_When_LookedUp_Then_TheStyleGuideSectionIsReturned", () => {
+        expect(getSectionForPath("/StyleGuide")).toBe("styleGuide");
+    });
+
+    it("Given_StyleGuideSwitchedOff_When_StyleGuideIsRequested_Then_ItIsRewrittenToTheNotFoundRoute", () => {
+        siteConfig.sections.styleGuide = false;
+
+        expect(rewriteTarget("/StyleGuide")).toBe("http://localhost:3000/_not-found");
+    });
+
+    it("Given_StyleGuideSwitchedOff_When_StyleGuideIsRequestedInLowerCase_Then_ItIsRewrittenToTheNotFoundRoute", () => {
+        siteConfig.sections.styleGuide = false;
+
+        expect(rewriteTarget("/styleguide")).toBe("http://localhost:3000/_not-found");
+    });
+
+    it("Given_StyleGuideSwitchedOn_When_StyleGuideIsRequested_Then_TheRequestContinuesToThePage", () => {
+        siteConfig.sections.styleGuide = true;
+
+        expect(rewriteTarget("/StyleGuide")).toBeNull();
+    });
+
+    it("Given_TheProxyMatcher_When_Read_Then_ItIncludesTheStyleGuideRoute", () => {
+        expect(config.matcher).toContain("/StyleGuide");
+    });
+});

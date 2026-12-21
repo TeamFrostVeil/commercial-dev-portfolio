@@ -10,6 +10,7 @@ export const sectionRoutes: Record<SectionId, string> = {
     projects: "/Projects",
     articles: "/Articles",
     contact: "/Contact",
+    styleGuide: "/StyleGuide",
 };
 
 /** Home plus the routes of sections that are switched on. */

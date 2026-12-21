@@ -4,17 +4,17 @@ import type {SectionId} from "@/app/_models/siteConfig";
 
 describe("getSitemapPaths", () => {
     it("Given_AllSectionsOn_When_PathsAreBuilt_Then_HomeAndEverySectionAreListed", () => {
-        expect(getSitemapPaths({about: true, experience: true, projects: true, articles: true, contact: true}))
-            .toEqual(["/", "/AboutMe", "/Experience", "/Projects", "/Articles", "/Contact"]);
+        expect(getSitemapPaths({about: true, experience: true, projects: true, articles: true, contact: true, styleGuide: true}))
+            .toEqual(["/", "/AboutMe", "/Experience", "/Projects", "/Articles", "/Contact", "/StyleGuide"]);
     });
 
     it("Given_ASectionOff_When_PathsAreBuilt_Then_ThatSectionIsLeftOut", () => {
-        expect(getSitemapPaths({about: true, experience: true, projects: false, articles: true, contact: true}))
+        expect(getSitemapPaths({about: true, experience: true, projects: false, articles: true, contact: true, styleGuide: true}))
             .not.toContain("/Projects");
     });
 
     it("Given_AllSectionsOff_When_PathsAreBuilt_Then_OnlyHomeIsListed", () => {
-        expect(getSitemapPaths({about: false, experience: false, projects: false, articles: false, contact: false}))
+        expect(getSitemapPaths({about: false, experience: false, projects: false, articles: false, contact: false, styleGuide: false}))
             .toEqual(["/"]);
     });
 
@@ -47,5 +47,35 @@ describe("sitemap", () => {
         const sections = Object.keys(sectionRoutes) as SectionId[];
 
         expect(sections.length > 0 && sitemap()[0].url.endsWith("/")).toBe(true);
+    });
+});
+
+describe("sitemap style guide", () => {
+    afterEach(() => {
+        siteConfig.sections.styleGuide = true;
+    });
+
+    it("Given_TheSectionRoutes_When_Read_Then_StyleGuideMapsToTheStyleGuideRoute", () => {
+        expect(sectionRoutes.styleGuide).toBe("/StyleGuide");
+    });
+
+    it("Given_StyleGuideSwitchedOn_When_PathsAreBuilt_Then_StyleGuideIsListed", () => {
+        expect(getSitemapPaths({about: true, experience: true, projects: true, articles: false, contact: true, styleGuide: true}))
+            .toContain("/StyleGuide");
+    });
+
+    it("Given_StyleGuideSwitchedOff_When_PathsAreBuilt_Then_StyleGuideIsLeftOut", () => {
+        expect(getSitemapPaths({about: true, experience: true, projects: true, articles: false, contact: true, styleGuide: false}))
+            .not.toContain("/StyleGuide");
+    });
+
+    it("Given_StyleGuideSwitchedOff_When_TheSitemapIsBuilt_Then_StyleGuideIsNotListed", () => {
+        siteConfig.sections.styleGuide = false;
+
+        expect(sitemap().map((entry) => entry.url).some((url) => url.endsWith("/StyleGuide"))).toBe(false);
+    });
+
+    it("Given_TheDefaultConfig_When_TheSitemapIsBuilt_Then_StyleGuideIsListed", () => {
+        expect(sitemap().map((entry) => entry.url).some((url) => url.endsWith("/StyleGuide"))).toBe(true);
     });
 });
