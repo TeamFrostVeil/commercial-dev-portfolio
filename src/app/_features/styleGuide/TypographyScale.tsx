@@ -60,7 +60,7 @@ export const TypographyScale: React.FC = () => (
                     <span>Body</span>
                     <TokenLabel>text-base leading-relaxed text-primary</TokenLabel>
                 </div>
-                <ParagraphText text="Body text uses the primary text colour with relaxed line spacing, so longer paragraphs stay easy to read."/>
+                <ParagraphText text="Body text uses the primary text color with relaxed line spacing, so longer paragraphs stay easy to read."/>
             </li>
             <li className="flex min-w-0 flex-col gap-2 p-4 sm:p-6">
                 <div className="flex flex-wrap items-center gap-2 text-sm text-muted">

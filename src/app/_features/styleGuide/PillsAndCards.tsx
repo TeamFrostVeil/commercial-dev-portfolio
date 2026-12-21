@@ -12,7 +12,7 @@ interface ICardSpecimen {
 export const CARDS: ICardSpecimen[] = [
     {title: "Project card", body: "A surface card with a soft border, used for project tiles and panels."},
     {title: "Soft border", body: "Borders use the border token at 25% opacity (border-border/25) for a lighter look."},
-    {title: "Readable text", body: "Titles use the primary text colour and descriptions use the muted colour."},
+    {title: "Readable text", body: "Titles use the primary text color and descriptions use the muted color."},
 ];
 
 export const PillsAndCards: React.FC = () => (

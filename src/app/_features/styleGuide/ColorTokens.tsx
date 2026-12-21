@@ -7,7 +7,7 @@ interface IColorToken {
     token: string;
     /** Tailwind utility backed by the token in tailwind.config.js. */
     utility: string;
-    /** Swatch fill, using the utility so the colour always comes from theme.css. */
+    /** Swatch fill, using the utility so the color always comes from theme.css. */
     swatchClass: string;
     usage: string;
 }
@@ -26,8 +26,8 @@ export const COLOR_TOKENS: IColorToken[] = [
 export const ColorTokens: React.FC = () => (
     <StyleGuideSection
         id="colors"
-        title="Colours"
-        description="Every colour comes from a CSS variable in src/app/_styles/theme.css, with separate light and dark values. Change a variable there and the swatches, and the whole site, update with it."
+        title="Colors"
+        description="Every color comes from a CSS variable in src/app/_styles/theme.css, with separate light and dark values. Change a variable there and the swatches, and the whole site, update with it."
     >
         <ul className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 lg:grid-cols-4">
             {COLOR_TOKENS.map((color) => (

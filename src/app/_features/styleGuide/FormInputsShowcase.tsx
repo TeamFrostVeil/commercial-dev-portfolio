@@ -65,7 +65,7 @@ export const FormInputsShowcase: React.FC = () => (
                     className={`${INPUT_BASE_CLASS} ${INPUT_VALID_CLASS}`}
                 />
                 <p id="style-guide-message-help" className={HELP_CLASS}>
-                    Placeholder text uses the muted colour.
+                    Placeholder text uses the muted color.
                 </p>
             </div>
         </div>

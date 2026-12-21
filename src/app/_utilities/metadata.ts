@@ -156,7 +156,7 @@ export const pageSeo = {
     },
     styleGuide: {
         title: "Style Guide",
-        description: "Theme tokens and reusable UI components: colours, typography, buttons, pills, cards, and form inputs.",
+        description: "Theme tokens and reusable UI components: colors, typography, buttons, pills, cards, and form inputs.",
         path: "/StyleGuide",
     },
     notFound: {

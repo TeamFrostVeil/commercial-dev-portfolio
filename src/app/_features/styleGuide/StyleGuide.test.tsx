@@ -18,7 +18,7 @@ describe("StyleGuide", () => {
         expect(container.querySelectorAll("h1")).toHaveLength(1);
     });
 
-    it.each(["Colours", "Typography", "Buttons", "Pills and cards", "Form inputs", "Radii and spacing"])(
+    it.each(["Colors", "Typography", "Buttons", "Pills and cards", "Form inputs", "Radii and spacing"])(
         "Given_TheStyleGuide_When_Rendered_Then_The%sSectionHeadingIsShown",
         (heading) => {
             render(<StyleGuide/>);
@@ -27,7 +27,7 @@ describe("StyleGuide", () => {
         },
     );
 
-    it("Given_TheStyleGuide_When_Rendered_Then_NoHexColourIsHardcoded", () => {
+    it("Given_TheStyleGuide_When_Rendered_Then_NoHexColorIsHardcoded", () => {
         const {container} = render(<StyleGuide/>);
 
         expect(container.innerHTML).not.toMatch(/#[0-9a-f]{3,8}\b/i);
@@ -66,7 +66,7 @@ describe("TokenLabel", () => {
 
 describe("ColorTokens", () => {
     it.each(COLOR_TOKENS.map((color) => color.token))(
-        "Given_TheColourTokens_When_Rendered_Then_%sIsListed",
+        "Given_TheColorTokens_When_Rendered_Then_%sIsListed",
         (token) => {
             render(<ColorTokens/>);
 
@@ -74,7 +74,7 @@ describe("ColorTokens", () => {
         },
     );
 
-    it("Given_TheColourTokens_When_Rendered_Then_EachSwatchUsesItsUtilityClass", () => {
+    it("Given_TheColorTokens_When_Rendered_Then_EachSwatchUsesItsUtilityClass", () => {
         const {container} = render(<ColorTokens/>);
         const swatches = Array.from(container.querySelectorAll("li > div[aria-hidden='true']"));
 
@@ -99,7 +99,7 @@ describe("TypographyScale", () => {
         },
     );
 
-    it("Given_TheTypographyScale_When_Rendered_Then_MutedTextUsesTheMutedColour", () => {
+    it("Given_TheTypographyScale_When_Rendered_Then_MutedTextUsesTheMutedColor", () => {
         render(<TypographyScale/>);
 
         expect(screen.getByText(/Muted text is for supporting details/)).toHaveClass("text-muted");
