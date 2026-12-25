@@ -90,7 +90,7 @@ Never put keys or other secrets in `src/site.config.ts`.
 
 ## Theme customization
 
-- Colours are defined as tokens in `tailwind.config.js` under `theme.extend.colors`: `primary`, `secondary`, `background`, `text` and `border`. Each has a default and variants such as `light` and `dark`.
+- Colors are defined as CSS custom properties in `src/app/_styles/theme.css`: `--bg-page`, `--bg-surface`, `--text-primary`, `--text-muted`, `--border`, `--accent`, `--accent-hover`, `--on-accent`, `--font-sans`, `--radius-sm`, `--radius-md` and `--radius-lg`. Light values are set on `:root`, and dark values are set under `.dark`.
 - Dark mode uses the `class` strategy. Visitors switch themes with the toggle in the navigation, and the choice follows the system setting by default.
 
 ## Deploy
