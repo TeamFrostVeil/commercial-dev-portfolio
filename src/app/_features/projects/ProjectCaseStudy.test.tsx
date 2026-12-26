@@ -112,7 +112,7 @@ describe("ProjectHeroMedia", () => {
             />,
         );
 
-        fireEvent.click(screen.getByRole("button", {name: "Next image"}));
+        fireEvent.click(screen.getByRole("button", {name: "Next image for Project"}));
 
         expect(screen.getByAltText("Second slide")).toBeInTheDocument();
     });
@@ -127,7 +127,7 @@ describe("ProjectHeroMedia", () => {
             />,
         );
 
-        fireEvent.keyDown(window, {key: "ArrowLeft"});
+        fireEvent.keyDown(screen.getByRole("region"), {key: "ArrowLeft"});
 
         expect(screen.getByAltText("Second slide")).toBeInTheDocument();
     });
@@ -142,7 +142,7 @@ describe("ProjectHeroMedia", () => {
             />,
         );
 
-        fireEvent.keyDown(window, {key: "ArrowRight"});
+        fireEvent.keyDown(screen.getByRole("region"), {key: "ArrowRight"});
 
         expect(screen.getByAltText("Second slide")).toBeInTheDocument();
     });
@@ -157,7 +157,7 @@ describe("ProjectHeroMedia", () => {
             />,
         );
 
-        fireEvent.click(screen.getByRole("button", {name: "Go to image 2"}));
+        fireEvent.click(screen.getByRole("button", {name: "Go to image 2 for Project"}));
 
         expect(screen.getByAltText("Second slide")).toBeInTheDocument();
     });

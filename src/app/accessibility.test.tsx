@@ -89,13 +89,13 @@ describe("Accessible names", () => {
     it("Given_AProjectWithTwoSourceLinks_When_TheTileLinksAreRendered_Then_TheSecondLinkIsNumbered", () => {
         render(<ProjectTileInfo project={project("Can of Books", [githubLink("github1"), githubLink("github2")])}/>);
 
-        expect(screen.getByRole("link", {name: "View Can of Books source code on GitHub (2)"})).toBeInTheDocument();
+        expect(screen.getByRole("link", {name: "Code: View Can of Books source code on GitHub (2) (opens in a new tab)"})).toBeInTheDocument();
     });
 
     it("Given_AProjectWithALiveDemoLink_When_TheTileLinksAreRendered_Then_TheLinkNamesTheLiveDemo", () => {
         render(<ProjectTileInfo project={project("Demo App", [{name: "live", url: "https://demo.example.com", icon: faGithub}])}/>);
 
-        expect(screen.getByRole("link", {name: "Open Demo App live demo"})).toBeInTheDocument();
+        expect(screen.getByRole("link", {name: "Live: Open Demo App live demo (opens in a new tab)"})).toBeInTheDocument();
     });
 
     it("Given_TheAboutMeSection_When_Rendered_Then_ThePortraitHasDescriptiveAltText", () => {
