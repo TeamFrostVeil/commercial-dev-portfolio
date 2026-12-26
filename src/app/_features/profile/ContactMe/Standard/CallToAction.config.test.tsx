@@ -79,3 +79,35 @@ describe("CallToActionHeader config", () => {
         expect(screen.getByRole("heading", {name: "Say hello"})).toBeInTheDocument();
     });
 });
+
+describe("CallToActionContainer contact CTA hierarchy (#391)", () => {
+    it("Given_ContactPage_When_Rendered_Then_DownloadResumeIsSecondaryVariant", () => {
+        render(<CallToActionContainer contactInfo={contactInfo}/>);
+
+        expect(screen.getByText("Download Resume")).toHaveAttribute("data-variant", "secondary");
+    });
+
+    it("Given_ContactPage_When_Rendered_Then_NoPrimaryVariantButtonRemainsInLeftColumn", () => {
+        const {container} = render(<CallToActionContainer contactInfo={contactInfo}/>);
+
+        expect(container.querySelectorAll('[data-variant="primary"]')).toHaveLength(0);
+    });
+
+    it("Given_ContactPage_When_Rendered_Then_DownloadResumeUsesSecondaryOutlineClasses", () => {
+        render(<CallToActionContainer contactInfo={contactInfo}/>);
+
+        expect(screen.getByText("Download Resume")).toHaveClass("bg-transparent");
+    });
+
+    it("Given_ContactPage_When_Rendered_Then_LeftColumnDoesNotUseJustifyBetween", () => {
+        const {container} = render(<CallToActionContainer contactInfo={contactInfo}/>);
+
+        expect(container.firstElementChild).not.toHaveClass("justify-between");
+    });
+
+    it("Given_ContactPage_When_Rendered_Then_LeftColumnKeepsGap6BetweenSocialsAndResume", () => {
+        const {container} = render(<CallToActionContainer contactInfo={contactInfo}/>);
+
+        expect(container.firstElementChild).toHaveClass("gap-6");
+    });
+});
