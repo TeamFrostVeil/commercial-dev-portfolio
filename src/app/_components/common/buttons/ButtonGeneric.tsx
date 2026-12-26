@@ -32,14 +32,14 @@ export const ButtonGeneric: React.FC<IButtonGenericProps> = ({
         const filename = typeof download === "string" ? download : undefined;
 
         return (
-            <a href={url} download={filename} className={className}>
+            <a href={url} download={filename} className={className} data-variant={isPrimary ? "primary" : "secondary"}>
                 {text}
             </a>
         );
     }
 
     return (
-        <Link href={url} className={className}>
+        <Link href={url} className={className} data-variant={isPrimary ? "primary" : "secondary"}>
             {text}
         </Link>
     );

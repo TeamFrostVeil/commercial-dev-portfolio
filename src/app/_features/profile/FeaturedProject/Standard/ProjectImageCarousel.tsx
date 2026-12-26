@@ -6,12 +6,10 @@ import {IImageData} from "@/app/_models/user";
 
 interface IProjectCarouselProps {
     images: IImageData[];
-    className?: string;
 }
 
 export const ProjectImageCarousel: React.FC<IProjectCarouselProps> = ({
     images,
-    className = "",
 }) => {
     const [index, setIndex] = useState(0);
     const count = images.length;
@@ -41,7 +39,7 @@ export const ProjectImageCarousel: React.FC<IProjectCarouselProps> = ({
     const current = images[index];
 
     return (
-        <div className={`relative w-full lg:w-1/2 shrink-0 min-w-0 ${className}`}>
+        <div className="relative w-full lg:w-1/2 shrink-0 min-w-0">
             <div className="relative overflow-hidden rounded-md bg-page">
                 <div className="relative aspect-[16/10] w-full">
                     <Image

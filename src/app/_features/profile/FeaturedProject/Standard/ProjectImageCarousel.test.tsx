@@ -115,10 +115,4 @@ describe("ProjectImageCarousel", () => {
 
         expect(currentDot()).toBe(screen.getByRole("button", {name: "Go to image 2"}));
     });
-
-    it("Given_ACustomClassName_When_Rendered_Then_TheCarouselControlsAreStillShown", () => {
-        render(<ProjectImageCarousel images={images} className="extra-class"/>);
-
-        expect(screen.getByRole("button", {name: "Next image"})).toBeInTheDocument();
-    });
 });

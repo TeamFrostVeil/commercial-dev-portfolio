@@ -7,7 +7,12 @@ interface ILinkText {
 }
 
 export const LinkText: React.FC<ILinkText> = ({ url, urlText }) => {
-  return <Link href={url ?? ``}>{` ${urlText ?? `no text`}`}</Link>;
+  if (!url?.trim()) {
+    if (!urlText?.trim()) return null;
+    return <span>{urlText}</span>;
+  }
+
+  return <Link href={url}>{` ${urlText ?? `no text`}`}</Link>;
 };
 
 export default LinkText;

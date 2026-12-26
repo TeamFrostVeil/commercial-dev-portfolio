@@ -59,4 +59,25 @@ describe("ActionButtonContainer", () => {
 
         expect(screen.getByRole("link", {name: siteConfig.copy.downloadResume})).toBeInTheDocument();
     });
+
+    it("Given_ProjectsEnabled_When_Rendered_Then_ViewProjectsIsMarkedPrimary", () => {
+        siteConfig.sections.projects = true;
+        render(<ActionButtonContainer/>);
+
+        expect(screen.getByRole("link", {name: siteConfig.copy.viewProjects})).toHaveAttribute("data-variant", "primary");
+    });
+
+    it("Given_ProjectsEnabled_When_Rendered_Then_DownloadResumeIsMarkedSecondary", () => {
+        siteConfig.sections.projects = true;
+        render(<ActionButtonContainer/>);
+
+        expect(screen.getByRole("link", {name: siteConfig.copy.downloadResume})).toHaveAttribute("data-variant", "secondary");
+    });
+
+    it("Given_ProjectsDisabled_When_Rendered_Then_DownloadResumeIsMarkedPrimary", () => {
+        siteConfig.sections.projects = false;
+        render(<ActionButtonContainer/>);
+
+        expect(screen.getByRole("link", {name: siteConfig.copy.downloadResume})).toHaveAttribute("data-variant", "primary");
+    });
 });

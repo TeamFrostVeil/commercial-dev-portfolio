@@ -61,4 +61,12 @@ describe("TabSelector", () => {
 
         expect(screen.queryByText("Software Engineer")).not.toBeInTheDocument();
     });
+
+    it("Given_TheSecondCompany_When_TheFirstTabIsClicked_Then_TheFirstCompanyDetailsAreShown", () => {
+        render(<TabSelector jobExperience={jobs}/>);
+        fireEvent.click(screen.getByRole("tab", {name: "WebWorks"}));
+        fireEvent.click(screen.getByRole("tab", {name: "TechCorp"}));
+
+        expect(within(screen.getByRole("tabpanel")).getByText("Software Engineer")).toBeInTheDocument();
+    });
 });

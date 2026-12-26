@@ -12,17 +12,10 @@ interface ITabSelectorProps {
 export const TabSelector: React.FC<ITabSelectorProps> = ({jobExperience}) => {
     const [displayedCompany, setDisplayedCompany] = useState<IJobInfo>(jobExperience[0]);
 
-    const openExperience = (id = "exp-1") => {
-        const company = jobExperience.filter((comp) => comp["id"] === id);
-        const fallBackJobInfo: IJobInfo = {
-            id: "unk01",
-            CompanyName: "Unknown",
-            Position: "Unknown",
-            CompanyURL: "",
-            Tenure: "",
-            BulletPoints: [],
-        };
-        setDisplayedCompany(company[0] ?? fallBackJobInfo);
+    const openExperience = (id: string) => {
+        const company = jobExperience.find((comp) => comp.id === id);
+        if (!company) return;
+        setDisplayedCompany(company);
     };
 
     return (
