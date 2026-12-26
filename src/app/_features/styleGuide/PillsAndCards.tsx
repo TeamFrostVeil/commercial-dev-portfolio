@@ -41,7 +41,7 @@ export const PillsAndCards: React.FC = () => (
                     {CARDS.map((card) => (
                         <li
                             key={card.title}
-                            className="flex min-w-0 flex-col gap-2 rounded-lg border border-border/25 bg-surface p-4 sm:p-6"
+                            className="flex min-w-0 flex-col gap-2 rounded-lg border border-border/25 shadow-sm dark:shadow-none dark:ring-1 dark:ring-white/5 bg-surface p-4 sm:p-6"
                         >
                             <p className="text-lg font-semibold text-primary">{card.title}</p>
                             <p className="text-base leading-relaxed text-muted">{card.body}</p>

@@ -7,7 +7,7 @@ interface ICopyrightTextProps {
 
 export const CopyrightText: React.FC<ICopyrightTextProps> = ({text}) => {
     return (
-        <div className="text-sm text-muted">
+        <div className="text-xs sm:text-sm text-muted">
             {text} &copy; {getCurrentYear()}
         </div>
     );

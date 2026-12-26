@@ -86,7 +86,7 @@ Never put keys or other secrets in `src/site.config.ts`.
 ## Content customization
 
 - `data/user.ts`: name, headline, about text, skills, jobs, projects, contact email and social links.
-- `public/`: images used by the content, the logo (`logo_basic.png`) and the resume (`Resume.pdf`). Replace a file with one of the same name, or change the import in `data/user.ts` or the path in `src/site.config.ts`.
+- `public/`: images used by the content, the logo (`logo_mark.svg`) and the resume (`Resume.pdf`). Replace a file with one of the same name, or change the import in `data/user.ts` or the path in `src/site.config.ts`.
 
 ## Theme customization
 

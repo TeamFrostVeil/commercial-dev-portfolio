@@ -61,7 +61,7 @@ describe("siteConfig", () => {
 
         expect([copy.downloadResume, copy.viewProjects, copy.letsTalk, copy.languages, copy.tools]).toEqual([
             "Download Resume",
-            "View Projects ->",
+            "View Projects →",
             "Let's Talk",
             "Languages",
             "Tools",

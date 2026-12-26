@@ -12,14 +12,14 @@ export const AvailabilityStatusContainer: React.FC<IAvailabilityStatusContainerP
 
     return (
         <div
-            className={`inline-flex items-center gap-2 my-4 px-3 py-1.5 rounded-lg border border-solid text-primary ${
+            className={`inline-flex items-center gap-2 my-4 px-3 py-1 rounded-full border border-solid text-primary ${
                 isOpen
-                    ? "bg-emerald-600/20 border-emerald-600"
-                    : "bg-rose-900/20 border-rose-900"
+                    ? "bg-emerald-600/10 border-emerald-600/35"
+                    : "bg-rose-900/10 border-rose-900/35"
             }`}
         >
             <span
-                className={`inline-block w-3 h-3 rounded-full shrink-0 ${
+                className={`inline-block w-2 h-2 rounded-full shrink-0 ${
                     isOpen ? "bg-emerald-600" : "bg-rose-900"
                 }`}
                 aria-hidden="true"

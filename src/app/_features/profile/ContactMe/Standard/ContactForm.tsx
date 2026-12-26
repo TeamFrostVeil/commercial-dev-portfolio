@@ -108,9 +108,9 @@ const ContactForm: React.FC = () => {
         label: "block text-sm font-medium text-primary text-left",
         inputBase:
             "mt-1 block w-full min-w-0 rounded-md px-3 py-2.5 bg-page text-primary " +
-            "placeholder:text-muted border shadow-sm focus:outline-none " +
-            "focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-page focus:border-accent transition-colors",
-        inputValid: "border-border",
+            "placeholder:text-muted border focus:outline-none " +
+            "focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-page focus-visible:border-accent transition-colors",
+        inputValid: "border-border/70",
         inputInvalid: "border-red-600 dark:border-red-400",
         errorText: "mt-1 text-sm text-red-700 dark:text-red-300 text-left",
 

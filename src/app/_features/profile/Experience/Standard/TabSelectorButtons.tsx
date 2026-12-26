@@ -33,7 +33,7 @@ export const TabSelectorButtons: React.FC<ITabSelectorButtonsProps> = ({
                         className={`min-h-[44px] px-4 py-2 text-sm font-medium rounded-md text-left whitespace-nowrap md:whitespace-normal shrink-0 transition-colors ${
                             selected
                                 ? "bg-accent text-on-accent border border-accent"
-                                : "bg-transparent text-primary border border-transparent hover:bg-surface hover:border-border"
+                                : "bg-transparent text-primary border border-transparent hover:bg-surface hover:border-border/25"
                         }`}
                     >
                         {comp["CompanyName"]}

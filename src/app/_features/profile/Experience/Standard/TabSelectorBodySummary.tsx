@@ -9,7 +9,7 @@ export const TabSelectorBodySummary: React.FC<ITabSelectorSummaryProps> = ({
     displayedCompany,
 }) => {
     return (
-        <div className="mt-4 pt-4 text-base leading-relaxed w-full border-t border-border text-primary">
+        <div className="mt-4 pt-4 text-base leading-relaxed w-full border-t border-border/25 text-primary">
             <ul className="space-y-2">
                 {displayedCompany.BulletPoints.map((item, idx) => (
                     <li

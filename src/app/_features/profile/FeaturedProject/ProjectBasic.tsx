@@ -9,7 +9,7 @@ interface IProjectBasicProps {
 
 export const ProjectBasic: React.FC<IProjectBasicProps> = ({project}) => {
     return (
-        <article className="mt-6 mb-4 flex flex-col lg:flex-row gap-6 items-start bg-surface border border-border rounded-lg p-4 sm:p-6 w-full min-w-0">
+        <article className="mt-6 mb-4 flex flex-col lg:flex-row gap-6 items-start bg-surface border border-border/25 shadow-sm dark:shadow-none dark:ring-1 dark:ring-white/5 rounded-lg p-4 sm:p-6 w-full min-w-0">
             <ProjectImageCarousel images={project.images}/>
             <ProjectInfo project={project}/>
         </article>

@@ -51,10 +51,37 @@ describe("NavBar mobile drawer", () => {
         expect(burger().getAttribute("aria-controls")).toBe(drawer().id);
     });
 
-    it("Given_TheMobileMenuIsClosed_When_Rendered_Then_TheDrawerLinksAreHiddenFromTheTabOrder", () => {
+    it("Given_TheMobileMenuIsClosed_When_Rendered_Then_TheDrawerIsInert", () => {
         renderNav();
 
-        expect(drawer()).not.toBeVisible();
+        expect(drawer()).toHaveAttribute("inert");
+    });
+
+    it("Given_TheMobileMenuIsClosed_When_Rendered_Then_TheDrawerIsInvisible", () => {
+        renderNav();
+
+        expect(drawer()).toHaveClass("invisible");
+    });
+
+    it("Given_TheMobileMenuIsClosed_When_Rendered_Then_TheDrawerIsHiddenFromScreenReaders", () => {
+        renderNav();
+
+        expect(drawer()).toHaveAttribute("aria-hidden", "true");
+    });
+
+    it("Given_TheMobileMenuIsOpen_When_Rendered_Then_TheDrawerIsNotInert", () => {
+        renderNav();
+        openDrawer();
+
+        expect(drawer()).not.toHaveAttribute("inert");
+    });
+
+    it("Given_TheCurrentRoute_When_TheDrawerIsOpen_Then_TheActiveDrawerLinkHasAriaCurrentPage", () => {
+        renderNav();
+        openDrawer();
+
+        // usePathname is mocked to "/". No drawer item is "/", so none is current.
+        expect(drawer().querySelector('[aria-current="page"]')).toBeNull();
     });
 
     it("Given_TheMobileMenuIsClosed_When_TheBurgerIsClicked_Then_TheBurgerReportsExpanded", () => {

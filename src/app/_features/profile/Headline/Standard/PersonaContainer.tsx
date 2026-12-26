@@ -12,8 +12,13 @@ export const PersonaContainer: React.FC<IPersonaContainerProps> = ({persona}) =>
                 {persona.name}
             </h1>
             <p className="text-base sm:text-lg md:text-xl font-medium text-muted pt-2 pb-2 leading-relaxed">
-                {persona.headline}
-                {persona.quickDescription ? ` — ${persona.quickDescription}` : ""}
+                <span className="block sm:inline">{persona.headline}</span>
+                {persona.quickDescription ? (
+                    <>
+                        <span className="hidden sm:inline">{" — "}</span>
+                        <span className="block sm:inline">{persona.quickDescription}</span>
+                    </>
+                ) : null}
             </p>
         </div>
     );

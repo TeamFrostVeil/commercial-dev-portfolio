@@ -155,7 +155,7 @@ export const NavBar: React.FC<INavBarProps> = ({
     };
 
     return (
-        <div className="w-full">
+        <div className="relative w-full">
             {menuOpen && (
                 <div
                     data-testid="mobile-nav-backdrop"
@@ -208,12 +208,21 @@ export const NavBar: React.FC<INavBarProps> = ({
                 </div>
             </NavBarContainer>
 
-            {/* Kept mounted so aria-controls always points at an element; `hidden` keeps closed links out of the tab order. */}
+            {/*
+              Kept mounted so aria-controls always points at an element. When closed the drawer is
+              `invisible` (visibility: hidden), taken out of flow (`absolute`) so it leaves no gap, and
+              `inert`, so its links are not tabbable and are hidden from screen readers.
+            */}
             <div
                 ref={drawerRef}
                 id={MOBILE_NAV_DRAWER_ID}
-                hidden={!menuOpen}
-                className="sm:hidden relative z-40 border-t border-border/30 bg-surface px-4 py-3"
+                inert={!menuOpen}
+                aria-hidden={!menuOpen}
+                className={`sm:hidden z-40 w-full border-t border-border/30 bg-surface px-4 pt-2 pb-5 transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none motion-reduce:transform-none ${
+                    menuOpen
+                        ? "relative visible opacity-100 translate-y-0"
+                        : "absolute invisible opacity-0 -translate-y-2 pointer-events-none"
+                }`}
             >
                 <ul className="flex flex-col gap-1">
                     {navigations.map((nav) => {
@@ -224,8 +233,10 @@ export const NavBar: React.FC<INavBarProps> = ({
                                     href={nav.path}
                                     aria-current={active ? "page" : undefined}
                                     onClick={() => closeMenu()}
-                                    className={`flex items-center min-h-[44px] px-3 py-2 rounded-md text-base text-primary hover:bg-page transition-colors ${
-                                        active ? "font-semibold underline underline-offset-4 decoration-2" : ""
+                                    className={`flex items-center min-h-[44px] py-2 rounded-md text-base text-primary hover:bg-page transition-colors ${
+                                        active
+                                            ? "bg-page font-semibold border-l-[3px] border-accent pl-[calc(0.75rem-3px)] pr-3"
+                                            : "px-3"
                                     }`}
                                 >
                                     {nav.label}

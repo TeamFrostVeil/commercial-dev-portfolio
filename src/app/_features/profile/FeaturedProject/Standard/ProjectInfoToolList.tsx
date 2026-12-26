@@ -10,7 +10,7 @@ export const ProjectInfoToolList: React.FC<IProjectInfoToolListProps> = ({toolLi
             {toolList.map((tool) => (
                 <li
                     key={tool}
-                    className="inline-block px-2.5 py-1 text-sm text-primary bg-page border border-border rounded-md"
+                    className="inline-block px-2.5 py-1 text-sm text-primary bg-page border border-border/25 rounded-md"
                 >
                     {tool}
                 </li>
