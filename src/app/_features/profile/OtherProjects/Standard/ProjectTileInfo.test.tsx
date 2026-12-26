@@ -37,7 +37,7 @@ describe("ProjectTileInfo", () => {
     it("Given_AProjectUrl_When_Rendered_Then_TheLinkUsesIt", () => {
         render(<ProjectTileInfo project={project}/>);
 
-        expect(screen.getByRole("link", {name: "View Project one source code on GitHub"}))
+        expect(screen.getByRole("link", {name: "Code: View Project one source code on GitHub (opens in a new tab)"}))
             .toHaveAttribute("href", "https://github.com/example/p1");
     });
 

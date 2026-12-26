@@ -86,6 +86,7 @@ Never put keys or other secrets in `src/site.config.ts`.
 ## Content customization
 
 - `data/user.ts`: name, headline, about text, skills, jobs, projects, contact email and social links.
+- Project screenshots: use 16:10 images (the carousel frame is `aspect-[16/10]`) and give each slide unique, descriptive alt text. Screenshots are optional; a project with no images shows a clean fallback instead of a broken image.
 - `public/`: images used by the content, the logo (`logo_mark.svg`) and the resume (`Resume.pdf`). Replace a file with one of the same name, or change the import in `data/user.ts` or the path in `src/site.config.ts`.
 
 ## Theme customization

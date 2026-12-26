@@ -41,7 +41,7 @@ export const ProjectCaseStudy: React.FC<IProjectCaseStudyProps> = ({project, pre
 
             <ProjectCaseStudyActions project={project}/>
 
-            <ProjectHeroMedia images={project.images}/>
+            <ProjectHeroMedia images={project.images} title={project.title}/>
 
             <ProjectCaseStudyBody caseStudy={project.caseStudy}/>
 
