@@ -86,6 +86,12 @@ export const siteConfig: ISiteConfig = {
         },
         languages: "Languages",
         tools: "Tools",
+        aboutSubtitle: "Full-stack engineer focused on reliable web apps",
+        skillsHeading: "Skills",
+        frameworks: "Frameworks",
+        cloudDevOps: "Cloud & DevOps",
+        focusHeading: "What I focus on",
+        seeExperience: "See experience",
         availability: {
             openFullTime: "Open to full time work.",
             openContract: "Open to contract work.",

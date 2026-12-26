@@ -80,6 +80,16 @@ export interface ISiteCopy {
     contactFormLabels: IContactFormLabelsCopy;
     languages: string;
     tools: string;
+    /** Subtitle under the About page heading. */
+    aboutSubtitle: string;
+    /** Heading above the grouped skill lists on the About page. */
+    skillsHeading: string;
+    frameworks: string;
+    cloudDevOps: string;
+    /** Heading above the optional About focus cards. */
+    focusHeading: string;
+    /** Label of the About page link to the Experience section (a decorative arrow is added). */
+    seeExperience: string;
     availability: IAvailabilityCopy;
     notFound: INotFoundCopy;
     errorPage: IErrorPageCopy;

@@ -34,11 +34,35 @@ export interface IWorkStatus {
     notOpen: boolean
 }
 
+/** One card in the optional About highlights strip (for example a stat or credential). */
+export interface IAboutHighlight {
+    value: string;
+    label: string;
+}
+
+/** One card in the optional About "What I focus on" row. */
+export interface IAboutFocusArea {
+    title: string;
+    description: string;
+}
+
 export interface IAboutMe {
     elevator: string[];
     languages: string[];
     tools: string[];
     profileImage: StaticImageData | string;
+    /** Overrides `siteConfig.copy.aboutSubtitle` when set. A blank value hides the subtitle. */
+    positioning?: string;
+    /** Optional short statement shown above the bio. */
+    leadLine?: string;
+    /** Optional highlights strip. Leave unset or empty to omit the band. */
+    highlights?: IAboutHighlight[];
+    /** Optional focus cards. Leave unset or empty to omit the band. */
+    focusAreas?: IAboutFocusArea[];
+    /** Optional skill group shown between Languages and Cloud & DevOps. */
+    frameworks?: string[];
+    /** Optional skill group shown between Frameworks and Tools. */
+    cloudDevOps?: string[];
 }
 
 export interface IJobInfo {
