@@ -79,7 +79,7 @@ Set `sections.styleGuide: false` in `src/site.config.ts`. `/StyleGuide` will ret
 Yes. Leave `testimonials: []` (or set `testimonials.enabled: false`) to hide the section completely. With 1, 2, 3, or 4 quotes, the grid automatically adjusts columns so there are no awkward orphan cards on tablet or desktop screens.
 
 **How do I replace the resume PDF and logo?**
-Replace `public/Resume.pdf` (or update `siteConfig.resume.path`) and replace `public/logo_basic.png` (or point `siteConfig.site.logo.image` to your own image import).
+Replace `public/Resume.pdf` (or update `siteConfig.resume.path`) and replace `public/logo_mark.svg` (or point `siteConfig.site.logo.image` to your own image import).
 
 **Can I use this template for more than one site or redistribute it?**
 Each purchase covers a single personal or single-client portfolio website under a commercial no-resale license. See [LICENSE](../LICENSE) for full terms.

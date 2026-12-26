@@ -6,8 +6,9 @@ interface IProjectInfoHeaderProps {
 
 export const ProjectInfoHeader: React.FC<IProjectInfoHeaderProps> = ({title}) => {
     return (
-        <div className="w-full rounded-md bg-accent px-4 py-2">
-            <h2 className="text-lg sm:text-xl font-semibold text-on-accent text-left">{title}</h2>
+        <div className="w-full text-left">
+            <p className="text-xs font-medium uppercase tracking-wider text-muted">Featured</p>
+            <h2 className="text-xl sm:text-2xl font-semibold text-primary text-left">{title}</h2>
         </div>
     );
 };

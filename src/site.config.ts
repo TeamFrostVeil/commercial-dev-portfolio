@@ -8,7 +8,7 @@
  * - data/user.ts: the person's content (profile, bio, jobs, projects, testimonials, contact details).
  * - .env.local: secrets such as NEXT_PUBLIC_CONTACT_FORM_EMAIL_KEY. Never put keys in this file.
  */
-import logoImage from "../public/logo_basic.png";
+import logoImage from "../public/logo_mark.svg";
 import type { ISiteConfig } from "@/app/_models/siteConfig";
 
 export const siteConfig: ISiteConfig = {
@@ -61,7 +61,7 @@ export const siteConfig: ISiteConfig = {
         skipToMainContent: "Skip to main content",
         testimonialsHeading: "Testimonials",
         downloadResume: "Download Resume",
-        viewProjects: "View Projects ->",
+        viewProjects: "View Projects →",
         letsTalk: "Let's Talk",
         contactButton: "Contact",
         contactFormNotConfigured: "The contact form isn't set up yet. Email me at {email}.",

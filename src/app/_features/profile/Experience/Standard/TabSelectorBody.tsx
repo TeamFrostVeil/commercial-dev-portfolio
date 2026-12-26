@@ -11,7 +11,7 @@ export const TabSelectorBody: React.FC<ITabSelectorBodyProps> = ({displayedCompa
     return (
         <div
             role="tabpanel"
-            className="flex-1 min-w-0 text-primary md:border-l md:border-border md:pl-6"
+            className="flex-1 min-w-0 text-primary md:border-l md:border-border/25 md:pl-6"
         >
             <TabSelectorBodyHeader displayedCompany={displayedCompany}/>
             <TabSelectorBodySummary displayedCompany={displayedCompany}/>

@@ -21,7 +21,11 @@ describe("PersonaContainer", () => {
     it("Given_QuickDescription_When_Rendered_Then_AppendsWithEmDash", () => {
         render(<PersonaContainer persona={profile()}/>);
 
-        expect(screen.getByText("Software Developer — C# / TypeScript")).toBeInTheDocument();
+        expect(
+            screen.getByText((_, element) =>
+                element?.tagName === "P" && element.textContent === "Software Developer — C# / TypeScript",
+            ),
+        ).toBeInTheDocument();
     });
 
     it("Given_EmptyQuickDescription_When_Rendered_Then_OmitsEmDash", () => {

@@ -13,7 +13,7 @@ export const StatusPage: React.FC<IStatusPageProps> = ({children}) => {
         <MainContainer>
             <div className="flex flex-col items-center text-center py-16 text-primary gap-3">
                 <Image
-                    className="rounded-full w-20 h-20 mb-3 object-cover"
+                    className="w-20 h-20 mb-3 object-contain"
                     src={siteConfig.site.logo.image}
                     alt={siteConfig.site.logo.alt}
                     sizes="80px"

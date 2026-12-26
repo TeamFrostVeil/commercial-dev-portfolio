@@ -5,9 +5,9 @@ import StyleGuideSection from "./StyleGuideSection";
 const LABEL_CLASS = "block text-sm font-medium text-primary text-left";
 const INPUT_BASE_CLASS =
     "mt-1 block w-full min-w-0 rounded-md px-3 py-2.5 bg-page text-primary " +
-    "placeholder:text-muted border shadow-sm focus:outline-none " +
-    "focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-page focus:border-accent transition-colors";
-const INPUT_VALID_CLASS = "border-border";
+    "placeholder:text-muted border focus:outline-none " +
+    "focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-page focus-visible:border-accent transition-colors";
+const INPUT_VALID_CLASS = "border-border/70";
 const INPUT_INVALID_CLASS = "border-red-600 dark:border-red-400";
 const HELP_CLASS = "mt-1 text-sm text-muted text-left";
 const ERROR_CLASS = "mt-1 text-sm text-red-700 dark:text-red-300 text-left";

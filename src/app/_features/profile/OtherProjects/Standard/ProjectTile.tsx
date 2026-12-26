@@ -9,7 +9,7 @@ interface IProjectTileProps {
 
 export const ProjectTile: React.FC<IProjectTileProps> = ({project}) => {
     return (
-        <article className="flex flex-col bg-surface border border-border rounded-lg overflow-hidden w-full min-w-0">
+        <article className="flex flex-col bg-surface border border-border/25 shadow-sm dark:shadow-none dark:ring-1 dark:ring-white/5 rounded-lg overflow-hidden w-full min-w-0">
             <div className="relative aspect-[16/10] w-full overflow-hidden bg-page">
                 <Image
                     className="object-cover"
